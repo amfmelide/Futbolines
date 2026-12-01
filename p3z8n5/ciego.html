@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ciego · O Piorno</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0A0C09">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="a/fav-64.png">
+<link rel="apple-touch-icon" href="a/touch-180.png">
+<style>
+@font-face{font-family:"Anton";src:url(a/6bdad9da59a0.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(a/9d7958f1f983.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --bg:#0A0C09;--card:#14160F;--card2:#1C1F17;--line:rgba(255,250,225,.09);--line2:rgba(255,250,225,.18);
+  --acc:#F2C230;--acc2:#FFD966;--ink:#1A1503;--leaf:#6E9B4E;--txt:#F5F1E6;--dim:#B3AD9C;--bad:#D0604F;
+  --r:16px;--safe-b:env(safe-area-inset-bottom,0px);
+  --f-d:"Anton",Impact,"Arial Narrow",sans-serif;--f-b:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--txt);font-family:var(--f-b);font-size:15px;line-height:1.5;min-height:100vh;padding-bottom:calc(30px + var(--safe-b));
+  background-image:radial-gradient(700px 380px at 90% -10%,rgba(242,194,48,.13),transparent 65%),radial-gradient(600px 360px at -10% 40%,rgba(110,155,78,.10),transparent 60%);background-attachment:fixed}
+button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:var(--acc2)}
+:focus-visible{outline:2px solid var(--acc2);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:center;gap:12px;padding:14px 0}
+header img{width:44px;height:44px;border-radius:50%;flex-shrink:0}
+header .tx{flex:1;min-width:0}
+header b{font-family:var(--f-d);font-weight:400;font-size:22px;letter-spacing:.02em;text-transform:uppercase;display:block;line-height:1}
+header small{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+h1{font-family:var(--f-d);font-weight:400;text-transform:uppercase;font-size:clamp(40px,11vw,72px);line-height:.95;margin:8px 0 6px}
+h1 span{color:var(--acc)}
+h2{font-family:var(--f-d);font-weight:400;text-transform:uppercase;font-size:24px;letter-spacing:.01em;margin-bottom:10px}
+.lead{color:var(--dim);max-width:60ch;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:var(--acc);color:var(--ink);font-weight:700}
+.btn.ghost{background:rgba(255,250,225,.05);border:1px solid var(--line2);color:var(--txt)}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.btn.bad{background:transparent;border:1px solid rgba(208,96,79,.5);color:#F08F80}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+label.f{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:12px 0 6px}
+textarea,input[type=text],select{width:100%;background:var(--card2);border:1px solid var(--line2);border-radius:12px;padding:12px 14px}
+textarea{min-height:220px;resize:vertical;line-height:1.6}
+.hint{font-size:13px;color:var(--dim);margin-top:6px}
+.count{font-weight:700;color:var(--acc2)}
+.msg{margin-top:10px;font-size:14px}
+.msg.err{color:#F08F80}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line2);border-radius:999px;padding:6px 12px;font-size:14px;background:rgba(255,250,225,.03)}
+.chip b{color:var(--acc2);margin-right:6px;font-variant-numeric:tabular-nums}
+.parejas{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.par{display:flex;gap:10px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.par .n{font-family:var(--f-d);font-size:20px;color:var(--acc);width:28px;text-align:center}
+/* cuadro */
+.cuadro{display:flex;gap:18px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.ronda{flex:0 0 230px;display:flex;flex-direction:column;scroll-snap-align:start}
+.ronda h3{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--acc2);margin-bottom:10px}
+.ronda .lista{display:flex;flex-direction:column;justify-content:space-around;flex:1;gap:12px}
+.m{background:var(--card);border:1px solid var(--line2);border-radius:12px;overflow:hidden}
+.m.listo{border-color:rgba(242,194,48,.55);box-shadow:0 0 0 1px rgba(242,194,48,.2)}
+.m .lado{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:10px 12px;min-height:48px;font-size:14px}
+.m .lado+.lado{border-top:1px solid var(--line)}
+.m .lado .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.m .lado .sc{font-variant-numeric:tabular-nums;font-weight:800;color:var(--dim);min-width:18px;text-align:right}
+.m .lado.gana{background:rgba(110,155,78,.18)}
+.m .lado.gana .nm{font-weight:700}
+.m .lado.gana .sc{color:var(--txt)}
+.m .lado.pierde{opacity:.5}
+.m .lado.vacio{color:var(--dim);font-style:italic}
+.m .pie{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);padding:6px 12px;border-top:1px solid var(--line);background:rgba(0,0,0,.2)}
+.m .pie button{color:var(--acc2);font-weight:700}
+.campeon{text-align:center;padding:22px 16px;border-radius:var(--r);background:linear-gradient(135deg,rgba(242,194,48,.18),rgba(110,155,78,.14));border:1px solid rgba(242,194,48,.45);margin-bottom:14px}
+.campeon .t{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--acc2)}
+.campeon b{display:block;font-family:var(--f-d);font-weight:400;font-size:clamp(30px,8vw,48px);text-transform:uppercase;line-height:1.05;margin:6px 0}
+.podio{color:var(--dim);font-size:14px}
+/* ventana de resultado */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:flex-end;justify-content:center;z-index:50;padding:12px}
+.modal.on{display:flex}
+@media(min-width:640px){.modal{align-items:center}}
+.sheet{background:var(--card);border:1px solid var(--line2);border-radius:20px;width:100%;max-width:440px;padding:18px;padding-bottom:calc(18px + var(--safe-b))}
+.sheet h2{margin-bottom:4px}
+.opc{display:grid;gap:10px;margin:14px 0}
+.opc button{border:1px solid var(--line2);border-radius:14px;padding:14px;text-align:left;background:var(--card2);font-weight:600}
+.opc button.sel{border-color:var(--acc);background:rgba(242,194,48,.12)}
+.marc{display:flex;gap:10px;align-items:center}
+.marc input{width:70px;text-align:center;font-size:20px;font-weight:800;padding:10px}
+.marc span{color:var(--dim)}
+#toast{position:fixed;left:50%;bottom:calc(20px + var(--safe-b));transform:translateX(-50%) translateY(120%);background:var(--txt);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;transition:transform .25s;z-index:60;max-width:calc(100% - 32px)}
+#toast.on{transform:translateX(-50%) translateY(0)}
+.oculto{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{background:#fff;color:#000}.no-print,header a{display:none!important}.m,.card{border-color:#999;background:#fff}.cuadro{overflow:visible;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="a/logo-128.webp" alt="" width="44" height="44">
+    <div class="tx"><b>Ciego O Piorno</b><small>Sorteo de parejas · eliminatoria</small></div>
+    <a class="btn ghost sm no-print" href="./">Liga</a>
+  </header>
+
+  <!-- PASO 1: JUGADORES -->
+  <section id="pasoJug">
+    <h1>Ciego <span>2 vs 2</span></h1>
+    <p class="lead">Escribe los jugadores, se sortean por parejas al azar y sale el cuadro de eliminatorias. Todo se guarda en este móvil.</p>
+    <div class="card">
+      <label class="f" for="nombre">Nombre del torneo</label>
+      <input type="text" id="nombre" placeholder="Ciego del viernes" maxlength="60">
+      <label class="f" for="jug">Jugadores (uno por línea)</label>
+      <textarea id="jug" placeholder="Ana&#10;Brais&#10;Carlos&#10;Diana&#10;…" autocapitalize="words" spellcheck="false"></textarea>
+      <p class="hint"><span class="count" id="nJug">0</span> jugadores · <span id="nPar">0</span> parejas</p>
+      <label class="f" for="formato">Partidos</label>
+      <select id="formato">
+        <option value="1">A 1 partida</option>
+        <option value="3" selected>Al mejor de 3 partidas</option>
+        <option value="5">Al mejor de 5 partidas</option>
+      </select>
+      <p class="msg err" id="errJug"></p>
+      <div class="row" style="margin-top:14px">
+        <button class="btn" id="btnSortear" type="button">🎲 Sortear parejas</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASO 2: PAREJAS SORTEADAS -->
+  <section id="pasoPar" class="oculto">
+    <h2 id="titPar">Parejas sorteadas</h2>
+    <div class="card">
+      <div class="parejas" id="listaPar"></div>
+      <p class="hint" id="sobra"></p>
+      <div class="row" style="margin-top:14px">
+        <button class="btn" id="btnCuadro" type="button">Generar cuadro</button>
+        <button class="btn ghost" id="btnResortear" type="button">🎲 Sortear otra vez</button>
+        <button class="btn ghost" id="btnVolverJug" type="button">Cambiar jugadores</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASO 3: CUADRO -->
+  <section id="pasoCua" class="oculto">
+    <div class="row" style="justify-content:space-between;margin:6px 0 12px">
+      <h2 id="titCua" style="margin:0">Cuadro</h2>
+      <span class="hint" id="subCua" style="margin:0"></span>
+    </div>
+    <div id="campeon"></div>
+    <p class="hint no-print" style="margin:-4px 0 10px">Toca un partido en amarillo para poner quién gana.</p>
+    <div class="cuadro" id="cuadro"></div>
+    <div class="card no-print" style="margin-top:6px">
+      <h2 style="font-size:18px">Parejas</h2>
+      <div class="parejas" id="listaPar2"></div>
+    </div>
+    <div class="row no-print">
+      <button class="btn ghost sm" id="btnWa" type="button">Enviar por WhatsApp</button>
+      <button class="btn ghost sm" id="btnPrint" type="button">Imprimir</button>
+      <button class="btn bad sm" id="btnNuevo" type="button">Nuevo ciego</button>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="mRes" role="dialog" aria-modal="true" aria-labelledby="mResT">
+  <div class="sheet">
+    <h2 id="mResT">Resultado</h2>
+    <p class="hint" id="mResSub"></p>
+    <div class="opc" id="mResOpc"></div>
+    <div id="mResMarc"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn" id="mResOk" type="button">Guardar</button>
+      <button class="btn ghost" id="mResBorrar" type="button">Borrar resultado</button>
+      <button class="btn ghost" id="mResX" type="button">Cerrar</button>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   Ciego de toda la vida: jugadores → parejas al azar (2 vs 2)
+   → cuadro de eliminatoria. Sin servidor: se guarda en este
+   navegador (localStorage), así que se lleva desde un solo móvil.
+   ============================================================ */
+const LS = "piorno-ciego-v1";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let ST = null;   // {nombre, formato, jugadores[], parejas[[a,b]], sobra, rondas[[{a,b,g,sa,sb}]], fase}
+
+function guardar(){ try{ localStorage.setItem(LS, JSON.stringify(ST)); }catch{} }
+function cargar(){ try{ return JSON.parse(localStorage.getItem(LS) || "null"); }catch{ return null; } }
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("on"),2600); }
+
+function azar(n){ const a=new Uint32Array(1); crypto.getRandomValues(a); return a[0]%n; }
+function barajar(arr){ const a=[...arr]; for(let i=a.length-1;i>0;i--){ const j=azar(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function leerJugadores(){
+  const vistos=new Set(), out=[];
+  $("#jug").value.split(/\n|,/).map(s=>s.trim().replace(/\s+/g," ")).filter(Boolean).forEach(n=>{
+    const k=n.toLowerCase(); if(!vistos.has(k)){ vistos.add(k); out.push(n.slice(0,40)); }
+  });
+  return out;
+}
+function contarJug(){
+  const n=leerJugadores().length;
+  $("#nJug").textContent=n; $("#nPar").textContent=Math.floor(n/2);
+}
+
+/* ---------- sorteo ---------- */
+function sortear(){
+  const js=leerJugadores();
+  if(js.length<4){ $("#errJug").textContent="Hacen falta al menos 4 jugadores (2 parejas)."; return; }
+  $("#errJug").textContent="";
+  const b=barajar(js), parejas=[];
+  for(let i=0;i+1<b.length;i+=2) parejas.push([b[i],b[i+1]]);
+  ST={ nombre:$("#nombre").value.trim()||"Ciego O Piorno", formato:+$("#formato").value, jugadores:js,
+       parejas, sobra:b.length%2?b[b.length-1]:null, rondas:null, fase:"parejas", creado:Date.now() };
+  guardar(); pintar();
+}
+
+/* ---------- cuadro ----------
+   Parejas en orden de sorteo. Si no son potencia de 2, las que
+   quedan sin rival en la primera ronda pasan directas (se reparten
+   para que dos «pasa directo» nunca se crucen). */
+function generarCuadro(){
+  const n=ST.parejas.length; let tam=1; while(tam<n) tam*=2;
+  const byes=tam-n, ids=ST.parejas.map((_,i)=>i);
+  const huecos=barajar([...Array(tam/2).keys()]).slice(0,byes);   // partidos de 1ª ronda con un solo equipo
+  const r1=[]; let k=0;
+  for(let m=0;m<tam/2;m++){
+    if(huecos.includes(m)) r1.push({a:ids[k++],b:null,g:null});
+    else { r1.push({a:ids[k++],b:ids[k++],g:null}); }
+  }
+  const rondas=[r1];
+  for(let t=tam/4;t>=1;t/=2) rondas.push(Array.from({length:t},()=>({a:null,b:null,g:null})));
+  ST.rondas=rondas; ST.fase="cuadro";
+  propagar(); guardar(); pintar();
+}
+/* Pasa ganadores a la ronda siguiente (y los «pasa directo») */
+function propagar(){
+  const R=ST.rondas;
+  for(let r=0;r<R.length;r++){
+    R[r].forEach((m,i)=>{
+      if(r===0 && m.b===null && m.a!==null){ m.g="a"; }
+      if(r+1<R.length){
+        const sig=R[r+1][Math.floor(i/2)], lado=i%2?"b":"a";
+        const gan=m.g==="a"?m.a:m.g==="b"?m.b:null;
+        if(sig[lado]!==gan){ sig[lado]=gan; sig.g=null; sig.sa=sig.sb=undefined; }
+      }
+    });
+  }
+}
+function nombrePar(i){ if(i==null) return null; const p=ST.parejas[i]; return p?p.join(" y "):"—"; }
+function nombreRonda(r,total){
+  const quedan=2**(total-r);
+  if(quedan===2) return "Final"; if(quedan===4) return "Semifinales"; if(quedan===8) return "Cuartos";
+  if(quedan===16) return "Octavos"; return "Ronda "+(r+1);
+}
+
+/* ---------- pintar ---------- */
+function pintar(){
+  const f=ST?ST.fase:"jugadores";
+  $("#pasoJug").classList.toggle("oculto",f!=="jugadores");
+  $("#pasoPar").classList.toggle("oculto",f!=="parejas");
+  $("#pasoCua").classList.toggle("oculto",f!=="cuadro");
+  if(!ST) return;
+  const lista=ST.parejas.map((p,i)=>`<div class="par"><span class="n">${i+1}</span><span>${esc(p[0])} <span style="color:var(--dim)">y</span> ${esc(p[1])}</span></div>`).join("");
+  if(f==="parejas"){
+    $("#titPar").textContent=ST.nombre+" · parejas";
+    $("#listaPar").innerHTML=lista;
+    $("#sobra").innerHTML=ST.sobra?`Sobra <b>${esc(ST.sobra)}</b> (número impar). Añade a alguien o sortea otra vez.`:"";
+  }
+  if(f==="cuadro"){
+    $("#titCua").textContent=ST.nombre;
+    $("#subCua").textContent=`${ST.parejas.length} parejas · ${ST.formato===1?"a 1 partida":"al mejor de "+ST.formato}`;
+    $("#listaPar2").innerHTML=lista;
+    const R=ST.rondas;
+    $("#cuadro").innerHTML=R.map((ronda,r)=>`<div class="ronda"><h3>${nombreRonda(r,R.length)}</h3><div class="lista">${
+      ronda.map((m,i)=>{
+        if(r===0&&m.b===null) return `<div class="m"><div class="lado gana"><span class="nm">${esc(nombrePar(m.a))}</span></div><div class="pie"><span>Pasa directa</span></div></div>`;
+        const listo=m.a!=null&&m.b!=null, hecho=!!m.g;
+        const lado=(x,s,cual)=>`<div class="lado ${x==null?"vacio":""} ${hecho?(m.g===cual?"gana":"pierde"):""}"><span class="nm">${x==null?"Por decidir":esc(nombrePar(x))}</span><span class="sc">${s??""}</span></div>`;
+        return `<div class="m ${listo&&!hecho?"listo":""}">${lado(m.a,m.sa,"a")}${lado(m.b,m.sb,"b")}${listo?`<div class="pie no-print"><span>${hecho?"Jugado":"Por jugar"}</span><button type="button" data-r="${r}" data-i="${i}">${hecho?"Cambiar":"Poner resultado"}</button></div>`:""}</div>`;
+      }).join("")}</div></div>`).join("");
+    const fin=R[R.length-1][0];
+    if(fin.g){
+      const camp=fin.g==="a"?fin.a:fin.b, sub=fin.g==="a"?fin.b:fin.a;
+      $("#campeon").innerHTML=`<div class="campeon"><div class="t">🏆 Campeones</div><b>${esc(nombrePar(camp))}</b><div class="podio">Subcampeones: ${esc(nombrePar(sub))}</div></div>`;
+    } else $("#campeon").innerHTML="";
+  }
+}
+
+/* ---------- resultado ---------- */
+let edit=null, selG=null;
+function abrirRes(r,i){
+  const m=ST.rondas[r][i]; edit={r,i}; selG=m.g;
+  $("#mResSub").textContent=nombreRonda(r,ST.rondas.length)+" · ¿quién gana?";
+  pintarRes(m); $("#mRes").classList.add("on");
+}
+function pintarRes(m){
+  $("#mResOpc").innerHTML=["a","b"].map(c=>`<button type="button" data-g="${c}" class="${selG===c?"sel":""}">${esc(nombrePar(m[c]))}</button>`).join("");
+  $("#mResMarc").innerHTML=ST.formato>1?`<label class="f">Partidas (opcional)</label><div class="marc"><input type="number" inputmode="numeric" min="0" max="${ST.formato}" id="sa" value="${m.sa??""}" aria-label="Partidas de la primera pareja"><span>–</span><input type="number" inputmode="numeric" min="0" max="${ST.formato}" id="sb" value="${m.sb??""}" aria-label="Partidas de la segunda pareja"></div>`:"";
+}
+function guardarRes(){
+  const m=ST.rondas[edit.r][edit.i];
+  let sa=$("#sa")?$("#sa").value:"", sb=$("#sb")?$("#sb").value:"";
+  sa=sa===""?undefined:+sa; sb=sb===""?undefined:+sb;
+  if(sa!==undefined&&sb!==undefined&&sa!==sb&&!selG) selG=sa>sb?"a":"b";
+  if(!selG){ toast("Elige qué pareja gana"); return; }
+  if(sa!==undefined&&sb!==undefined&&sa!==sb&&((sa>sb)!==(selG==="a"))){ toast("El marcador no cuadra con quien gana"); return; }
+  m.g=selG; m.sa=sa; m.sb=sb;
+  propagar(); guardar(); cerrarRes(); pintar();
+  const R=ST.rondas; if(edit.r===R.length-1) toast("🏆 ¡Tenemos campeones!");
+}
+function borrarRes(){
+  const m=ST.rondas[edit.r][edit.i]; m.g=null; m.sa=m.sb=undefined;
+  propagar(); guardar(); cerrarRes(); pintar();
+}
+function cerrarRes(){ $("#mRes").classList.remove("on"); }
+
+/* ---------- compartir ---------- */
+function textoWa(){
+  const R=ST.rondas, L=[`🍕 *${ST.nombre}*`,""];
+  R.forEach((ronda,r)=>{
+    const ps=ronda.filter(m=>m.a!=null&&m.b!=null);
+    if(!ps.length) return;
+    L.push(`*${nombreRonda(r,R.length)}*`);
+    ps.forEach(m=>{
+      const mar=m.sa!=null&&m.sb!=null?` ${m.sa}-${m.sb} `:" vs ";
+      L.push(`${m.g==="a"?"✅ ":""}${nombrePar(m.a)}${mar}${nombrePar(m.b)}${m.g==="b"?" ✅":""}`);
+    });
+    L.push("");
+  });
+  const fin=R[R.length-1][0]; if(fin.g) L.push(`🏆 Campeones: ${nombrePar(fin.g==="a"?fin.a:fin.b)}`);
+  return L.join("\n");
+}
+
+/* ---------- eventos ---------- */
+$("#jug").addEventListener("input",contarJug);
+$("#btnSortear").addEventListener("click",sortear);
+$("#btnResortear").addEventListener("click",()=>{ $("#jug").value=ST.jugadores.join("\n"); sortear(); toast("Parejas sorteadas de nuevo"); });
+$("#btnVolverJug").addEventListener("click",()=>{ $("#jug").value=ST.jugadores.join("\n"); $("#nombre").value=ST.nombre; $("#formato").value=ST.formato; ST.fase="jugadores"; guardar(); contarJug(); pintar(); });
+$("#btnCuadro").addEventListener("click",()=>{ if(ST.parejas.length<2) return; generarCuadro(); });
+$("#cuadro").addEventListener("click",e=>{ const b=e.target.closest("button[data-r]"); if(b) abrirRes(+b.dataset.r,+b.dataset.i); });
+$("#mResOpc").addEventListener("click",e=>{ const b=e.target.closest("button[data-g]"); if(!b) return; selG=b.dataset.g; $$sel(); });
+function $$sel(){ document.querySelectorAll("#mResOpc button").forEach(b=>b.classList.toggle("sel",b.dataset.g===selG)); }
+$("#mResOk").addEventListener("click",guardarRes);
+$("#mResBorrar").addEventListener("click",borrarRes);
+$("#mResX").addEventListener("click",cerrarRes);
+$("#mRes").addEventListener("click",e=>{ if(e.target.id==="mRes") cerrarRes(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") cerrarRes(); });
+$("#btnWa").addEventListener("click",()=>window.open("https://wa.me/?text="+encodeURIComponent(textoWa()),"_blank","noopener"));
+$("#btnPrint").addEventListener("click",()=>window.print());
+$("#btnNuevo").addEventListener("click",()=>{
+  if(!confirm("¿Empezar un ciego nuevo? Se borra el cuadro actual.")) return;
+  const js=ST?ST.jugadores.join("\n"):""; ST=null; try{ localStorage.removeItem(LS); }catch{}
+  $("#jug").value=js; $("#nombre").value=""; contarJug(); pintar();
+});
+
+ST=cargar(); contarJug(); pintar();
+</script>
+</body>
+</html>

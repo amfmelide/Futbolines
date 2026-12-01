@@ -736,6 +736,12 @@ footer{padding:34px 0 16px}
 .res-line .chip b{color:var(--gold2)}
 @media (min-width:900px){.resumen{max-width:560px}}
 .res-when{color:var(--dim);font-weight:500;text-transform:none;letter-spacing:0}
+.menu-org{display:grid;gap:12px;margin-top:6px}
+.menu-org>*{display:flex;align-items:center;gap:14px;text-align:left;padding:16px;border-radius:16px;border:1px solid var(--line2);background:rgba(255,250,225,.04);color:var(--txt);text-decoration:none;min-height:72px;width:100%}
+.menu-org>*:active{transform:scale(.98)}
+.menu-org .ic{font-size:26px;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:var(--gold-soft);flex-shrink:0}
+.menu-org b{display:block;font-size:16px}
+.menu-org small{display:block;color:var(--dim);font-size:13px;margin-top:2px}
 </style>
 <link rel="stylesheet" href="../fx.css">
 <script src="../fx.js" defer></script>
@@ -857,6 +863,14 @@ try{ if(localStorage.getItem("liga-visto")) document.body.classList.add("vuelta"
 <div class="modal" id="mAdmin" role="dialog" aria-modal="true" aria-labelledby="aTitle"><div class="sheet wide">
   <div class="sh-h"><h2 id="aTitle">Admin</h2><button class="ibtn" data-close aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div id="aBody"></div>
+</div></div>
+
+<div class="modal" id="mMenu" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="sheet">
+  <div class="sh-h"><h2 id="mTitle">Organización</h2><button class="ibtn" data-close aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="menu-org">
+    <button type="button" id="mnRes"><span class="ic">📝</span><span><b>Modificar resultados</b><small>Liga: resultados, parejas y calendario (con contraseña)</small></span></button>
+    <a href="ciego.html" id="mnCiego"><span class="ic">🎲</span><span><b>Hacer un ciego</b><small>Sorteo de parejas 2 contra 2 y cuadro de eliminatorias</small></span></a>
+  </div>
 </div></div>
 
 <div class="modal" id="mLegal" role="dialog" aria-modal="true" aria-labelledby="lTitle"><div class="sheet">
@@ -2022,6 +2036,7 @@ function deshacer(){
    ============================================================ */
 const gl = () => LANG==="gl";
 function abrirAdmin(){ admin?panelAdmin():loginAdmin(); abrirModal("mAdmin"); }
+document.getElementById("mnRes").addEventListener("click",()=>{ cerrarModal("mMenu"); abrirAdmin(); });
 function loginAdmin(){
   $("#aTitle").textContent=gl()?"Acceso organización":"Acceso organización";
   $("#aBody").innerHTML=`
@@ -2403,7 +2418,7 @@ document.addEventListener("keydown",e=>{
   let toques=0, t=null;
   $("#brandBtn").addEventListener("click",()=>{
     toques++; clearTimeout(t); t=setTimeout(()=>toques=0,2000);
-    if(toques>=5){ toques=0; abrirAdmin(); }
+    if(toques>=5){ toques=0; abrirModal("mMenu"); }
   });
 })();
 

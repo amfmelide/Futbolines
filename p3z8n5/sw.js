@@ -1,7 +1,7 @@
 /* Service worker de la Liga O Piorno: permite verla sin cobertura.
    · La página y los datos de la liga → primero la red; sin conexión, la última copia guardada.
    · Solo guarda datos públicos de la liga en este navegador. Los guardados del panel nunca se tocan. */
-const CACHE = "liga-piorno-v1";
+const CACHE = "liga-piorno-v2";
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.add("./")).then(() => self.skipWaiting()).catch(() => self.skipWaiting()));
@@ -48,7 +48,7 @@ self.addEventListener("fetch", (e) => {
     return;
   }
   if (req.method !== "GET" || url.origin !== self.location.origin) return;
-  if (req.mode === "navigate") { e.respondWith(redPrimero(req, "./")); return; }
+  if (req.mode === "navigate") { e.respondWith(redPrimero(req, url.pathname.endsWith("/ciego.html") ? "./ciego.html" : "./")); return; }
   // tipografías e imágenes de la página (carpeta a/): copia guardada y se actualiza en segundo plano
   if (url.pathname.includes("/p3z8n5/a/")) e.respondWith(copiaYActualiza(req));
 });
