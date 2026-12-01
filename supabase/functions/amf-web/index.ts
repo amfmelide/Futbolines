@@ -13,6 +13,8 @@
 //   MESAS_PIN         PIN del control de mesas (index_futbolines.html)
 //   MONTERROSO_PASS   contraseña de la Liga Monterroso (k7m2x9): entrar y guardar ("union-guardar")
 //   SORTEO_PASS       contraseña del sorteo en directo (sorteo.html)
+//   PIORNO_PASS       (opcional) contraseña de la Liga O Piorno (p3z8n5). Si no existe, se usa la huella
+//                     SHA-256("piorno:" + contraseña) guardada en la tabla web_claves (fila "piorno").
 //   TORNEOS_PANEL     ruta del panel de torneos (p. ej. zt4k9m/xxxx.html);
 //                     sólo se entrega tras meter la contraseña del Admin
 // (SUPABASE_URL, SUPABASE_ANON_KEY y SUPABASE_SERVICE_ROLE_KEY ya existen en todas las funciones.)
@@ -90,6 +92,28 @@ async function comprobar(req: Request, accion: string, valor: unknown, secreto: 
 }
 
 const cabecerasSB = { apikey: ANON, Authorization: "Bearer " + ANON };
+
+// Contraseña guardada como huella en la tabla privada web_claves (solo la lee esta función)
+async function sha256hex(t: string) {
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
+  return Array.from(new Uint8Array(d)).map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+async function huellaDe(nombre: string): Promise<string | undefined> {
+  const r = await fetch(`${SB_URL}/rest/v1/web_claves?nombre=eq.${encodeURIComponent(nombre)}&select=huella`, {
+    headers: { apikey: SB_SRV, Authorization: "Bearer " + SB_SRV },
+  });
+  if (!r.ok) return undefined;
+  const f = await r.json();
+  return f?.[0]?.huella;
+}
+// Liga O Piorno: secreto PIORNO_PASS si existe; si no, la huella de web_claves
+async function comprobarPiorno(req: Request, valor: unknown) {
+  const env = Deno.env.get("PIORNO_PASS");
+  if (env) return comprobar(req, "piorno", valor, env);
+  const huella = await huellaDe("piorno");
+  const calc = typeof valor === "string" && valor ? await sha256hex("piorno:" + valor) : "";
+  return comprobar(req, "piorno", calc, huella);
+}
 
 // Tablas que ya eran de lectura pública (se leen con la clave pública, así que se respetan las mismas reglas RLS)
 const TABLAS = new Set(["liga_publica", "calendario_torneos", "recuerdos_ediciones", "recuerdos_medios"]);
@@ -183,6 +207,28 @@ async function atender(req: Request, b: any): Promise<Response> {
       if (!datos || typeof datos !== "object" || !Array.isArray(datos.grupos)) return json({ ok: false, error: "Datos no válidos" }, 400);
       if (JSON.stringify(datos).length > 500_000) return json({ ok: false, error: "Datos demasiado grandes" }, 413);
       const r = await comprobar(req, "monterroso", b.pass, Deno.env.get("MONTERROSO_PASS"));
+      if (!r.ok) return json({ ok: false, espera: r.espera }, r.status);
+      delete datos.passHash;
+      const ahora = new Date().toISOString();
+      const w = await fetch(`${URL_SB}/rest/v1/liga_publica?on_conflict=codigo`, {
+        method: "POST",
+        headers: { apikey: SB_SRV, Authorization: "Bearer " + SB_SRV, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify([{ codigo, datos, updated_at: ahora }]),
+      });
+      if (!w.ok) return json({ ok: false, error: `No se pudo guardar (${w.status}): ${(await w.text()).slice(0, 200)}` }, 502);
+      return json({ ok: true, updated_at: ahora });
+    }
+    case "piorno": {          // Liga O Piorno (p3z8n5)
+      const r = await comprobarPiorno(req, b.pass);
+      return json({ ok: r.ok, espera: r.espera }, r.ok ? 200 : r.status);
+    }
+    case "piorno-guardar": {  // Liga O Piorno (p3z8n5): guarda toda la liga en su fila de liga_publica
+      const codigo = String(b.codigo ?? "");
+      if (!/^liga-piorno-[a-z0-9-]{1,30}$/.test(codigo)) return json({ ok: false, error: "Código no permitido" }, 400);
+      const datos = b.datos;
+      if (!datos || typeof datos !== "object" || !Array.isArray(datos.grupos)) return json({ ok: false, error: "Datos no válidos" }, 400);
+      if (JSON.stringify(datos).length > 500_000) return json({ ok: false, error: "Datos demasiado grandes" }, 413);
+      const r = await comprobarPiorno(req, b.pass);
       if (!r.ok) return json({ ok: false, espera: r.espera }, r.status);
       delete datos.passHash;
       const ahora = new Date().toISOString();
