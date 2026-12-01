@@ -13,6 +13,7 @@
 //   MESAS_PIN         PIN del control de mesas (index_futbolines.html)
 //   MONTERROSO_PASS   contraseña de la Liga Monterroso (k7m2x9): entrar y guardar ("union-guardar")
 //   SORTEO_PASS       contraseña del sorteo en directo (sorteo.html)
+//   PIORNO_PASS       contraseña de la Liga O Piorno (p3z8n5): entrar y guardar ("piorno-guardar")
 //   TORNEOS_PANEL     ruta del panel de torneos (p. ej. zt4k9m/xxxx.html);
 //                     sólo se entrega tras meter la contraseña del Admin
 // (SUPABASE_URL, SUPABASE_ANON_KEY y SUPABASE_SERVICE_ROLE_KEY ya existen en todas las funciones.)
@@ -183,6 +184,28 @@ async function atender(req: Request, b: any): Promise<Response> {
       if (!datos || typeof datos !== "object" || !Array.isArray(datos.grupos)) return json({ ok: false, error: "Datos no válidos" }, 400);
       if (JSON.stringify(datos).length > 500_000) return json({ ok: false, error: "Datos demasiado grandes" }, 413);
       const r = await comprobar(req, "monterroso", b.pass, Deno.env.get("MONTERROSO_PASS"));
+      if (!r.ok) return json({ ok: false, espera: r.espera }, r.status);
+      delete datos.passHash;
+      const ahora = new Date().toISOString();
+      const w = await fetch(`${URL_SB}/rest/v1/liga_publica?on_conflict=codigo`, {
+        method: "POST",
+        headers: { apikey: SB_SRV, Authorization: "Bearer " + SB_SRV, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify([{ codigo, datos, updated_at: ahora }]),
+      });
+      if (!w.ok) return json({ ok: false, error: `No se pudo guardar (${w.status}): ${(await w.text()).slice(0, 200)}` }, 502);
+      return json({ ok: true, updated_at: ahora });
+    }
+    case "piorno": {          // Liga O Piorno (p3z8n5)
+      const r = await comprobar(req, "piorno", b.pass, Deno.env.get("PIORNO_PASS"));
+      return json({ ok: r.ok, espera: r.espera }, r.ok ? 200 : r.status);
+    }
+    case "piorno-guardar": {  // Liga O Piorno (p3z8n5): guarda toda la liga en su fila de liga_publica
+      const codigo = String(b.codigo ?? "");
+      if (!/^liga-piorno-[a-z0-9-]{1,30}$/.test(codigo)) return json({ ok: false, error: "Código no permitido" }, 400);
+      const datos = b.datos;
+      if (!datos || typeof datos !== "object" || !Array.isArray(datos.grupos)) return json({ ok: false, error: "Datos no válidos" }, 400);
+      if (JSON.stringify(datos).length > 500_000) return json({ ok: false, error: "Datos demasiado grandes" }, 413);
+      const r = await comprobar(req, "piorno", b.pass, Deno.env.get("PIORNO_PASS"));
       if (!r.ok) return json({ ok: false, espera: r.espera }, r.status);
       delete datos.passHash;
       const ahora = new Date().toISOString();

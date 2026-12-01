@@ -1,0 +1,2517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Liga O Piorno · Clasificación, calendario y resultados</title>
+<meta name="description" content="Liga de futbolín de O Piorno (Melide): clasificación en directo, calendario por jornadas, resultados, parejas y estadísticas.">
+<meta name="theme-color" content="#0A0C09">
+<!-- Página no listada: fuera de Google y de cualquier buscador. -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Liga O Piorno">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="O Piorno · Restaurante">
+<meta property="og:title" content="Liga O Piorno">
+<meta property="og:description" content="Clasificación, calendario y resultados en directo de la liga de futbolín de O Piorno.">
+<meta property="og:image" content="https://amfmelide.es/p3z8n5/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Liga O Piorno">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://amfmelide.es/p3z8n5/og.jpg">
+<meta name="twitter:title" content="Liga O Piorno">
+<link rel="icon" type="image/png" href="a/fav-64.png">
+<link rel="apple-touch-icon" href="a/touch-180.png">
+<style>
+/* ============================================================
+   A · FUENTES (incrustadas, sin conexiones externas)
+   ============================================================ */
+@font-face{font-family:"Anton";src:url(a/6bdad9da59a0.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url(a/9d7958f1f983.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+/* ============================================================
+   B · VARIABLES DE DISEÑO
+   ============================================================ */
+:root{
+  --f-display:"Anton","Bebas Neue",Impact,"Arial Narrow",sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --bg:#08090B; --bg2:#0D0F12; --card:#121418; --card2:#181B20; --card3:#1F232A;
+  --line:rgba(255,255,255,.075); --line2:rgba(255,255,255,.14);
+  --gold:#E0B12A; --gold2:#F7D35E; --gold-soft:rgba(224,177,42,.13); --gold-line:rgba(224,177,42,.35);
+  --red:#9E1B12; --red2:#6E9B4E; --red-soft:rgba(158,27,18,.22);
+  --orange:#F07A1A;
+  --win:#38C57C; --win-soft:rgba(56,197,124,.14); --loss:#C0574D; --loss-soft:rgba(192,87,77,.14);
+  --txt:#F3EFE7; --dim:#ABA59B; --dim2:#8A857C;
+  --r:16px; --r-sm:10px;
+  --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+  --nav-h:64px;
+  --shadow:0 10px 30px -12px rgba(0,0,0,.7),0 2px 6px -2px rgba(0,0,0,.5);
+}
+
+/* ============================================================
+   C · BASE
+   ============================================================ */
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--bg)}
+body{
+  background-color:var(--bg);color:var(--txt);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  min-height:100vh;min-height:100dvh;overflow-x:hidden;
+  padding-bottom:calc(var(--nav-h) + var(--safe-b) + 12px);
+}
+/* textura sutil + brillos del logo */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(900px 420px at 12% -8%,rgba(158,27,18,.20),transparent 65%),
+    radial-gradient(700px 380px at 100% 0%,rgba(224,177,42,.09),transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+h1,h2,h3,.disp{font-family:var(--f-display);font-weight:400;letter-spacing:.02em;text-transform:uppercase;line-height:1.02}
+a{color:var(--gold2)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+.num,table,.score{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hide{display:none!important}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+/* ============================================================
+   D · CABECERA
+   ============================================================ */
+header.top{
+  position:sticky;top:0;z-index:60;padding-top:var(--safe-t);
+  background:rgba(8,9,11,.82);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
+  border-bottom:1px solid var(--line);
+}
+.hd{display:flex;align-items:center;gap:10px;height:62px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0;flex:1;text-align:left;min-height:44px;-webkit-tap-highlight-color:transparent;user-select:none}
+.brand img{width:42px;height:42px;border-radius:11px;object-fit:cover;box-shadow:0 0 0 1px var(--gold-line),0 0 18px -4px rgba(224,177,42,.45);transition:transform .15s}
+.brand:active img{transform:scale(.92)}
+.brand b{display:block;font-family:var(--f-display);font-weight:400;font-size:20px;letter-spacing:.04em;line-height:1;text-transform:uppercase;white-space:nowrap}
+.brand small{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand .tx{min-width:0}
+.hd-act{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.ibtn{width:44px;height:44px;display:inline-grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--dim);transition:.15s}
+
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden;height:44px}
+.lang button{min-width:40px;padding:0 9px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--dim)}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#140c02}
+.sync{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:11.5px;color:var(--dim);white-space:nowrap}
+.sync i{width:7px;height:7px;border-radius:50%;background:var(--win);box-shadow:0 0 0 0 rgba(56,197,124,.6);animation:pulse 2.4s infinite}
+.sync.old i{background:var(--gold);animation:none}
+.sync.off i{background:var(--loss);animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(56,197,124,.55)}70%{box-shadow:0 0 0 7px rgba(56,197,124,0)}100%{box-shadow:0 0 0 0 rgba(56,197,124,0)}}
+.sync-row{display:flex;justify-content:flex-end}
+@media (max-width:520px){.hd .sync{display:none}.brand b{font-size:18px}}
+@media (max-width:420px){#btnShare{display:none}.lang button{min-width:36px;padding:0 6px}}
+@media (min-width:521px){.sync-mob{display:none!important}}
+
+/* ============================================================
+   E · PORTADA (hero)
+   ============================================================ */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.bleed-bg{position:absolute;inset:-14% 0;background:radial-gradient(600px 340px at 85% 50%,rgba(110,155,78,.28),transparent 70%),radial-gradient(500px 300px at 15% 40%,rgba(242,194,48,.16),transparent 70%);opacity:1}
+
+.hero .wrap{position:relative;z-index:1;padding-top:26px;padding-bottom:22px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+.kicker::before{content:"";width:22px;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+.hero h1{font-size:clamp(46px,13vw,96px);margin:10px 0 4px;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1.4px var(--gold);text-shadow:0 0 30px rgba(224,177,42,.25)}
+.hero h1 span{color:var(--red2)}
+.hero p.lead{color:var(--dim);max-width:520px;font-size:14px}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}
+@media (min-width:760px){.hero-grid{grid-template-columns:1.3fr 1fr}}
+.panel{background:linear-gradient(180deg,rgba(24,27,32,.88),rgba(18,20,24,.88));border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow);backdrop-filter:blur(6px)}
+.prog-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+.lbl{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.prog-top .big{font-family:var(--f-display);font-size:30px;line-height:1;color:var(--txt)}
+.prog-top .big small{font-size:15px;color:var(--dim);margin-left:2px}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--orange) 70%,var(--gold2));box-shadow:0 0 16px rgba(240,122,26,.45);transition:width 1.2s cubic-bezier(.23,1,.32,1)}
+.bar .mid{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:rgba(255,255,255,.35);border-radius:2px}
+.prog-leg{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim);margin-top:8px}
+.cd{display:flex;gap:8px;margin-top:10px}
+.cd div{flex:1;text-align:center;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:8px 4px}
+.cd b{display:block;font-family:var(--f-display);font-weight:400;font-size:28px;line-height:1;color:var(--gold2)}
+.cd span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.cd-note{font-size:12px;color:var(--dim);margin-top:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgba(0,0,0,.4);border:1px solid var(--line);font-size:12px;color:var(--dim)}
+.chip b{color:var(--txt);font-weight:700}
+
+/* ============================================================
+   F · NAVEGACIÓN (abajo en móvil, arriba en escritorio)
+   ============================================================ */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(10,11,14,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding-bottom:var(--safe-b)}
+nav.tabs .in{display:grid;grid-template-columns:repeat(6,1fr);max-width:1120px;margin:0 auto}
+nav.tabs button{height:var(--nav-h);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10.5px;font-weight:600;color:var(--dim2);position:relative;transition:color .2s}
+nav.tabs button svg{width:22px;height:22px}
+nav.tabs .shl{display:none}
+@media (max-width:859px){nav.tabs .lgl{display:none}nav.tabs .shl{display:inline}}
+nav.tabs button[aria-selected="true"]{color:var(--gold2)}
+nav.tabs button[aria-selected="true"]::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--red),var(--gold));box-shadow:0 0 12px rgba(224,177,42,.6)}
+@media (min-width:860px){
+  body{padding-bottom:30px}
+  nav.tabs{position:sticky;top:calc(62px + var(--safe-t));bottom:auto;border-top:0;border-bottom:1px solid var(--line);padding:0;background:rgba(8,9,11,.86)}
+  nav.tabs .in{display:flex;gap:4px;padding:0 16px}
+  nav.tabs button{flex-direction:row;height:52px;padding:0 16px;font-size:13.5px;gap:8px}
+  nav.tabs button svg{width:18px;height:18px}
+  nav.tabs button[aria-selected="true"]::before{top:auto;bottom:0;left:10px;right:10px;border-radius:4px 4px 0 0}
+}
+
+/* ============================================================
+   G · SECCIONES Y COMPONENTES COMUNES
+   ============================================================ */
+main{padding:22px 0 10px}
+@media (min-width:860px){main{padding-top:34px}}
+.sec{display:none}
+.sec.on{display:block}
+.sec.on.anim{animation:secIn .45s cubic-bezier(.23,1,.32,1)}
+@keyframes secIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.anim .st{animation:rise .5s cubic-bezier(.23,1,.32,1) both;animation-delay:calc(var(--i,0) * 38ms)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sec-h h2{font-size:clamp(30px,8vw,44px)}
+.sec-h h2 small{display:block;font-family:var(--f-body);font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--gold2);margin-bottom:6px}
+.tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.seg button{min-height:38px;min-width:44px;padding:0 14px;border-radius:10px;font-size:13px;font-weight:700;color:var(--dim);transition:.2s}
+.seg button[aria-pressed="true"]{background:linear-gradient(180deg,var(--red2),var(--red));color:#fff;box-shadow:0 4px 14px -4px rgba(158,27,18,.8),inset 0 1px 0 rgba(255,255,255,.15)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;font-size:13.5px;font-weight:700;background:linear-gradient(180deg,var(--red2),var(--red));color:#fff;box-shadow:0 6px 16px -6px rgba(158,27,18,.8),inset 0 1px 0 rgba(255,255,255,.14);transition:.15s}
+
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a0f02;box-shadow:0 6px 16px -6px rgba(224,177,42,.7)}
+.btn.ghost{background:var(--card);border:1px solid var(--line2);color:var(--txt);box-shadow:none}
+
+.btn.sm{min-height:38px;padding:0 12px;font-size:12.5px}
+.btn.danger{background:transparent;border:1px solid rgba(192,87,77,.5);color:#E68A80;box-shadow:none}
+.btn:disabled{opacity:.5;cursor:default}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.star{color:var(--gold2);font-size:.85em;margin-left:4px;text-shadow:0 0 10px rgba(224,177,42,.5)}
+.empty{padding:34px 18px;text-align:center;color:var(--dim);font-size:14px}
+.note{font-size:12px;color:var(--dim);margin-top:12px;line-height:1.6}
+.grid2{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+
+/* skeletons */
+.sk{position:relative;overflow:hidden;background:rgba(255,255,255,.05);border-radius:10px}
+.sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent);animation:shim 1.3s infinite}
+@keyframes shim{to{transform:translateX(100%)}}
+.sk-row{height:52px;margin-bottom:8px}
+
+/* ============================================================
+   H · CLASIFICACIÓN
+   ============================================================ */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--r)}
+table.clas{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;min-width:320px}
+table.clas th{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-align:center;padding:12px 6px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.2);white-space:nowrap}
+table.clas th.l{text-align:left}
+table.clas td{text-align:center;padding:0 6px;height:56px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.clas tr:last-child td{border-bottom:0}
+table.clas td.nm{text-align:left;width:100%;max-width:1px;overflow:hidden;text-overflow:ellipsis}
+table.clas td.nm button{display:block;width:100%;text-align:left;min-height:44px;font-weight:650;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+table.clas td.pts{font-family:var(--f-display);font-size:21px;color:var(--txt);min-width:44px}
+table.clas td.ds.pos{color:var(--win)} table.clas td.ds.neg{color:var(--loss)}
+table.clas td.muted{color:var(--dim)}
+.pos{display:flex;align-items:center;gap:6px;justify-content:flex-start;padding-left:4px}
+.pos b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;font-family:var(--f-display);font-weight:400;font-size:16px;background:rgba(255,255,255,.05);color:var(--dim)}
+.mv{font-size:10px;width:12px;text-align:center;line-height:1}
+.mv.up{color:var(--win)} .mv.dn{color:var(--loss)} .mv.eq{color:var(--dim2)}
+tr.top1 td{background:rgba(224,177,42,.10)}
+tr.top1 .pos b{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a0f02;box-shadow:0 0 14px rgba(224,177,42,.5)}
+tr.top2 td{background:rgba(158,27,18,.16)}
+tr.top2 .pos b{background:linear-gradient(180deg,var(--red2),var(--red));color:#fff}
+tr.top1 td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
+tr.top2 td:first-child{box-shadow:inset 3px 0 0 var(--red2)}
+.form{display:inline-flex;gap:4px;align-items:center}
+.form i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.12)}
+.form i.V{background:var(--win);box-shadow:0 0 6px rgba(56,197,124,.5)}
+.form i.D{background:var(--loss)}
+.form.mini{display:none;margin-top:3px}
+@media (max-width:560px){.c-fo{display:none}.form.mini{display:flex}table.clas td.nm button{min-height:0;padding:6px 0 0}table.clas td{height:60px}}
+@media (max-width:440px){.c-sf,.c-sc{display:none}table.clas{font-size:13.5px}table.clas td{padding:0 4px}.pos{gap:3px;padding-left:2px}table.clas td.nm button{font-size:13.5px}}
+@media (min-width:700px){table.clas td:not(.nm):not(:first-child),table.clas th:not(.l){min-width:46px}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:var(--dim);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px}
+.leaders{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.leader{padding:12px 14px;position:relative;overflow:hidden}
+.leader::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(224,177,42,.25),transparent 70%)}
+.leader .lbl{color:var(--gold2)}
+.leader b{display:block;font-size:15px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.leader span{font-size:12px;color:var(--dim)}
+
+/* ============================================================
+   I · CALENDARIO Y PARTIDOS
+   ============================================================ */
+.jnav{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.jnav select{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card);padding:0 12px;font-weight:700;font-size:14px}
+.jstrip{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;margin-bottom:6px}
+.jstrip::-webkit-scrollbar{display:none}
+.jchip{flex:0 0 auto;width:40px;height:44px;border-radius:11px;display:grid;place-items:center;font-family:var(--f-display);font-size:17px;background:var(--card);border:1px solid var(--line);color:var(--dim);position:relative}
+.jchip.done{color:var(--txt)}
+.jchip.done::after{content:"";position:absolute;bottom:6px;width:14px;height:3px;border-radius:2px;background:var(--win)}
+.jchip.part::after{content:"";position:absolute;bottom:6px;width:14px;height:3px;border-radius:2px;background:var(--gold)}
+.jchip[aria-current="true"]{background:linear-gradient(180deg,var(--red2),var(--red));color:#fff;border-color:transparent}
+.jsep{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 4px;font-size:9px;font-weight:800;letter-spacing:.14em;color:var(--gold2)}
+.jsep::before,.jsep::after{content:"";width:1px;height:10px;background:var(--gold-line)}
+.jhead{padding:16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:relative;overflow:hidden}
+.jhead h3{font-size:30px}
+.jhead .meta{font-size:13px;color:var(--dim);display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+.jhead .meta span{display:inline-flex;align-items:center;gap:5px}
+.jhead .meta svg{width:15px;height:15px}
+.phase{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:800;letter-spacing:.16em}
+.phase.ida{background:var(--gold-soft);color:var(--gold2);border:1px solid var(--gold-line)}
+.phase.vuelta{background:var(--red-soft);color:#F0857A;border:1px solid rgba(210,58,38,.4)}
+.alert{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--gold-soft);border:1px solid var(--gold-line);color:var(--txt);font-size:13px;margin-bottom:12px}
+.alert svg{color:var(--gold2);margin-top:1px}
+.alert b{color:var(--gold2)}
+.matches{display:grid;gap:10px}
+@media (min-width:760px){.matches{grid-template-columns:1fr 1fr}}
+.match{padding:12px 14px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.match .tm{min-width:0;font-weight:650;font-size:14px;line-height:1.25}
+.match .tm.r{text-align:right}
+.match .tm>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.match .tm small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dim2);margin-top:3px}
+.match .tm.win>span{color:var(--txt)} .match .tm.lose>span{color:var(--dim)}
+.match .tm.win small{color:var(--win)}
+.score{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:76px}
+.score b{font-family:var(--f-display);font-weight:400;font-size:30px;line-height:1;display:flex;gap:8px;align-items:center}
+.score b i{font-style:normal;color:var(--dim2);font-size:22px}
+.score b .w{color:var(--txt)} .score b .l{color:var(--dim)}
+.score small{font-size:11px;color:var(--dim);white-space:nowrap}
+.score .tbd{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:7px 10px;border-radius:8px;border:1px dashed var(--line2)}
+.wo{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--orange)}
+.rest{padding:12px 14px;display:flex;align-items:center;gap:10px;color:var(--dim);font-size:13.5px;border-style:dashed}
+.rest b{color:var(--txt)}
+
+/* resultados */
+.res{padding:12px 14px}
+.res-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.res-top .g{color:var(--gold2)}
+.res .match{padding:0;box-shadow:none;background:none;border:0}
+.sets{display:flex;justify-content:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+.sets span{font-size:12px;font-weight:700;padding:4px 9px;border-radius:7px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--dim)}
+.sets span.a{color:var(--txt);border-color:rgba(56,197,124,.3);background:var(--win-soft)}
+.sets span.b{color:var(--txt);border-color:rgba(56,197,124,.3);background:var(--win-soft)}
+
+/* ============================================================
+   J · PAREJAS
+   ============================================================ */
+.pgrid{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:640px){.pgrid{grid-template-columns:1fr 1fr}}
+@media (min-width:980px){.pgrid{grid-template-columns:1fr 1fr 1fr}}
+.pcard{padding:14px;text-align:left;width:100%;display:block;position:relative;overflow:hidden;transition:transform .2s,border-color .2s}
+
+.pcard .ph{display:flex;gap:12px;align-items:center}
+.pbadge{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:var(--f-display);font-size:22px;background:rgba(255,255,255,.05);border:1px solid var(--line);flex-shrink:0}
+.pbadge.p1{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a0f02;border:0}
+.pbadge.p2{background:linear-gradient(180deg,var(--red2),var(--red));color:#fff;border:0}
+.pcard h3{font-family:var(--f-body);text-transform:none;letter-spacing:0;font-weight:750;font-size:16px;line-height:1.2}
+.pcard .pj{font-size:12px;color:var(--dim);margin-top:2px}
+.pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.pstats div{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.pstats b{display:block;font-family:var(--f-display);font-weight:400;font-size:22px;line-height:1.05}
+.pstats span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.pnext{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:10px;font-size:12.5px;color:var(--dim);border-top:1px solid var(--line);padding-top:10px}
+.pnext b{color:var(--txt);font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist{display:grid;gap:6px;margin-top:10px}
+.hrow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:9px 11px;border-radius:10px;background:rgba(0,0,0,.25);border:1px solid var(--line);font-size:13px}
+.hrow .rj{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--dim2);width:30px}
+.hrow .rival{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fsec{margin-top:16px}.fsec .gtitle{display:flex;justify-content:space-between;align-items:baseline}.fsec .gtitle small{color:var(--dim);font-weight:600;letter-spacing:.04em;text-transform:none}
+.fvta{margin-top:16px}.fvta summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;border:1px dashed var(--line2);color:var(--dim);font-size:13px;font-weight:600}
+.fvta summary::-webkit-details-marker{display:none}.fvta summary::after{content:"＋";color:var(--gold2)}.fvta[open] summary::after{content:"－"}
+.pnext.faltan{flex-direction:column;align-items:flex-start;gap:4px}.pnext.faltan b{white-space:normal;line-height:1.45;font-weight:600}
+.tag{display:inline-grid;place-items:center;min-width:52px;height:26px;padding:0 7px;border-radius:7px;font-size:12px;font-weight:800}
+.tag.V{background:var(--win-soft);color:var(--win)} .tag.D{background:var(--loss-soft);color:#E0877E} .tag.P{background:rgba(255,255,255,.05);color:var(--dim)}
+
+/* ============================================================
+   K · ESTADÍSTICAS
+   ============================================================ */
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+@media (min-width:760px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{padding:14px;position:relative;overflow:hidden}
+.kpi b{display:block;font-family:var(--f-display);font-weight:400;font-size:40px;line-height:1;margin-top:8px}
+.kpi b.gold{color:var(--gold2)}
+.kpi small{font-size:12px;color:var(--dim)}
+.rank{padding:14px}
+.rank h3{font-size:20px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.rank h3 svg{color:var(--gold2)}
+.rrow{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.rrow:last-child{border-bottom:0}
+.rrow .n{font-family:var(--f-display);color:var(--dim2);font-size:16px}
+.rrow .v{font-family:var(--f-display);font-size:19px}
+.rrow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rrow .bar2{grid-column:2/4;height:4px;border-radius:3px;background:rgba(255,255,255,.05);overflow:hidden;margin-top:-4px}
+.rrow .bar2 i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:3px}
+.chart{padding:14px}
+.chart svg{width:100%;height:auto;display:block}
+.chart .axis{font-size:11px;fill:var(--dim2);font-family:var(--f-body)}
+.pick{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.pick button{min-height:36px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:rgba(0,0,0,.25);font-size:12px;font-weight:600;color:var(--dim)}
+.pick button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold2);background:var(--gold-soft)}
+.gtitle{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);margin:4px 0 8px}
+
+/* ============================================================
+   L · INFO
+   ============================================================ */
+.flow{display:grid;gap:10px;grid-template-columns:1fr}
+@media (min-width:760px){.flow{grid-template-columns:repeat(3,1fr)}}
+.step{padding:16px;position:relative}
+.step .n{font-family:var(--f-display);font-size:54px;line-height:.9;color:transparent;-webkit-text-stroke:1.2px var(--gold)}
+.step h3{font-size:22px;margin:8px 0 6px}
+.step p{font-size:13.5px;color:var(--dim)}
+.viz{display:flex;gap:5px;margin-top:12px;flex-wrap:wrap}
+.viz i{width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.viz i.on{background:linear-gradient(180deg,var(--red2),var(--red));border-color:transparent}
+.viz i.ball{border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFB45A,var(--orange) 55%,#9A3D05);border:0}
+.pts-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.ptsbox{padding:14px;text-align:center}
+.ptsbox .r{font-family:var(--f-display);font-size:26px;color:var(--dim)}
+.ptsbox .p{font-family:var(--f-display);font-size:44px;line-height:1;color:var(--gold2);margin-top:4px}
+.ptsbox small{display:block;font-size:12px;color:var(--dim);margin-top:4px}
+.ol{list-style:none;counter-reset:c;display:grid;gap:10px;margin-top:10px}
+.ol li{counter-increment:c;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;font-size:14px;color:var(--dim)}
+.ol li::before{content:counter(c);width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-family:var(--f-display);font-size:18px;color:#1a0f02;background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.ol li b{color:var(--txt)}
+.info-block{padding:16px;margin-top:12px}
+.info-block h3{font-size:24px;margin-bottom:6px}
+.info-block p{color:var(--dim);font-size:14px}
+footer{padding:26px 0 10px;color:var(--dim2);font-size:12px;text-align:center}
+footer button{color:var(--dim);text-decoration:underline;min-height:44px;padding:0 6px}
+
+/* ============================================================
+   M · MODALES, TOAST, TV
+   ============================================================ */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.66);backdrop-filter:blur(4px)}
+.modal.on{display:flex;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet{width:100%;max-width:640px;max-height:92vh;max-height:92dvh;overflow:auto;background:linear-gradient(180deg,#1A1D23,#111317);border:1px solid var(--line2);border-radius:22px 22px 0 0;padding:18px 16px calc(20px + var(--safe-b));animation:up .28s cubic-bezier(.23,1,.32,1)}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+@media (min-width:700px){.modal{align-items:center}.sheet{border-radius:22px;padding:22px}}
+.sheet.wide{max-width:860px}
+.sh-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.sh-h h2{font-size:28px}
+label.f{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:12px 0 6px}
+input.f,select.f,textarea.f{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line2);background:#0B0C0F;padding:0 12px;font-size:15px}
+textarea.f{padding:10px 12px}
+input.f:focus,select.f:focus{border-color:var(--gold);outline:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.msg{font-size:13px;margin-top:10px}
+.msg.ok{color:var(--win)} .msg.err{color:#EE8A80}
+.adm-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none}
+.adm-tabs button{flex:0 0 auto;min-height:40px;padding:0 13px;border-radius:10px;border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--dim);background:var(--card)}
+.adm-tabs button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold2);background:var(--gold-soft)}
+.ed{padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25);margin-bottom:10px}
+.ed-nm{font-weight:700;font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ed-sets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.setin{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 4px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.setin.bad{border-color:rgba(238,138,128,.7);background:rgba(192,87,77,.1)}
+.setin label{font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--dim)}
+.setin div{display:flex;align-items:center;gap:4px}
+.setin input{width:44px;height:44px;text-align:center;border-radius:10px;border:1px solid var(--line2);background:#0B0C0F;font-size:18px;font-weight:700}
+.setin input:focus{border-color:var(--gold);outline:none}
+@media (max-width:560px){.ed-sets{grid-template-columns:1fr}.setin{flex-direction:row;justify-content:space-between;padding:6px 12px}}
+.pitem{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.22);margin-bottom:8px}
+.pitem input.f{flex:1;min-width:140px}
+.chk{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:13px;color:var(--dim)}
+.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.dirty{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--gold2)}
+.dirty::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold2)}
+#toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + var(--safe-b) + 14px);transform:translate(-50%,20px);opacity:0;z-index:200;background:#1D2026;border:1px solid var(--line2);color:var(--txt);padding:11px 16px;border-radius:12px;font-size:13.5px;box-shadow:var(--shadow);transition:.25s;pointer-events:none;max-width:90vw}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.ok{border-color:rgba(56,197,124,.5)} #toast.err{border-color:rgba(238,138,128,.6)}
+.share-prev{margin-top:12px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+.share-prev img{display:block;width:100%;height:auto}
+
+#tv{position:fixed;inset:0;z-index:300;background:var(--bg);display:none;flex-direction:column;padding:3vh 4vw}
+#tv.on{display:flex}
+#tv::before{content:"";position:absolute;inset:0;background:radial-gradient(1200px 600px at 0 0,rgba(158,27,18,.25),transparent 60%),radial-gradient(900px 500px at 100% 0,rgba(224,177,42,.12),transparent 60%);pointer-events:none}
+.tv-h{position:relative;display:flex;align-items:center;gap:2vw;margin-bottom:2.4vh}
+.tv-h img{width:clamp(56px,7vh,110px);height:clamp(56px,7vh,110px);border-radius:16px;box-shadow:0 0 0 2px var(--gold-line)}
+.tv-h h2{font-size:clamp(34px,6.2vh,92px)}
+.tv-h p{font-size:clamp(14px,2.2vh,30px);color:var(--gold2);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.tv-x{position:absolute;right:0;top:0}
+.tv-body{position:relative;flex:1;overflow:hidden}
+.tv-body table.clas{font-size:clamp(16px,2.9vh,40px)}
+.tv-body table.clas td{height:clamp(44px,7vh,96px)}
+.tv-body table.clas td.nm button{font-size:inherit}
+.tv-body table.clas td.pts{font-size:1.5em}
+.tv-body table.clas th{font-size:clamp(11px,1.6vh,22px)}
+.tv-body .pos b{width:1.6em;height:1.6em;font-size:1em}
+.tv-body .form i{width:.55em;height:.55em}
+.tv-body .matches{grid-template-columns:1fr 1fr;gap:1.6vh 1.6vw}
+.tv-body .match{padding:2vh 1.6vw;font-size:clamp(16px,2.8vh,38px)}
+.tv-body .match .tm{font-size:1em}
+.tv-body .score b{font-size:2em}
+.tv-body .score small{font-size:.55em}
+.tv-body .score .tbd{font-size:.5em}
+.tv-body .rest{font-size:clamp(14px,2.4vh,32px)}
+.tv-foot{position:relative;display:flex;align-items:center;gap:2vw;margin-top:2vh;color:var(--dim);font-size:clamp(12px,1.8vh,24px)}
+.tv-prog{flex:1;height:6px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.tv-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold))}
+.tv-fade{animation:secIn .6s}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms;transition-duration:.01ms;scroll-behavior:auto!important}
+}
+
+/* ============================================================
+   N · IMPRESIÓN (fondo blanco, solo lo útil)
+   ============================================================ */
+#printArea{display:none}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff!important;color:#000;padding:0;font-size:11pt}
+  body::before,header.top,nav.tabs,.hero,main,footer,.modal,#toast,#tv{display:none!important}
+  #printArea{display:block!important}
+  #printArea h1{font-family:var(--f-display);font-size:24pt;margin-bottom:2mm;color:#000}
+  #printArea h2{font-family:var(--f-display);font-size:16pt;margin:6mm 0 2mm;color:#9E1B12}
+  #printArea .ps{font-size:10pt;color:#444;margin-bottom:4mm}
+  #printArea table{width:100%;border-collapse:collapse;font-size:10.5pt;page-break-inside:avoid}
+  #printArea th,#printArea td{border-bottom:1px solid #ccc;padding:5px 6px;text-align:center;color:#000}
+  #printArea th{font-size:8.5pt;text-transform:uppercase;letter-spacing:.06em;color:#555;border-bottom:1.5px solid #000}
+  #printArea td.l,#printArea th.l{text-align:left}
+  #printArea .pj{page-break-inside:avoid;margin-bottom:3mm}
+  #printArea .pj h3{font-family:var(--f-body);font-size:11pt;font-weight:700;text-transform:none;letter-spacing:0;margin:3mm 0 1mm}
+}
+
+@media (hover:hover) and (pointer:fine){
+.ibtn:hover{color:var(--txt);border-color:var(--line2)}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost:hover{border-color:var(--gold-line)}
+table.clas td.nm button:hover{color:var(--gold2)}
+.pcard:hover{transform:translateY(-2px);border-color:var(--gold-line)}
+}
+
+/* ============================================================
+   Z · REDISEÑO 2026 (capa visual; la lógica no cambia)
+   ============================================================ */
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(a/24e6c99ca08b.woff2) format("woff2")}
+:root{
+  --f-serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --bg:#070605; --bg2:#0D0B0A; --card:#131110; --card2:#191615; --card3:#221E1C;
+  --line:rgba(255,240,225,.08); --line2:rgba(255,240,225,.15);
+  --acc:#F2C230; --acc2:#FFD966; --acc-ink:#1A1503;
+  --gold:var(--acc); --gold2:var(--acc2); --gold-soft:rgba(242,194,48,.12); --gold-line:rgba(242,194,48,.38);
+  --red:#2A2522; --red2:#6B625C; --red-soft:rgba(255,240,225,.06); --orange:var(--acc);
+  --txt:#F5EFE8; --dim:#B0A69C; --dim2:#8F867D;
+  --r:20px; --r-sm:12px;
+  --ease:cubic-bezier(.23,1,.32,1);
+  --hd-h:64px;
+  --shadow:0 18px 40px -24px rgba(0,0,0,.9);
+}
+html{scroll-padding-top:calc(var(--hd-h) + var(--safe-t) + 8px)}
+body{-webkit-tap-highlight-color:transparent;background-color:var(--bg)}
+body::before{
+  background:
+    radial-gradient(760px 420px at 88% -6%,rgba(242,194,48,.16),transparent 62%),
+    radial-gradient(620px 380px at -10% 30%,rgba(242,194,48,.06),transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+a,button,[role=tab]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+h1,h2,h3,.disp{letter-spacing:-.01em}
+.ser{font-family:var(--f-serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;color:var(--acc2)}
+:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
+
+/* cabecera fija: transparente arriba, translúcida al bajar */
+header.top{position:fixed;left:0;right:0;top:0;background:transparent;border-bottom:1px solid transparent;backdrop-filter:none;-webkit-backdrop-filter:none;transition:background-color .25s var(--ease),border-color .25s var(--ease)}
+header.top.scrolled{background:rgba(7,6,5,.72);border-bottom-color:var(--line);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%)}
+.hd{height:var(--hd-h)}
+.brand img{border-radius:12px;box-shadow:0 0 0 1px var(--gold-line)}
+.ibtn,.lang{border-radius:999px;background:rgba(19,17,16,.7)}
+.lang button{min-width:44px}
+.lang button[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink)}
+.sync{background:rgba(19,17,16,.7)}
+.hd-cta{display:none}
+@media (min-width:860px){.hd-cta{display:inline-flex}}
+
+/* botones píldora */
+.btn{border-radius:999px;min-height:44px;padding:0 22px;background:var(--acc);color:var(--acc-ink);box-shadow:0 10px 26px -12px rgba(242,194,48,.8);transition:transform .16s var(--ease),filter .16s var(--ease),box-shadow .16s var(--ease)}
+.btn.gold{background:var(--acc);color:var(--acc-ink)}
+.btn.ghost{background:rgba(255,240,225,.04);border:1px solid var(--line2);color:var(--txt)}
+.btn.sm{min-height:44px;padding:0 16px}
+.btn.danger{background:transparent}
+.btn:active,.ibtn:active,.seg button:active,.jchip:active,.pick button:active,.adm-tabs button:active,nav.tabs button:active,.thumbs button:active,.fab:active{transform:scale(.97)}
+.ibtn,.seg button,.jchip,.pick button,.adm-tabs button{transition:transform .16s var(--ease),background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease)}
+.seg{border-radius:999px;padding:4px}
+.seg button{border-radius:999px;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);box-shadow:none}
+.pick button,.adm-tabs button{min-height:44px;border-radius:999px;padding:0 14px}
+
+/* ---------- PORTADA ---------- */
+.hero{border-bottom:0;overflow:hidden;padding-top:calc(var(--hd-h) + var(--safe-t))}
+.hero-word{position:absolute;left:50%;top:calc(var(--hd-h) + 2vh);transform:translateX(-50%);font-family:var(--f-display);font-size:clamp(120px,27vw,400px);line-height:.8;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px rgba(255,240,225,.06);white-space:nowrap;pointer-events:none;user-select:none}
+.hero .wrap{padding-top:18px;padding-bottom:56px}
+.hero-in{display:grid;grid-template-columns:1fr;gap:28px;align-items:center}
+@media (max-width:899px){.hero-media{display:contents}.hero-media .visor{order:-3;margin-top:14px}.hero-media .thumbs{order:-2;margin-top:-14px}.hero-media .cdp{order:1;margin-top:0}.hero-in{gap:22px}}
+@media (min-width:900px){.hero-in{grid-template-columns:1.05fr .95fr;gap:56px}.hero .wrap{padding-top:44px;padding-bottom:84px}}
+.kicker{font-size:11px;letter-spacing:.24em;color:var(--dim)}
+.kicker::before{width:26px;height:1px;background:var(--acc)}
+.hero h1{font-size:clamp(58px,15vw,124px);line-height:.9;margin:16px 0 14px;letter-spacing:-.015em}
+.hero h1 span{font-family:var(--f-serif);font-style:italic;text-transform:none;color:var(--acc2);letter-spacing:-.01em;font-size:1.02em;padding-right:.04em}
+.hero h1 em{font-style:normal;color:var(--txt);-webkit-text-stroke:0;text-shadow:none}
+.hero p.lead{font-size:16px;line-height:1.6;max-width:46ch;color:var(--dim)}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.hero-cta .btn{min-height:50px;padding:0 26px;font-size:14.5px}
+.keydata{margin-top:28px;padding:18px 20px;border-radius:var(--r);background:rgba(19,17,16,.72);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.panel{border-radius:var(--r);background:rgba(19,17,16,.72);box-shadow:none}
+.bar{height:8px}
+.bar i{background:var(--acc);box-shadow:0 0 18px rgba(242,194,48,.45)}
+.prog-top .big{font-size:40px}
+.chip{background:transparent}
+.chip b{font-family:var(--f-display);font-weight:400;font-size:15px;letter-spacing:.01em}
+
+.visor{position:relative;aspect-ratio:5/4;border-radius:var(--r);overflow:visible}
+.visor .frame{position:absolute;inset:0;border-radius:var(--r);overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:0 40px 80px -40px rgba(242,194,48,.35),0 30px 60px -30px rgba(0,0,0,.9)}
+.vimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:blur(8px);transform:scale(1.03);transition:opacity .45s var(--ease),filter .45s var(--ease),transform .6s var(--ease)}
+.vimg.on{opacity:1;filter:none;transform:none}
+.hero h1 span{white-space:nowrap}
+.vimg.logo{object-fit:contain;background:radial-gradient(circle at 50% 50%,#1c2417,#070806 70%);padding:6%}
+.sticker{position:absolute;right:-6px;top:-18px;width:112px;height:112px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(12deg);box-shadow:0 14px 30px -12px rgba(242,194,48,.8);z-index:2;text-align:center;line-height:1}
+.sticker b{font-family:var(--f-display);font-weight:400;font-size:38px;line-height:.95}
+.sticker span{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.sticker small{font-family:var(--f-serif);font-style:italic;font-size:15px;margin-top:3px}
+@media (min-width:900px){.sticker{width:132px;height:132px;right:-22px;top:-26px}.sticker b{font-size:46px}}
+.thumbs{display:flex;gap:10px;margin-top:14px}
+.thumbs button{width:64px;height:52px;border-radius:12px;overflow:hidden;border:1px solid var(--line2);opacity:.55;transition:opacity .2s var(--ease),border-color .2s var(--ease),transform .16s var(--ease);padding:0;min-height:44px}
+.thumbs button img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button[aria-pressed="true"]{opacity:1;border-color:var(--acc)}
+.cdp{margin-top:14px;padding:16px 18px}
+.cd div{border-radius:14px;background:rgba(0,0,0,.35)}
+.cd b{color:var(--txt)}
+
+/* entrada escalonada de la portada */
+.intro{animation:introIn .7s var(--ease) both;animation-delay:calc(var(--d,0) * 70ms)}
+@keyframes introIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero-media.intro{animation-name:introMedia}
+@keyframes introMedia{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+
+/* franja inclinada */
+.band-wrap{overflow:hidden;padding:8px 0;margin-top:-8px;position:relative;z-index:2}
+.band{position:relative;margin:0 -3vw;transform:rotate(-1deg);background:var(--acc);color:var(--acc-ink);overflow:hidden;padding:5px 0;box-shadow:0 12px 26px -20px rgba(242,194,48,.7)}
+.band-in{display:flex;width:max-content;animation:marq 38s linear infinite}
+.band-in span{font-family:var(--f-display);font-size:clamp(13px,1.6vw,16px);letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;padding-right:28px}
+.band-in span i{font-style:normal;font-size:.62em;vertical-align:.22em;padding-left:28px}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* navegación de secciones */
+nav.tabs{background:rgba(7,6,5,.86)}
+nav.tabs button[aria-selected="true"]{color:var(--acc2)}
+nav.tabs button[aria-selected="true"]::before{background:var(--acc);box-shadow:0 0 12px rgba(242,194,48,.55)}
+@media (min-width:860px){
+  nav.tabs{top:calc(var(--hd-h) + var(--safe-t));margin-top:44px;background:rgba(7,6,5,.72);border-bottom:1px solid var(--line)}
+  nav.tabs .in{gap:6px;padding:8px 16px}
+  nav.tabs button{height:44px;border-radius:999px;padding:0 18px}
+  nav.tabs button[aria-selected="true"]{background:var(--gold-soft);color:var(--acc2)}
+  nav.tabs button[aria-selected="true"]::before{display:none}
+}
+@media (max-width:859px){main{padding-top:40px}}
+
+/* secciones */
+main{padding-bottom:40px}
+@media (min-width:860px){main{padding-top:56px}}
+.sec-h{margin-bottom:22px}
+.sec-h h2{font-size:clamp(40px,10vw,68px);line-height:.92}
+.sec-h h2 .ser{font-size:1.02em}
+.sec-h h2 small{font-size:11px;letter-spacing:.24em;color:var(--dim);margin-bottom:10px}
+.sec.on.anim{animation:secIn .28s var(--ease)}
+.anim .st{animation:rise .3s var(--ease) both;animation-delay:calc(var(--i,0) * 30ms)}
+.card{border-radius:var(--r);background:var(--card);box-shadow:none}
+.tbl-wrap{border-radius:var(--r)}
+table.clas th{background:rgba(255,240,225,.02)}
+tr.top1 td{background:rgba(242,194,48,.10)}
+tr.top1 .pos b{background:var(--acc);color:var(--acc-ink);box-shadow:0 0 16px rgba(242,194,48,.45)}
+tr.top1 td:first-child{box-shadow:inset 3px 0 0 var(--acc)}
+tr.top2 td{background:rgba(255,240,225,.035)}
+tr.top2 .pos b{background:rgba(255,240,225,.14);color:var(--txt)}
+tr.top2 td:first-child{box-shadow:inset 3px 0 0 rgba(255,240,225,.35)}
+.leader::after{background:radial-gradient(circle,rgba(242,194,48,.22),transparent 70%)}
+.jchip{border-radius:14px}
+.jchip[aria-current="true"]{background:var(--acc);color:var(--acc-ink)}
+.jnav select{min-height:48px;border-radius:999px;padding:0 16px;font-size:16px}
+.phase{border-radius:999px}
+.phase.vuelta{background:rgba(255,240,225,.06);color:var(--txt);border:1px solid var(--line2)}
+.alert{border-radius:16px}
+.pbadge{border-radius:14px}
+.pbadge.p1{background:var(--acc);color:var(--acc-ink)}
+.pbadge.p2{background:rgba(255,240,225,.14);color:var(--txt)}
+.pstats div,.hrow,.cd div{border-radius:14px}
+.rrow .bar2 i,.tv-prog i{background:var(--acc)}
+.step{padding:22px}
+.step .n{font-size:72px;-webkit-text-stroke:1.2px var(--acc)}
+.viz i.on{background:var(--acc);border-color:transparent}
+.ol li::before{background:var(--acc);color:var(--acc-ink);border-radius:12px}
+.ptsbox .p{color:var(--acc2)}
+
+/* bloque de foto a sangre */
+.bleed{position:relative;overflow:hidden;border-radius:var(--r);margin:40px auto 0;min-height:clamp(150px,20vw,230px);display:flex;align-items:flex-end;isolation:isolate;border:1px solid var(--line)}
+.bleed-bg{z-index:-2;opacity:.95;will-change:transform;background-position:65% center!important}
+.bleed::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(7,6,5,.92),rgba(7,6,5,.2) 60%,rgba(7,6,5,.05))}
+.bleed-in{padding:20px 20px}
+@media (min-width:760px){.bleed-in{padding:28px 36px}}
+.bleed h2{font-size:clamp(30px,5vw,56px);line-height:.95;margin:8px 0 6px}
+.bleed p.org{color:var(--dim);font-size:14px}
+.bleed-wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+/* aparición al hacer scroll (solo una vez) */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* botón flotante */
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px) + 12px);bottom:calc(var(--nav-h) + var(--safe-b) + 14px);z-index:65;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px 0 16px;border-radius:999px;background:var(--acc);color:var(--acc-ink);font-weight:800;font-size:14px;box-shadow:0 14px 30px -12px rgba(242,194,48,.85);opacity:0;transform:translateY(12px) scale(.96);pointer-events:none;transition:opacity .22s var(--ease),transform .22s var(--ease)}
+.fab.show{opacity:1;transform:none;pointer-events:auto}
+/* En el móvil ya está la barra de abajo: el botón flotante solo tapaba partidos y filas */
+@media (max-width:859px){.fab{display:none!important}}
+/* Enviar resultado por WhatsApp */
+.mcell{display:flex;flex-direction:column;gap:6px;min-width:0}
+/* Tabla de cruces */
+.cruces-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--r);padding:0}
+table.cruces{border-collapse:separate;border-spacing:0;font-size:12px;min-width:100%}
+table.cruces th,table.cruces td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:center;padding:0}
+table.cruces thead th{font-size:10.5px;font-weight:800;color:var(--dim);height:34px;min-width:44px;background:rgba(0,0,0,.25)}
+table.cruces th.rn{position:sticky;left:0;z-index:1;background:#141210;text-align:left;padding:0 10px;font-size:12.5px;font-weight:650;color:var(--txt);white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+table.cruces th.rn b{display:inline-block;width:18px;color:var(--dim2);font-weight:800}
+table.cruces td{height:48px;min-width:44px;line-height:1.25}
+table.cruces td.self{background:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 6px,transparent 6px 12px)}
+table.cruces td span{display:block;font-weight:700}
+table.cruces td span.w{color:var(--win)} table.cruces td span.l{color:var(--loss)} table.cruces td span.p{color:var(--dim2);font-weight:500}
+.cruces-leg{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:12px;color:var(--dim)}
+.cal-modo{margin-bottom:12px}
+/* Filtro por pareja */
+.res-filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.res-filtros select.f{width:auto;flex:1;min-width:180px}
+.ed-j{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--gold2);margin-right:6px}
+.matches{align-items:start}
+.wa-send{display:flex;justify-content:flex-end;margin:0 2px}
+.wa-send a{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);color:var(--dim);font-size:13px;font-weight:600;text-decoration:none}
+.wa-send a:hover,.wa-send a:focus-visible{color:var(--txt);border-color:var(--acc)}
+.fab svg{width:20px;height:20px}
+@media (min-width:860px){.fab{bottom:calc(24px + var(--safe-b))}}
+
+/* modales: escala desde 0.96 + fundido */
+.modal{background:rgba(0,0,0,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);align-items:center;padding:12px}
+.modal.on{animation:fade .2s var(--ease)}
+.sheet{border-radius:24px;background:var(--card2);animation:pop .24s var(--ease)!important;padding-bottom:calc(18px + var(--safe-b))}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+input.f,select.f,textarea.f{font-size:16px;border-radius:14px}
+#toast{border-radius:999px}
+footer{padding:34px 0 16px}
+
+@media (prefers-reduced-motion:reduce){
+  .intro,.hero-media.intro{animation:introFade .3s both!important}
+  .band-in{animation:none!important}
+  .rv{transform:none;transition:opacity .3s!important}
+  .vimg{transform:none;filter:none}
+  .sheet{animation:introFade .2s!important}
+}
+@keyframes introFade{from{opacity:0}}
+@media print{.band,.bleed,.fab,.hero-word{display:none!important}}
+
+/* Portada compacta en el móvil a partir de la segunda visita (el logo sigue en la cabecera) */
+@media (max-width:899px){
+  .hero-media .visor, .hero-media .thumbs, body.vuelta .hero .lead{display:none}
+  body.vuelta .hero-word{opacity:.5}
+}
+</style>
+<style>
+/* Resumen de la portada: líderes, jornadas en juego y plazo de la ida */
+.resumen{margin-top:18px;display:grid;gap:10px}
+.res-lid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res-lid>div{padding:12px 14px;border-radius:14px;background:rgba(19,17,16,.72);border:1px solid var(--line);min-width:0}
+.res-lid .lbl{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2)}
+.res-lid b{display:block;margin-top:6px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res-lid span.s{font-size:12px;color:var(--dim)}
+.res-line{display:flex;flex-wrap:wrap;gap:8px}
+.res-line .chip b{color:var(--gold2)}
+@media (min-width:900px){.resumen{max-width:560px}}
+.res-when{color:var(--dim);font-weight:500;text-transform:none;letter-spacing:0}
+</style>
+<link rel="stylesheet" href="../fx.css">
+<script src="../fx.js" defer></script>
+</head>
+<body>
+<script>/* Segunda visita en adelante: portada compacta en el móvil */
+try{ if(localStorage.getItem("liga-visto")) document.body.classList.add("vuelta"); localStorage.setItem("liga-visto","1"); }catch(e){}</script>
+<a href="#main" class="sr">Saltar al contenido</a>
+
+<!-- ============================================================
+     CABECERA
+     ============================================================ -->
+<header class="top" id="hdTop">
+  <div class="wrap hd">
+    <button class="brand" id="brandBtn" type="button" aria-label="Liga O Piorno">
+      <img src="a/logo-128.webp" alt="" width="42" height="42" id="logoImg">
+      <span class="tx"><b>Liga O Piorno</b><small data-t="org">O Piorno · Restaurante</small></span>
+    </button>
+    <div class="hd-act">
+      <span class="sync" id="sync" role="status" aria-live="polite"><i></i><span class="sync-l">…</span></span>
+      <div class="lang" role="group" aria-label="Idioma / Lingua">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="gl" aria-pressed="false">GL</button>
+      </div>
+      <button class="ibtn" type="button" id="btnShare" data-tt="compartir"><svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/></svg></button>
+      <button class="ibtn" type="button" id="btnTv" data-tt="modoTv"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     PORTADA
+     ============================================================ -->
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="hero-word" aria-hidden="true">PIORNO</div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <div class="sync-row sync-mob intro" style="--d:0"><span class="sync" id="sync2"><i></i><span class="sync-l">…</span></span></div>
+      <span class="kicker intro" style="--d:1" data-t="kicker">Futbolín · O Piorno · Melide</span>
+      <h1 id="heroTitle" class="intro" style="--d:2">Liga <span>O Piorno</span> <em>26/27</em></h1>
+      <p class="lead intro" style="--d:3" data-t="lead">Clasificación, calendario y resultados en directo.</p>
+      <div class="resumen intro" style="--d:3" id="heroRes" aria-live="polite"></div>
+      <div class="hero-cta intro" style="--d:4">
+        <button class="btn" type="button" data-go="clasificacion"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4zM7 6H4v1a3 3 0 003 3M17 6h3v1a3 3 0 01-3 3"/></svg><span data-t="tabs.clasificacion">Clasificación</span></button>
+        <button class="btn ghost" type="button" data-go="calendario"><span data-t="tabs.calendario">Calendario</span></button>
+      </div>
+      <div class="keydata intro" style="--d:5">
+        <div class="prog-top"><span class="lbl" id="pgLbl">Progreso de la ida</span><span class="big"><span id="pgPct" class="num">0</span><small>%</small></span></div>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="pgBar" aria-labelledby="pgLbl"><i id="pgFill"></i></div>
+        <div class="prog-leg"><span id="pgTxt">—</span><span id="pgPlazo"></span></div>
+      </div>
+    </div>
+    <div class="hero-media intro" style="--d:1">
+      <div class="visor">
+        <div class="frame">
+          <img class="vimg logo on" src="a/logo-600.webp" width="600" height="600" alt="Logo de O Piorno Restaurante" fetchpriority="high" decoding="async">
+        </div>
+        <div class="sticker" aria-hidden="true" id="stWrap" style="display:none"><b id="stD">--</b><span data-t="dias">días</span><small id="stF"></small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band-wrap" aria-hidden="true"><div class="band"><div class="band-in"><span>Liga O Piorno<i>◆</i></span><span>Futbolín · Pizzería<i>◆</i></span><span>Melide<i>◆</i></span><span>Liga O Piorno<i>◆</i></span><span>Futbolín · Pizzería<i>◆</i></span><span>Melide<i>◆</i></span><span>Liga O Piorno<i>◆</i></span><span>Futbolín · Pizzería<i>◆</i></span><span>Melide<i>◆</i></span><span>Liga O Piorno<i>◆</i></span><span>Futbolín · Pizzería<i>◆</i></span><span>Melide<i>◆</i></span></div></div></div>
+
+<!-- ============================================================
+     NAVEGACIÓN
+     ============================================================ -->
+<nav class="tabs" aria-label="Secciones">
+  <div class="in" role="tablist">
+    <button role="tab" data-tab="clasificacion" aria-selected="true"><svg class="i" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4zM7 6H4v1a3 3 0 003 3M17 6h3v1a3 3 0 01-3 3"/></svg><span class="shl" data-t="tabsC.clasificacion"></span><span class="lgl" data-t="tabs.clasificacion">Clasificación</span></button>
+    <button role="tab" data-tab="calendario" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="shl" data-t="tabsC.calendario"></span><span class="lgl" data-t="tabs.calendario">Calendario</span></button>
+    <button role="tab" data-tab="resultados" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M12 6v12M7 10.5v3M16 10.5h2v3h-2z"/></svg><span class="shl" data-t="tabsC.resultados"></span><span class="lgl" data-t="tabs.resultados">Resultados</span></button>
+    <button role="tab" data-tab="parejas" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.6"/><path d="M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2M15.5 14.6c2.6-.3 4.8 1.2 5.5 4.4"/></svg><span class="shl" data-t="tabsC.parejas"></span><span class="lgl" data-t="tabs.parejas">Parejas</span></button>
+    <button role="tab" data-tab="estadisticas" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="shl" data-t="tabsC.estadisticas"></span><span class="lgl" data-t="tabs.estadisticas">Estadísticas</span></button>
+    <button role="tab" data-tab="info" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span class="shl" data-t="tabsC.info"></span><span class="lgl" data-t="tabs.info">Info</span></button>
+  </div>
+</nav>
+
+<!-- ============================================================
+     CONTENIDO
+     ============================================================ -->
+<main id="main" class="wrap">
+  <section class="sec" id="sec-clasificacion" aria-labelledby="h-clas"></section>
+  <section class="sec" id="sec-calendario" aria-labelledby="h-cal"></section>
+  <section class="sec" id="sec-resultados" aria-labelledby="h-res"></section>
+  <section class="sec" id="sec-parejas" aria-labelledby="h-par"></section>
+  <section class="sec" id="sec-estadisticas" aria-labelledby="h-est"></section>
+  <section class="sec" id="sec-info" aria-labelledby="h-info"></section>
+</main>
+
+<div class="bleed-wrap"><section class="bleed rv" aria-labelledby="bleedTitle">
+  <div class="bleed-bg" aria-hidden="true"></div>
+  <div class="bleed-in">
+    <span class="kicker" data-t="kicker">Futbolín · O Piorno · Melide</span>
+    <h2 id="bleedTitle">Liga <span class="ser">O Piorno</span> 2026-2027</h2>
+    <p class="org" data-t="org">O Piorno · Restaurante</p>
+  </div>
+</section></div>
+
+<footer class="wrap">
+  <div>© <span id="footYear">2026</span> O Piorno · Restaurante · Liga O Piorno</div>
+  <button type="button" id="btnLegal" data-t="legal">Aviso legal y privacidad</button>
+</footer>
+
+<!-- ============================================================
+     MODALES
+     ============================================================ -->
+<div class="modal" id="mFicha" role="dialog" aria-modal="true" aria-labelledby="fTitle"><div class="sheet">
+  <div class="sh-h"><h2 id="fTitle"></h2><button class="ibtn" data-close aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="fBody"></div>
+</div></div>
+
+<div class="modal" id="mShare" role="dialog" aria-modal="true" aria-labelledby="sTitle"><div class="sheet">
+  <div class="sh-h"><h2 id="sTitle" data-t="compartir">Compartir</h2><button class="ibtn" data-close aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="sBody"></div>
+</div></div>
+
+<div class="modal" id="mAdmin" role="dialog" aria-modal="true" aria-labelledby="aTitle"><div class="sheet wide">
+  <div class="sh-h"><h2 id="aTitle">Admin</h2><button class="ibtn" data-close aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="aBody"></div>
+</div></div>
+
+<div class="modal" id="mLegal" role="dialog" aria-modal="true" aria-labelledby="lTitle"><div class="sheet">
+  <div class="sh-h"><h2 id="lTitle"></h2><button class="ibtn" data-close aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="lBody"></div>
+</div></div>
+
+<!-- MODO TV -->
+<div id="tv" role="dialog" aria-modal="true" aria-label="Modo TV">
+  <div class="tv-h">
+    <img src="a/logo-128.webp" alt="">
+    <div><p id="tvSub"></p><h2 id="tvTitle"></h2></div>
+    <button class="btn ghost tv-x" id="tvExit" type="button" data-t="salir">Salir</button>
+  </div>
+  <div class="tv-body" id="tvBody"></div>
+  <div class="tv-foot"><span id="tvUrl"></span><div class="tv-prog"><i id="tvProg"></i></div><span id="tvClock" class="num"></span></div>
+</div>
+
+<button class="fab" id="fab" type="button" data-go="clasificacion"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4zM7 6H4v1a3 3 0 003 3M17 6h3v1a3 3 0 01-3 3"/></svg><span data-t="tabs.clasificacion">Clasificación</span></button>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="printArea"></div>
+<script>
+/* ============================================================
+   1 · CONFIGURACIÓN  (lo único que normalmente habría que tocar)
+   ============================================================ */
+const CONFIG = {
+  liga:      "Liga O Piorno",
+  entidad:   "O Piorno · Restaurante",
+  temporada: "2026-2027",
+  codigo:    "liga-piorno-2026",          // fila de la base de datos (no cambiar)
+
+  idioma:    "es",                        // idioma por defecto: "es" o "gl"
+
+  supabaseUrl: "https://axjanluawnatwqmwwbgd.supabase.co",
+  webApi:      "/functions/v1/amf-web",     // intermediario: en esta página no hay ninguna clave
+  // La contraseña la comprueba el servidor (amf-web, acciones "piorno" y "piorno-guardar", secreto PIORNO_PASS)
+
+  autoRefrescoSeg: 30,                      // refresco automático de datos
+  plazoIda: "",                             // fecha límite de la ida (vacío = sin plazo), p. ej. "2027-01-31T23:59:59+01:00"
+  tvSegundos: 12,                           // tiempo por pantalla en el modo TV
+  url: location.host+location.pathname.replace(/index\.html$/,""),
+
+  legal: {
+    responsable: "O Piorno · Restaurante (Melide)",
+    contacto:    "en el propio local",
+    hosting:     "GitHub Pages"
+  }
+};
+
+/* ============================================================
+   2 · TEXTOS (castellano / galego)
+   ============================================================ */
+const TX = {
+ es:{
+  org:"O Piorno · Restaurante",kicker:"Futbolín · O Piorno · Melide",
+  lead:"Clasificación, calendario y resultados de la liga de futbolín de O Piorno en directo. Los resultados se envían por WhatsApp y la organización los publica aquí.",
+  tabs:{clasificacion:"Clasificación",calendario:"Calendario",resultados:"Resultados",parejas:"Parejas",estadisticas:"Estadísticas",info:"Info"},
+  tabsC:{clasificacion:"Tabla",calendario:"Calendario",resultados:"Resultados",parejas:"Parejas",estadisticas:"Estad.",info:"Info"},
+  progreso:"Progreso de la liga",idaVuelta:"IDA · VUELTA",jugadosDe:"{a} de {b} partidos jugados",
+  cierreIda:"Cierre de la ida · 31/12/2026",dias:"días",horas:"horas",min:"min",seg:"seg",
+  cdIda:"Jornadas 1-9. Ida jugada al {p}%.",cdCerrado:"El plazo de la ida ha terminado.",idaCompleta:"¡Ida completada!",
+  parejas:"Parejas",grupos:"Grupos",jornadas:"Jornadas",partidos:"Partidos",
+  grupo:"Grupo",todos:"Todos",pareja:"Pareja",pos:"Pos",pj:"PJ",g:"G",p:"P",sf:"SF",sc:"SC",ds:"DS",pts:"PTS",forma:"Últ. 5",
+  leyenda:"PJ jugados · G ganados · P perdidos · SF sets a favor · SC sets en contra · DS diferencia de sets · PTS puntos",
+  lider:"Líder",segundo:"2.º puesto",victoria:"Victoria",derrota:"Derrota",sinJugar:"Sin jugar",
+  jornada:"Jornada",ida:"IDA",vuelta:"VUELTA",porJugar:"Por jugar",descansa:"Descansa",
+  anterior:"Jornada anterior",siguiente:"Jornada siguiente",jorActual:"Jornada actual",enJuego:"En juego",jAbrev:"J",terminada:"Terminada",quedanDias:"Quedan <b>{d}</b> días · {f}",hoy:"hoy",ayer:"ayer",haceDias:"hace {n} días",
+  fechaPend:"Fecha por confirmar",enviarRes:"Enviar resultado",sinPartidos:"Sin partidos todavía",lugarPend:"Lugar por confirmar",
+  plazoAviso:"La <b>IDA</b> tiene que estar terminada antes del <b>{f}</b>. Quedan <b>{d} días</b>.",
+  plazoFin:"El plazo de la <b>IDA</b> ha terminado.",
+  jugadosJ:"{a}/{b} jugados",
+  ultimos:"Últimos resultados",verMas:"Ver más",sinJugados:"Todavía no se ha jugado ningún partido. ¡Los resultados aparecerán aquí!",
+  wo:"No presentado",
+  puntos:"Puntos",vd:"V-D",difSets:"Dif. sets",posicion:"Posición",proxPartido:"Próximo partido",historial:"Historial",
+  vs:"vs",local:"local",visit:"visitante",ninguno:"Sin partidos pendientes",verFicha:"Ver ficha",
+  kJugados:"Partidos jugados",kPend:"Pendientes",kSets:"Sets disputados",k20:"Victorias 2-0",
+  lideres:"Líderes",mas20:"Más victorias 2-0",mejorDs:"Mejor diferencia de sets",evolucion:"Evolución de posiciones",
+  evoAyuda:"Cada punto es un resultado publicado del grupo (1, 2, 3…), en el orden en que se publicaron. Toca una pareja para resaltar su línea.",
+  jugados:"Jugados",pendIda:"Pendientes de ida",progIda:"Progreso de la ida",progVta:"Progreso de la vuelta",
+  calJor:"Jornadas",calCru:"Cruces",cruAyuda:"Cada casilla es el resultado de la pareja de la fila contra la de la columna: arriba la ida, abajo la vuelta. · = por jugar.",
+  todasPar:"Todas las parejas",porJornada:"— Por jornada —",shSem:"Semana",shFmt:"Formato",shNormal:"Normal",shHist:"Historia",
+  semTit:"Resultados de la semana",semVacia:"No se ha publicado ningún resultado en los últimos 7 días.",semTabla:"Así va la clasificación",pendVta:"Pendientes de vuelta",faltanIda:"Le faltan {n} de ida",faltanVta:"Le faltan {n} de vuelta",sinDatos:"Las estadísticas aparecerán con el primer resultado.",
+  fmtTit:"Cómo se juega",fmtPartido:"Partido",fmtPartidoTx:"Al mejor de 3 sets. Gana quien se lleva 2.",
+  fmtSet:"Set",fmtSetTx:"Lo gana la primera pareja que llega a 4 partidas (de 4-0 a 4-3).",
+  fmtPartida:"Partida",fmtPartidaTx:"Cada partida se juega a 5 goles.",
+  puntTit:"Puntuación",puntTx:"1 punto por cada set ganado + 1 punto por ganar el partido.",
+  pGan:"ganador",pPer:"perdedor",
+  empTit:"Desempate",empTx:"Si hay empate a puntos: 1) enfrentamiento directo entre las parejas empatadas; 2) diferencia de sets.",
+  gruposTit:"Grupos y calendario",gruposTx:"Dos grupos de 5 parejas. Todos contra todos a ida y vuelta: 10 jornadas por grupo (en cada jornada descansa una pareja).",
+  plazoTit:"Plazo de la ida",plazoTx:"La IDA tiene que estar jugada antes del {f}.",
+  envioTit:"Cómo enviar un resultado",
+  envio1:"<b>Al terminar</b>, una de las dos parejas envía el resultado por WhatsApp a la organización.",
+  envio2:"<b>Set a set</b> y con el nombre de las dos parejas. Ejemplo: <b>Team Carbonara 2-1 Team Margarita · 4-2 / 2-4 / 4-3</b>.",
+  envio3:"<b>La organización</b> lo revisa y lo publica aquí. La clasificación se actualiza sola.",
+  compartir:"Compartir",modoTv:"Modo TV",imprimir:"Imprimir",salir:"Salir",cerrar:"Cerrar",
+  shClas:"Clasificación",shJor:"Jornada",shGen:"Generar imagen",shEnviar:"Enviar",shDescargar:"Descargar",shTexto:"Copiar texto",
+  shListo:"Imagen descargada",copiado:"Copiado al portapapeles",
+  alDia:"Al día",hace:"hace {n} min",haceS:"hace un momento",sinConexion:"Sin conexión",conectando:"Conectando…",actualizado:"Datos actualizados",
+  legal:"Aviso legal y privacidad"
+ },
+ gl:{
+  org:"O Piorno · Restaurante",kicker:"Futbolín · O Piorno · Melide",
+  lead:"Clasificación, calendario e resultados da liga en directo. Os resultados envíanse polo grupo de WhatsApp e a organización publícaos aquí.",
+  tabs:{clasificacion:"Clasificación",calendario:"Calendario",resultados:"Resultados",parejas:"Parellas",estadisticas:"Estatísticas",info:"Info"},
+  tabsC:{clasificacion:"Táboa",calendario:"Calendario",resultados:"Resultados",parejas:"Parellas",estadisticas:"Estad.",info:"Info"},
+  progreso:"Progreso da liga",idaVuelta:"IDA · VOLTA",jugadosDe:"{a} de {b} partidos xogados",
+  cierreIda:"Peche da ida · 31/12/2026",dias:"días",horas:"horas",min:"min",seg:"seg",
+  cdIda:"Xornadas 1-9. Ida xogada ao {p}%.",cdCerrado:"O prazo da ida rematou.",idaCompleta:"Ida completada!",
+  parejas:"Parellas",grupos:"Grupos",jornadas:"Xornadas",partidos:"Partidos",
+  grupo:"Grupo",todos:"Todos",pareja:"Parella",pos:"Pos",pj:"PX",g:"G",p:"P",sf:"SF",sc:"SC",ds:"DS",pts:"PTS",forma:"Últ. 5",
+  leyenda:"PX xogados · G gañados · P perdidos · SF sets a favor · SC sets en contra · DS diferenza de sets · PTS puntos",
+  lider:"Líder",segundo:"2.º posto",victoria:"Vitoria",derrota:"Derrota",sinJugar:"Sen xogar",
+  jornada:"Xornada",ida:"IDA",vuelta:"VOLTA",porJugar:"Por xogar",descansa:"Descansa",
+  anterior:"Xornada anterior",siguiente:"Xornada seguinte",jorActual:"Xornada actual",enJuego:"En xogo",jAbrev:"X",terminada:"Rematada",quedanDias:"Quedan <b>{d}</b> días · {f}",hoy:"hoxe",ayer:"onte",haceDias:"hai {n} días",
+  fechaPend:"Data por confirmar",enviarRes:"Enviar resultado",sinPartidos:"Aínda sen partidos",lugarPend:"Lugar por confirmar",
+  plazoAviso:"La <b>IDA</b> tiene que estar terminada antes del <b>{f}</b>. Quedan <b>{d} días</b>.",
+  plazoFin:"O prazo da <b>IDA</b> rematou.",
+  jugadosJ:"{a}/{b} xogados",
+  ultimos:"Últimos resultados",verMas:"Ver máis",sinJugados:"Aínda non se xogou ningún partido. Os resultados aparecerán aquí!",
+  wo:"Non presentado",
+  puntos:"Puntos",vd:"V-D",difSets:"Dif. sets",posicion:"Posición",proxPartido:"Vindeiro partido",historial:"Historial",
+  vs:"vs",local:"local",visit:"visitante",ninguno:"Sen partidos pendentes",verFicha:"Ver ficha",
+  kJugados:"Partidos xogados",kPend:"Pendentes",kSets:"Sets disputados",k20:"Vitorias 2-0",
+  lideres:"Líderes",mas20:"Máis vitorias 2-0",mejorDs:"Mellor diferenza de sets",evolucion:"Evolución de posicións",
+  evoAyuda:"Cada punto é un resultado publicado do grupo (1, 2, 3…), na orde en que se publicaron. Toca unha parella para resaltar a súa liña.",
+  jugados:"Xogados",pendIda:"Pendentes de ida",progIda:"Progreso da ida",progVta:"Progreso da volta",
+  calJor:"Xornadas",calCru:"Cruces",cruAyuda:"Cada casa é o resultado da parella da fila contra a da columna: arriba a ida, abaixo a volta. · = por xogar.",
+  todasPar:"Todas as parellas",porJornada:"— Por xornada —",shSem:"Semana",shFmt:"Formato",shNormal:"Normal",shHist:"Historia",
+  semTit:"Resultados da semana",semVacia:"Non se publicou ningún resultado nos últimos 7 días.",semTabla:"Así vai a clasificación",pendVta:"Pendentes de volta",faltanIda:"Fáltanlle {n} da ida",faltanVta:"Fáltanlle {n} da volta",sinDatos:"As estatísticas aparecerán co primeiro resultado.",
+  fmtTit:"Como se xoga",fmtPartido:"Partido",fmtPartidoTx:"Ao mellor de 3 sets. Gaña quen leva 2.",
+  fmtSet:"Set",fmtSetTx:"Gáñao a primeira parella que chega a 4 partidas (de 4-0 a 4-3).",
+  fmtPartida:"Partida",fmtPartidaTx:"Cada partida xógase a 5 goles.",
+  puntTit:"Puntuación",puntTx:"1 punto por cada set gañado + 1 punto por gañar o partido.",
+  pGan:"gañador",pPer:"perdedor",
+  empTit:"Desempate",empTx:"Se hai empate a puntos: 1) enfrontamento directo entre as parellas empatadas; 2) diferenza de sets.",
+  gruposTit:"Grupos e calendario",gruposTx:"Dous grupos de 5 parellas. Todos contra todos a ida e volta: 10 xornadas por grupo (en cada xornada descansa unha parella).",
+  plazoTit:"Prazo da ida",plazoTx:"A IDA ten que estar xogada antes do {f}.",
+  envioTit:"Como enviar un resultado",
+  envio1:"<b>Ao rematar</b>, unha das dúas parellas envía o resultado por WhatsApp á organización.",
+  envio2:"<b>Set a set</b> e co nome das dúas parellas. Exemplo: <b>Team Carbonara 2-1 Team Margarita · 4-2 / 2-4 / 4-3</b>.",
+  envio3:"<b>A organización</b> revísao e publícao aquí. A clasificación actualízase soa.",
+  compartir:"Compartir",modoTv:"Modo TV",imprimir:"Imprimir",salir:"Saír",cerrar:"Pechar",
+  shClas:"Clasificación",shJor:"Xornada",shGen:"Xerar imaxe",shEnviar:"Enviar",shDescargar:"Descargar",shTexto:"Copiar texto",
+  shListo:"Imaxe descargada",copiado:"Copiado ao portapapeis",
+  alDia:"Ao día",hace:"hai {n} min",haceS:"hai un momento",sinConexion:"Sen conexión",conectando:"Conectando…",actualizado:"Datos actualizados",
+  legal:"Aviso legal e privacidade"
+ }
+};
+let LANG = CONFIG.idioma === "gl" ? "gl" : "es";
+function T(k, vars){
+  let s = k.split(".").reduce((o,x)=>(o||{})[x], TX[LANG]);
+  if(s==null) s = k;
+  if(vars) s = s.replace(/\{(\w+)\}/g,(_,v)=>vars[v]??"");
+  return s;
+}
+
+/* ============================================================
+   3 · PAREJAS DE LA LIGA  (datos iniciales: se usan solo si
+       la base de datos todavía está vacía)
+   ============================================================ */
+const EQUIPOS = [
+  [1,'Team Carbonara',false],[2,'Team Margarita',false],[3,'Team Barbacoa',false],
+  [4,'Team Cuatro Quesos',false],[5,'Team Hawaiana',false],
+  [6,'Team Diavola',false],[7,'Team Prosciutto',false],[8,'Team Napolitana',false],
+  [9,'Team Calzone',false],[10,'Team Vegetal',false]
+];
+const aJugadores = nombre => nombre.includes("-") ? nombre.split("-").map(s=>s.trim()).filter(Boolean) : [];
+/* Texto de jugadores: no se enseña si salió de partir el nombre por espacios (p. ej. «Ivan Mateo Seo Migui»)
+   o si es el propio nombre; para ponerlos bien: Admin → Parejas → Jugadores (separados por coma) */
+function jugadoresTxt(p){
+  const j=(p&&p.j)||[]; if(!j.length) return "";
+  const n=(p.nombre||"").trim();
+  if(j.join(" ")===n || (j.length===1&&j[0]===n)) return "";
+  return j.join(" · ");
+}
+const EQ = Object.fromEntries(EQUIPOS.map(([n,nombre,elite])=>[n,{id:"p"+n,n,nombre,elite,j:aJugadores(nombre)}]));
+const SEED = {
+  grupos:[
+    {id:"A",nombre:"Grupo A",parejas:[1,2,3,4,5].map(n=>EQ[n])},
+    {id:"B",nombre:"Grupo B",parejas:[6,7,8,9,10].map(n=>EQ[n])}
+  ]
+};
+
+/* ============================================================
+   4 · ESTADO
+   ============================================================ */
+let ST = null;                                   // datos de la liga (lo que se guarda en Supabase)
+let admin = false, adminPass = null, pendiente = false;
+let cargando = true, ultimaSync = null, conexionOk = true, versionRemota = null, timerSync = null;
+const vista = {tab:"clasificacion", clas:"A", cal:"A", calModo:"jor", jor:{}, par:"A", res:"all", resP:"", resN:12, admP:"", shFmt:"normal", est:"A", evoSel:null,
+               adm:"resultados", admG:"A", admJ:1, shTipo:"clas", shG:"A", shJ:1};
+const HIST = [];
+const LS_HIST = "liga-hist-" + CONFIG.codigo;
+let CACHE = {t:{}, e:{}};
+const animados = new Set();                      // pestañas cuyos contadores ya se animaron
+
+/* ============================================================
+   5 · UTILIDADES
+   ============================================================ */
+const $  = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone = o => JSON.parse(JSON.stringify(o));
+const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function grupo(id){ return ST.grupos.find(g=>g.id===id); }
+function pareja(id){ for(const g of ST.grupos){ const p=g.parejas.find(p=>p.id===id); if(p) return p; } return null; }
+function nombreP(id){ const p=pareja(id); return p?p.nombre:"—"; }
+function grupoDe(id){ return ST.grupos.find(g=>g.parejas.some(p=>p.id===id)); }
+function jornadasDe(gid){ return (ST.calendario&&ST.calendario[gid])||[]; }
+function metaJor(gid,i){ return ((ST.jornadas||{})[gid]||[])[i] || {}; }
+function nIda(gid){ return Math.floor(jornadasDe(gid).length/2); }
+function esIda(gid,jor){ return jor<=nIda(gid); }
+function star(p){ return p&&p.elite?`<span class="star" aria-label="élite">★</span>`:""; }
+function nombreHTML(id){ const p=pareja(id); return p?esc(p.nombre)+star(p):"—"; }
+function toast(msg,tipo){
+  const t=$("#toast"); t.textContent=msg; t.className="on "+(tipo||"");
+  clearTimeout(toast._t); toast._t=setTimeout(()=>t.className="",3000);
+}
+function fechaLarga(iso){
+  if(!iso) return "";
+  const d=new Date(iso+"T12:00:00"); if(isNaN(d)) return iso;
+  return d.toLocaleDateString(LANG==="gl"?"gl-ES":"es-ES",{weekday:"long",day:"numeric",month:"long"});
+}
+function fechaCorta(iso){
+  if(!iso) return "";
+  const d=new Date(iso+"T12:00:00"); if(isNaN(d)) return iso;
+  return d.toLocaleDateString(LANG==="gl"?"gl-ES":"es-ES",{day:"numeric",month:"short"});
+}
+const ICO = {
+  wa:'<svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1.2-1.1 1.8.9-.4 1.6c-3.7.2-7.2-3.3-7-7l1.6-.4.9 1.8z"/></svg>',
+  cal:'<svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  pin:'<svg class="i" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',
+  prev:'<svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+  next:'<svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
+  print:'<svg class="i" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>',
+  share:'<svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/></svg>',
+  clock:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  trophy:'<svg class="i" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4zM7 6H4v1a3 3 0 003 3M17 6h3v1a3 3 0 01-3 3"/></svg>',
+  bolt:'<svg class="i" viewBox="0 0 24 24"><path d="M13 3L5 13h6l-1 8 8-10h-6l1-8z"/></svg>',
+  up:'<svg class="i" viewBox="0 0 24 24"><path d="M4 17l6-6 4 4 6-7M14 8h6v6"/></svg>',
+  chat:'<svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.4-4A8 8 0 1112 20a8 8 0 01-4-1.1L4 20z"/></svg>'
+};
+
+/* ============================================================
+   6 · LÓGICA DE LA LIGA  (idéntica a la versión anterior)
+   ============================================================ */
+/* Todos contra todos, ida y vuelta */
+function generarCalendario(ids){
+  let arr=[...ids];
+  if(arr.length<2) return [];
+  if(arr.length%2) arr.push(null);
+  const n=arr.length, rondas=n-1, mitad=n/2;
+  let rot=arr.slice(1); const ida=[];
+  for(let r=0;r<rondas;r++){
+    const lista=[arr[0],...rot], partidos=[];
+    for(let i=0;i<mitad;i++){
+      const a=lista[i], b=lista[n-1-i];
+      if(a&&b) partidos.push(r%2?{l:b,v:a,s:null}:{l:a,v:b,s:null});
+    }
+    ida.push(partidos); rot.unshift(rot.pop());
+  }
+  return [...ida, ...ida.map(j=>j.map(m=>({l:m.v,v:m.l,s:null})))];
+}
+function setValido(s){
+  if(!Array.isArray(s)||s.length!==2) return false;
+  const [a,b]=s.map(Number);
+  if(!Number.isInteger(a)||!Number.isInteger(b)) return false;
+  return (a===4&&b>=0&&b<=3)||(b===4&&a>=0&&a<=3);
+}
+function partidoJugado(m){
+  if(m.wo) return true;
+  return Array.isArray(m.s)&&m.s.length>=2&&m.s.every(setValido);
+}
+function resultado(m){
+  if(m.wo){
+    const gl=m.wo==="l";
+    return {sl:gl?2:0,sv:gl?0:2,pl:gl?8:0,pv:gl?0:8,gana:gl?m.l:m.v,wo:true};
+  }
+  if(!partidoJugado(m)) return null;
+  let sl=0,sv=0,pl=0,pv=0;
+  for(const s of m.s){ pl+=+s[0]; pv+=+s[1]; (+s[0]>+s[1])?sl++:sv++; }
+  return {sl,sv,pl,pv,gana:sl>sv?m.l:m.v,wo:false};
+}
+/* Clasificación: 1 punto por set + 1 por victoria; desempate directo y luego DS */
+function tabla(gid){
+  const g=grupo(gid); if(!g) return [];
+  const filas={};
+  g.parejas.forEach(p=>filas[p.id]={id:p.id,nombre:p.nombre,elite:p.elite,j:p.j,pj:0,g:0,p:0,sf:0,sc:0,pf:0,pc:0,pts:0,forma:[],aj:0,g20:0});
+  jornadasDe(gid).forEach(partidos=>partidos.forEach(m=>{
+    const r=resultado(m); if(!r||!filas[m.l]||!filas[m.v]) return;
+    const L=filas[m.l], V=filas[m.v];
+    L.pj++; V.pj++;
+    L.sf+=r.sl; L.sc+=r.sv; V.sf+=r.sv; V.sc+=r.sl;
+    L.pf+=r.pl; L.pc+=r.pv; V.pf+=r.pv; V.pc+=r.pl;
+    L.pts+=r.sl; V.pts+=r.sv;
+    if(r.gana===m.l){ L.pts++; L.g++; V.p++; L.forma.push("V"); V.forma.push("D"); if(!r.wo&&r.sv===0) L.g20++; }
+    else            { V.pts++; V.g++; L.p++; V.forma.push("V"); L.forma.push("D"); if(!r.wo&&r.sl===0) V.g20++; }
+  }));
+  (ST.ajustes||[]).forEach(a=>{ if(filas[a.pareja]){ filas[a.pareja].pts+=a.pts; filas[a.pareja].aj+=a.pts; } });
+  const arr=Object.values(filas);
+  arr.forEach(f=>{ f.ds=f.sf-f.sc; f.dp=f.pf-f.pc; });
+  arr.sort((a,b)=>{
+    if(b.pts!==a.pts) return b.pts-a.pts;
+    const d=directo(gid,a.id,b.id); if(d!==0) return d;
+    if(b.ds!==a.ds) return b.ds-a.ds;
+    return a.nombre.localeCompare(b.nombre,"es");
+  });
+  return arr;
+}
+function directo(gid,ida,idb){
+  let sa=0,sb=0,va=0,vb=0;
+  jornadasDe(gid).forEach(partidos=>partidos.forEach(m=>{
+    if(!((m.l===ida&&m.v===idb)||(m.l===idb&&m.v===ida))) return;
+    const r=resultado(m); if(!r) return;
+    const aL=m.l===ida;
+    sa+=aL?r.sl:r.sv; sb+=aL?r.sv:r.sl;
+    if(r.gana===ida) va++; else vb++;
+  }));
+  if(va!==vb) return vb-va;
+  if(sa!==sb) return sb-sa;
+  return 0;
+}
+/* Posiciones jornada a jornada (para el gráfico y las flechas de subida/bajada) */
+/* Posiciones tras cada resultado publicado, en el orden en que se publicaron
+   (los anteriores al 17/11/2026 no tienen fecha y van primero, por jornada). */
+function evolucion(gid){
+  const g=grupo(gid); if(!g) return null;
+  const guardado=clone(ST.calendario[gid]);
+  const orden=[];
+  guardado.forEach((js,i)=>js.forEach((m,k)=>{ if(partidoJugado(m)) orden.push({i,k,at:m.at||0}); }));
+  orden.sort((a,b)=>a.at-b.at||a.i-b.i||a.k-b.k);
+  const serie={}; g.parejas.forEach(p=>serie[p.id]=[]);
+  const puntos=[], hechos=new Set();
+  orden.forEach((o,n)=>{
+    hechos.add(o.i+"-"+o.k);
+    ST.calendario[gid]=guardado.map((js,i)=>js.map((m,k)=>hechos.has(i+"-"+k)?m:{...m,s:null,wo:null}));
+    tabla(gid).forEach((r,pos)=>serie[r.id].push(pos+1));
+    puntos.push(n+1);
+  });
+  ST.calendario[gid]=guardado;
+  return {jornadas:puntos,serie,parejas:g.parejas};
+}
+const tablaC = gid => CACHE.t[gid] || (CACHE.t[gid]=tabla(gid));
+const evoC   = gid => CACHE.e[gid] || (CACHE.e[gid]=evolucion(gid));
+function movimiento(gid,id){
+  const e=evoC(gid); if(!e||e.jornadas.length<2) return 0;
+  const s=e.serie[id]; if(!s||s.length<2) return 0;
+  return s[s.length-2]-s[s.length-1];              // >0 sube, <0 baja
+}
+function jorActual(gid){
+  const js=jornadasDe(gid);
+  const i=js.findIndex(p=>p.some(m=>!partidoJugado(m)));
+  return i<0 ? Math.max(1,js.length) : i+1;
+}
+/* Jornadas con partidos en juego: de la primera con pendientes a la última con algún resultado */
+function jorEnJuego(gid){
+  const js=jornadasDe(gid); if(!js.length) return "—";
+  const a=jorActual(gid);
+  let b=0; js.forEach((p,i)=>{ if(p.some(partidoJugado)) b=i+1; });
+  b=Math.max(a,b);
+  if(js.every(p=>p.every(partidoJugado))) return T("terminada");
+  return a===b ? `${T("jAbrev")}${a}` : `${T("jAbrev")}${a}–${T("jAbrev")}${b}`;
+}
+function descansa(gid,i){
+  const g=grupo(gid), js=jornadasDe(gid)[i]||[];
+  const en=new Set(js.flatMap(m=>[m.l,m.v]));
+  return g ? g.parejas.filter(p=>!en.has(p.id)) : [];
+}
+function contar(){
+  let total=0,jug=0,idaT=0,idaJ=0,sets=0,g20=0;
+  ST.grupos.forEach(g=>jornadasDe(g.id).forEach((js,i)=>js.forEach(m=>{
+    total++; const ok=partidoJugado(m); if(ok) jug++;
+    if(i<nIda(g.id)){ idaT++; if(ok) idaJ++; }
+    const r=resultado(m);
+    if(r&&!r.wo){ sets+=r.sl+r.sv; if(r.sl===0||r.sv===0) g20++; }
+  })));
+  return {total,jug,pend:total-jug,idaT,idaJ,sets,g20};
+}
+function partidosDe(id){
+  const g=grupoDe(id); if(!g) return [];
+  const out=[];
+  jornadasDe(g.id).forEach((js,i)=>{
+    const m=js.find(x=>x.l===id||x.v===id);
+    out.push({jor:i+1,m,gid:g.id});
+  });
+  return out;
+}
+function marcadorSets(m){ return (m.s||[]).map(s=>`${s[0]}-${s[1]}`).join(" / "); }
+
+
+/* ============================================================
+   7 · RENDER GENERAL + PORTADA
+   ============================================================ */
+function render(){
+  CACHE={t:{},e:{}};
+  ST.grupos.forEach(g=>{ if(!vista.jor[g.id]) vista.jor[g.id]=jorActual(g.id); });
+  aplicarTextos();
+  renderPortada();
+  renderClasificacion(); renderCalendario(); renderResultados();
+  renderParejas(); renderEstadisticas(); renderInfo();
+  renderSync();
+  if($("#tv").classList.contains("on")) tvPintar(false);
+}
+function aplicarTextos(){
+  document.documentElement.lang=LANG;
+  $$("[data-t]").forEach(el=>el.innerHTML=T(el.dataset.t));
+  $$("[data-tt]").forEach(el=>{ el.setAttribute("aria-label",T(el.dataset.tt)); el.title=T(el.dataset.tt); });
+  $$(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===LANG)));
+}
+function renderPortada(){
+  /* Una sola barra: la ida mientras no esté cerrada; después, la vuelta */
+  const c=contar(), enIda=c.idaJ<c.idaT;
+  const tot=enIda?c.idaT:c.total-c.idaT, jug=enIda?c.idaJ:c.jug-c.idaJ;
+  const pct=tot?Math.round(jug*100/tot):0, d=diasPlazo();
+  $("#pgLbl").textContent=T(enIda?"progIda":"progVta");
+  $("#pgFill").style.width=pct+"%";
+  $("#pgBar").setAttribute("aria-valuenow",pct);
+  animarNum($("#pgPct"),pct,!animados.has("hero"));
+  $("#pgTxt").textContent=T("jugadosDe",{a:jug,b:tot});
+  $("#pgPlazo").innerHTML=enIda&&hayPlazo()?(d>0?T("quedanDias",{d,f:fechaPlazo()}):T("cdCerrado")):"";
+  if(!cargando) animados.add("hero");
+  tickCuenta();
+}
+/* Cuenta atrás hasta el cierre de la ida */
+function tickCuenta(){
+  if(!ST) return;
+  const st=$("#stD"); if(st) st.textContent=diasPlazo();
+  const sw=$("#stWrap"); if(sw){ sw.style.display=hayPlazo()?"":"none"; const f=$("#stF"); if(f) f.textContent=fechaPlazo(); }
+  renderResumen();
+}
+/* Resumen de la portada (se ve nada más entrar, también en el móvil) */
+function renderResumen(){
+  const el=$("#heroRes"); if(!el||!ST) return;
+  if(cargando){ el.innerHTML=`<div class="res-lid">${ST.grupos.map(()=>'<div><div class="sk sk-row"></div></div>').join("")}</div>`; return; }
+  const c=contar(), idaPct=c.idaT?Math.round(c.idaJ*100/c.idaT):0, d=diasPlazo();
+  const lid=ST.grupos.map(g=>{ const f=tablaC(g.id)[0];
+    return `<div><span class="lbl">${ICO.trophy.replace('class="i"','class="i" style="width:13px;height:13px"')}${esc(g.nombre)}</span>${f&&f.pj?`<b>${esc(f.nombre)}</b><span class="s">${f.pts} ${T("pts").toLowerCase()} · ${f.g}-${f.p}</span>`:`<b>—</b><span class="s">${T("porJugar")}</span>`}</div>`; }).join("");
+  const ida = c.idaT&&c.idaJ===c.idaT ? `<span class="chip">${T("idaCompleta")}</span>` : "";
+  const enj=ST.grupos.map(g=>`<span class="chip">${esc(g.nombre)} · <b>${esc(jorEnJuego(g.id))}</b></span>`).join("");
+  el.innerHTML=`<div class="res-lid">${lid}</div><div class="res-line">${enj}${ida}</div>`;
+}
+const hayPlazo=()=>Boolean(CONFIG.plazoIda);
+function diasPlazo(){ if(!hayPlazo()) return 0; return Math.max(0,Math.floor((new Date(CONFIG.plazoIda).getTime()-Date.now())/864e5)); }
+function fechaPlazo(){ const d=new Date(CONFIG.plazoIda); return isNaN(d)?"":String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0"); }
+/* Contadores animados */
+function animarNum(el,to,animar){
+  if(!el) return;
+  if(!animar||reduceMotion()){ el.textContent=to; return; }
+  const from=0, t0=performance.now(), dur=900;
+  const step=t=>{ const k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3);
+    el.textContent=Math.round(from+(to-from)*e); if(k<1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function segHTML(clave,valor,opciones){
+  return `<div class="seg" role="group">${opciones.map(([v,l])=>
+    `<button type="button" data-act="seg" data-k="${clave}" data-v="${v}" aria-pressed="${v===valor}">${esc(l)}</button>`).join("")}</div>`;
+}
+const gruposOpc = () => ST.grupos.map(g=>[g.id,g.nombre]);
+function skeleton(n){ return `<div class="card" style="padding:12px">${Array.from({length:n},()=>'<div class="sk sk-row"></div>').join("")}</div>`; }
+function secHead(id,kicker,titulo,tools){
+  return `<div class="sec-h"><h2 id="${id}"><small>${esc(kicker)}</small>${esc(titulo)}</h2><div class="tools">${tools||""}</div></div>`;
+}
+
+/* ============================================================
+   8 · CLASIFICACIÓN
+   ============================================================ */
+function tablaHTML(gid,tv){
+  const filas=tablaC(gid);
+  if(!filas.length) return `<div class="empty">—</div>`;
+  return `<table class="clas"><thead><tr>
+      <th class="l" scope="col">${T("pos")}</th><th class="l" scope="col">${T("pareja")}</th>
+      <th scope="col">${T("pj")}</th><th scope="col">${T("g")}</th><th scope="col">${T("p")}</th>
+      <th scope="col" class="c-sf">${T("sf")}</th><th scope="col" class="c-sc">${T("sc")}</th>
+      <th scope="col">${T("ds")}</th><th scope="col">${T("pts")}</th><th scope="col" class="c-fo">${T("forma")}</th>
+    </tr></thead><tbody>
+    ${filas.map((f,i)=>{
+      const mv=tv?0:movimiento(gid,f.id);
+      const mvH=f.pj? (mv>0?`<span class="mv up" aria-label="+${mv}">▲</span>`:mv<0?`<span class="mv dn" aria-label="${mv}">▼</span>`:`<span class="mv eq" aria-hidden="true">•</span>`) : `<span class="mv"></span>`;
+      const forma=f.forma.slice(-5); while(forma.length<5) forma.unshift("");
+      return `<tr class="st ${i===0&&f.pj?"top1":i===1&&f.pj?"top2":""}" style="--i:${i}">
+        <td><div class="pos"><b>${i+1}</b>${mvH}</div></td>
+        <td class="nm"><button type="button" data-act="ficha" data-id="${f.id}">${esc(f.nombre)}${star(f)}<span class="form mini" aria-hidden="true">${forma.map(x=>`<i class="${x}"></i>`).join("")}</span></button></td>
+        <td class="muted">${f.pj}</td><td>${f.g}</td><td class="muted">${f.p}</td>
+        <td class="c-sf muted">${f.sf}</td><td class="c-sc muted">${f.sc}</td>
+        <td class="ds ${f.ds>0?"pos":f.ds<0?"neg":""}">${f.ds>0?"+":""}${f.ds}</td>
+        <td class="pts">${f.pts}</td>
+        <td class="c-fo"><span class="form" aria-label="${forma.filter(Boolean).join(" ")}">${forma.map(x=>`<i class="${x}"></i>`).join("")}</span></td>
+      </tr>`;}).join("")}
+    </tbody></table>`;
+}
+function renderClasificacion(){
+  const el=$("#sec-clasificacion"), g=vista.clas;
+  const tools=segHTML("clas",g,gruposOpc())+
+    `<button class="ibtn" data-act="print" aria-label="${T("imprimir")}" title="${T("imprimir")}">${ICO.print}</button>
+     <button class="ibtn" data-act="share" data-tipo="clas" aria-label="${T("compartir")}" title="${T("compartir")}">${ICO.share}</button>`;
+  const head=secHead("h-clas",T("enJuego")+" · "+jorEnJuego(g),T("tabs.clasificacion"),tools);
+  if(cargando){ el.innerHTML=head+skeleton(8); return; }
+  el.innerHTML=head+`<div class="card tbl-wrap">${tablaHTML(g)}</div>
+    <div class="legend">
+      <span><i style="background:var(--gold)"></i>${T("lider")}</span>
+      <span><i style="background:var(--red2)"></i>${T("segundo")}</span>
+      <span><i style="background:var(--win);border-radius:50%"></i>${T("victoria")}</span>
+      <span><i style="background:var(--loss);border-radius:50%"></i>${T("derrota")}</span>
+    </div>
+    <p class="note">${T("leyenda")}</p>`;
+}
+
+/* ============================================================
+   9 · CALENDARIO Y PARTIDOS
+   ============================================================ */
+function matchHTML(m,gid,i,sinSets){
+  const r=resultado(m);
+  const pl=pareja(m.l), pv=pareja(m.v);
+  const cls=id=>!r?"":(r.gana===id?"win":"lose");
+  let centro;
+  if(!r) centro=`<span class="tbd">${T("porJugar")}</span>`;
+  else if(r.wo) centro=`<b><span class="${r.sl>r.sv?"w":"l"}">${r.sl}</span><i>-</i><span class="${r.sv>r.sl?"w":"l"}">${r.sv}</span></b><span class="wo">W.O.</span>`;
+  else centro=`<b><span class="${r.sl>r.sv?"w":"l"}">${r.sl}</span><i>-</i><span class="${r.sv>r.sl?"w":"l"}">${r.sv}</span></b>${sinSets?"":`<small>${esc(marcadorSets(m))}</small>`}`;
+  const sub=id=>{
+    if(!r) return "";
+    if(r.gana===id) return `<small>${T("victoria")}</small>`;
+    return r.wo?`<small>${T("wo")}</small>`:"";
+  };
+  return `<div class="card match st" style="--i:${i||0}">
+    <div class="tm ${cls(m.l)}"><span>${pl?esc(pl.nombre)+star(pl):"—"}</span>${sub(m.l)}</div>
+    <div class="score">${centro}</div>
+    <div class="tm r ${cls(m.v)}"><span>${pv?esc(pv.nombre)+star(pv):"—"}</span>${sub(m.v)}</div>
+  </div>`;
+}
+/* Botón para mandar el resultado al grupo de WhatsApp con el formato ya escrito */
+function waHTML(m,gid,jor){
+  if(resultado(m)||!m.l||!m.v) return "";
+  const g=grupo(gid);
+  const txt=`${CONFIG.liga} · ${g?g.nombre+" · ":""}${T("jornada")} ${jor}\n${nombreP(m.l)} _-_ ${nombreP(m.v)}\nSets: _-_ / _-_ / _-_`;
+  return `<div class="wa-send"><a href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">${ICO.wa}<span>${T("enviarRes")}</span></a></div>`;
+}
+/* Tabla de cruces: fila contra columna; arriba la ida y abajo la vuelta, desde el punto de vista de la fila */
+function crucesHTML(gid){
+  const filas=tablaC(gid), ni=nIda(gid), js=jornadasDe(gid);
+  const celda=(a,b,ida)=>{
+    let m=null;
+    js.forEach((p,i)=>{ if((i<ni)!==ida) return; p.forEach(x=>{ if((x.l===a&&x.v===b)||(x.l===b&&x.v===a)) m=x; }); });
+    if(!m) return `<span class="p">—</span>`;
+    const r=resultado(m); if(!r) return `<span class="p">·</span>`;
+    const mia=m.l===a?r.sl:r.sv, suya=m.l===a?r.sv:r.sl;
+    return `<span class="${mia>suya?"w":"l"}">${mia}-${suya}${r.wo?"*":""}</span>`;
+  };
+  return `<div class="card cruces-wrap"><table class="cruces"><thead><tr><th class="rn" scope="col">${T("pareja")}</th>${filas.map((f,i)=>`<th scope="col" title="${esc(f.nombre)}">${i+1}</th>`).join("")}</tr></thead><tbody>
+    ${filas.map((a,i)=>`<tr><th class="rn" scope="row" title="${esc(a.nombre)}"><b>${i+1}</b>${esc(a.nombre)}</th>${filas.map((b,k)=>i===k?`<td class="self" aria-hidden="true"></td>`
+      :`<td aria-label="${esc(a.nombre)} ${T("vs")} ${esc(b.nombre)}">${celda(a.id,b.id,true)}${celda(a.id,b.id,false)}</td>`).join("")}</tr>`).join("")}
+  </tbody></table></div>
+  <p class="note" style="margin-top:10px">${T("cruAyuda")} * = W.O.</p>`;
+}
+function restHTML(gid,i){
+  return descansa(gid,i).map(p=>`<div class="card rest st">${ICO.clock}<span>${T("descansa")}: <b>${esc(p.nombre)}</b>${star(p)}</span></div>`).join("");
+}
+function selJornadas(gid,sel,id){
+  const js=jornadasDe(gid), ni=nIda(gid);
+  const op=i=>`<option value="${i+1}" ${i+1===sel?"selected":""}>${T("jornada")} ${i+1}${metaJor(gid,i).fecha?" · "+fechaCorta(metaJor(gid,i).fecha):""}</option>`;
+  return `<select ${id?`id="${id}"`:""} aria-label="${T("jornada")}">
+    <optgroup label="${T("ida")}">${js.slice(0,ni).map((_,i)=>op(i)).join("")}</optgroup>
+    <optgroup label="${T("vuelta")}">${js.slice(ni).map((_,k)=>op(k+ni)).join("")}</optgroup>
+  </select>`;
+}
+function renderCalendario(){
+  const el=$("#sec-calendario"), gid=vista.cal;
+  const tools=segHTML("cal",gid,gruposOpc())+
+    `<button class="ibtn" data-act="print" aria-label="${T("imprimir")}" title="${T("imprimir")}">${ICO.print}</button>
+     <button class="ibtn" data-act="share" data-tipo="jor" aria-label="${T("compartir")}" title="${T("compartir")}">${ICO.share}</button>`;
+  const head=secHead("h-cal",grupo(gid)?grupo(gid).nombre:"",T("tabs.calendario"),tools);
+  if(cargando){ el.innerHTML=head+skeleton(5); return; }
+  const js=jornadasDe(gid);
+  if(!js.length){ el.innerHTML=head+`<div class="card empty">—</div>`; return; }
+  const modo=`<div class="cal-modo">${segHTML("calModo",vista.calModo,[["jor",T("calJor")],["cru",T("calCru")]])}</div>`;
+  if(vista.calModo==="cru"){ el.innerHTML=head+modo+crucesHTML(gid); return; }
+  const jor=Math.min(Math.max(vista.jor[gid]||1,1),js.length); vista.jor[gid]=jor;
+  const ni=nIda(gid), meta=metaJor(gid,jor-1), partidos=js[jor-1]||[];
+  const hechos=partidos.filter(partidoJugado).length;
+  const chip=i=>{
+    const p=js[i], n=p.filter(partidoJugado).length;
+    const st=n===p.length&&p.length?"done":n?"part":"";
+    return `<button type="button" class="jchip ${st}" data-act="jor" data-v="${i+1}" aria-current="${i+1===jor}" aria-label="${T("jornada")} ${i+1}">${i+1}</button>`;
+  };
+  const idaCerrada=contar().idaJ===contar().idaT;
+  const aviso = hayPlazo()&&esIda(gid,jor)&&!idaCerrada
+    ? `<div class="alert">${ICO.clock}<span>${diasPlazo()>0?T("plazoAviso",{d:diasPlazo()}):T("plazoFin")}</span></div>` : "";
+  el.innerHTML=head+modo+`
+    <div class="jstrip" role="group" aria-label="${T("jornadas")}">
+      <span class="jsep">${T("ida")}</span>${js.slice(0,ni).map((_,i)=>chip(i)).join("")}
+      <span class="jsep">${T("vuelta")}</span>${js.slice(ni).map((_,k)=>chip(k+ni)).join("")}
+    </div>
+    <div class="jnav">
+      <button class="ibtn" data-act="jorMov" data-v="-1" aria-label="${T("anterior")}" ${jor<=1?"disabled":""}>${ICO.prev}</button>
+      ${selJornadas(gid,jor,"selJor")}
+      <button class="ibtn" data-act="jorMov" data-v="1" aria-label="${T("siguiente")}" ${jor>=js.length?"disabled":""}>${ICO.next}</button>
+    </div>
+    ${aviso}
+    <div class="card jhead">
+      <div>
+        <h3>${T("jornada")} ${jor}</h3>
+        ${meta.fecha||meta.lugar?`<div class="meta">
+          ${meta.fecha?`<span>${ICO.cal}${esc(fechaLarga(meta.fecha))}</span>`:""}
+          ${meta.lugar?`<span>${ICO.pin}${esc(meta.lugar)}</span>`:""}
+        </div>`:""}
+      </div>
+      <div style="text-align:right">
+        <span class="phase ${esIda(gid,jor)?"ida":"vuelta"}">${esIda(gid,jor)?T("ida"):T("vuelta")}</span>
+        <div class="meta" style="justify-content:flex-end">${T("jugadosJ",{a:hechos,b:partidos.length})}</div>
+      </div>
+    </div>
+    <div class="matches">${partidos.map((m,i)=>{ const wa=waHTML(m,gid,jor); return wa?`<div class="mcell">${matchHTML(m,gid,i)}${wa}</div>`:matchHTML(m,gid,i); }).join("")}${restHTML(gid,jor-1)}</div>`;
+  const s=$("#selJor"); if(s) s.onchange=()=>{ vista.jor[gid]=+s.value; renderCalendario(); };
+  const cur=el.querySelector('.jchip[aria-current="true"]');
+  if(cur){ const st=cur.parentElement; st.scrollLeft=cur.offsetLeft-st.clientWidth/2+cur.clientWidth/2; }
+}
+
+/* ============================================================
+   10 · RESULTADOS
+   ============================================================ */
+function jugadosLista(filtro){
+  const out=[];
+  ST.grupos.forEach(g=>{ if(filtro!=="all"&&g.id!==filtro) return;
+    jornadasDe(g.id).forEach((js,i)=>js.forEach((m,k)=>{ if(partidoJugado(m)&&(!vista.resP||m.l===vista.resP||m.v===vista.resP)) out.push({gid:g.id,jor:i+1,k,m}); })); });
+  /* primero los publicados más recientes (los que tienen fecha de publicación); el resto, por jornada */
+  return out.sort((a,b)=>(b.m.at||0)-(a.m.at||0)||b.jor-a.jor||a.gid.localeCompare(b.gid)||a.k-b.k);
+}
+function haceCuanto(ts){
+  const d0=new Date(); d0.setHours(0,0,0,0);
+  const d1=new Date(ts); d1.setHours(0,0,0,0);
+  const n=Math.round((d0-d1)/864e5);
+  return n<=0?T("hoy"):n===1?T("ayer"):T("haceDias",{n});
+}
+function renderResultados(){
+  const el=$("#sec-resultados");
+  const head=secHead("h-res",T("ultimos"),T("tabs.resultados"),segHTML("res",vista.res,[["all",T("todos")],...gruposOpc()]));
+  if(cargando){ el.innerHTML=head+skeleton(4); return; }
+  const pars=ST.grupos.filter(g=>vista.res==="all"||g.id===vista.res).flatMap(g=>g.parejas).slice().sort((a,b)=>a.nombre.localeCompare(b.nombre,"es"));
+  if(vista.resP&&!pars.some(x=>x.id===vista.resP)) vista.resP="";
+  const filtro=`<div class="res-filtros"><select class="f" id="resPar" aria-label="${T("pareja")}"><option value="">${T("todasPar")}</option>${pars.map(x=>`<option value="${x.id}" ${x.id===vista.resP?"selected":""}>${esc(x.nombre)}</option>`).join("")}</select></div>`;
+  const lista=jugadosLista(vista.res);
+  const enganchar=()=>{ const s=$("#resPar"); if(s) s.onchange=()=>{ vista.resP=s.value; vista.resN=12; renderResultados(); }; };
+  if(!lista.length){ el.innerHTML=head+filtro+`<div class="card empty">${T("sinJugados")}</div>`; enganchar(); return; }
+  el.innerHTML=head+filtro+`<div class="matches">${lista.slice(0,vista.resN).map((x,i)=>{
+      const r=resultado(x.m);
+      const sets=r.wo?`<span>W.O.</span>`:x.m.s.map(s=>`<span class="${+s[0]>+s[1]?"a":"b"}">${s[0]}-${s[1]}</span>`).join("");
+      return `<div class="card res st" style="--i:${i}">
+        <div class="res-top"><span><span class="g">${esc(grupo(x.gid).nombre)}</span> · ${T("jornada")} ${x.jor}${x.m.at?` <span class="res-when">· ${esc(haceCuanto(x.m.at))}</span>`:""}</span><span class="phase ${esIda(x.gid,x.jor)?"ida":"vuelta"}">${esIda(x.gid,x.jor)?T("ida"):T("vuelta")}</span></div>
+        ${matchHTML(x.m,x.gid,0,true).replace('card match st','match')}
+        <div class="sets">${sets}</div>
+      </div>`;}).join("")}</div>
+    ${lista.length>vista.resN?`<div class="row" style="justify-content:center;margin-top:14px"><button class="btn ghost" data-act="masRes">${T("verMas")}</button></div>`:""}`;
+  enganchar();
+}
+
+/* ============================================================
+   11 · PAREJAS (tarjetas + ficha)
+   ============================================================ */
+/* Rivales pendientes de una pareja en la fase en curso (primero la ida; acabada la ida, la vuelta) */
+function faltan(id){
+  const g=grupoDe(id); if(!g) return {fase:"ida",rivales:[]};
+  const pend=partidosDe(id).filter(o=>o.m&&!partidoJugado(o.m));
+  const ida=pend.filter(o=>esIda(g.id,o.jor));
+  const lista=ida.length?ida:pend;
+  return {fase:ida.length?"ida":"vuelta",rivales:lista.map(o=>o.m.l===id?o.m.v:o.m.l)};
+}
+function proximo(id){
+  const x=partidosDe(id).find(o=>o.m&&!partidoJugado(o.m));
+  if(!x) return null;
+  return {jor:x.jor,rival:x.m.l===id?x.m.v:x.m.l,local:x.m.l===id,gid:x.gid};
+}
+function renderParejas(){
+  const el=$("#sec-parejas"), gid=vista.par;
+  const head=secHead("h-par",grupo(gid)?grupo(gid).nombre:"",T("tabs.parejas"),segHTML("par",gid,gruposOpc()));
+  if(cargando){ el.innerHTML=head+skeleton(4); return; }
+  const filas=tablaC(gid);
+  el.innerHTML=head+`<div class="pgrid">${filas.map((f,i)=>{
+    const p=pareja(f.id), fl=faltan(f.id), forma=f.forma.slice(-5);
+    return `<button type="button" class="card pcard st" style="--i:${i}" data-act="ficha" data-id="${f.id}" aria-label="${T("verFicha")}: ${esc(f.nombre)}">
+      <div class="ph">
+        <span class="pbadge ${i===0&&f.pj?"p1":i===1&&f.pj?"p2":""}">${i+1}</span>
+        <div style="min-width:0;flex:1"><h3>${esc(f.nombre)}${star(p)}</h3>${jugadoresTxt(p)?`<div class="pj">${esc(jugadoresTxt(p))}</div>`:""}</div>
+        <span class="form">${forma.map(x=>`<i class="${x}"></i>`).join("")}</span>
+      </div>
+      <div class="pstats">
+        <div><b class="num">${f.pts}</b><span>${T("puntos")}</span></div>
+        <div><b class="num">${f.g}-${f.p}</b><span>${T("vd")}</span></div>
+        <div><b class="num" style="color:${f.ds>0?"var(--win)":f.ds<0?"var(--loss)":"inherit"}">${f.ds>0?"+":""}${f.ds}</b><span>${T("difSets")}</span></div>
+      </div>
+      <div class="pnext faltan"><span>${fl.rivales.length?T(fl.fase==="ida"?"faltanIda":"faltanVta",{n:fl.rivales.length}):T("ninguno")}</span>${fl.rivales.length?`<b>${fl.rivales.map(r=>esc(nombreP(r))).join(", ")}</b>`:""}</div>
+    </button>`;}).join("")}</div>`;
+}
+function abrirFicha(id){
+  const p=pareja(id); if(!p) return;
+  const g=grupoDe(id), filas=tablaC(g.id), pos=filas.findIndex(f=>f.id===id), f=filas[pos];
+  const fila=o=>{
+    if(!o.m) return `<div class="hrow"><span class="rj">J${o.jor}</span><span class="rival" style="color:var(--dim)">${T("descansa")}</span><span class="tag P">—</span></div>`;
+    const r=resultado(o.m), local=o.m.l===id, rival=local?o.m.v:o.m.l;
+    if(!r) return `<div class="hrow"><span class="rj">J${o.jor}</span><span class="rival">${T("vs")} ${nombreHTML(rival)}</span><span class="tag P">${T("porJugar")}</span></div>`;
+    const a=local?r.sl:r.sv, b=local?r.sv:r.sl, gano=r.gana===id;
+    const det=r.wo?"W.O.":o.m.s.map(s=>local?`${s[0]}-${s[1]}`:`${s[1]}-${s[0]}`).join(" / ");
+    return `<div class="hrow"><span class="rj">J${o.jor}</span><span class="rival">${T("vs")} ${nombreHTML(rival)}<br><small style="color:var(--dim)">${esc(det)}${o.m.at?" · "+esc(haceCuanto(o.m.at)):""}</small></span><span class="tag ${gano?"V":"D"}">${gano?"V":"D"} ${a}-${b}</span></div>`;
+  };
+  const todos=partidosDe(id).filter(o=>o.m);
+  const jug=todos.filter(o=>partidoJugado(o.m)).sort((a,b)=>(b.m.at||0)-(a.m.at||0)||b.jor-a.jor);
+  const pIda=todos.filter(o=>!partidoJugado(o.m)&&esIda(g.id,o.jor));
+  const pVta=todos.filter(o=>!partidoJugado(o.m)&&!esIda(g.id,o.jor));
+  const bloque=(tit,arr)=>`<div class="fsec"><div class="gtitle">${tit}<small>${arr.length}</small></div><div class="hist">${arr.map(fila).join("")}</div></div>`;
+  const hist=(jug.length?bloque(T("jugados"),jug):"")
+    +(pIda.length?bloque(T("pendIda"),pIda):"")
+    +(pVta.length?(pIda.length
+        ? `<details class="fvta"><summary>${T("pendVta")} · ${pVta.length}</summary><div class="hist">${pVta.map(fila).join("")}</div></details>`
+        : bloque(T("pendVta"),pVta)):"")
+    +(!pIda.length&&!pVta.length?`<p class="note" style="margin-top:14px">${T("ninguno")}</p>`:"");
+  $("#fTitle").innerHTML=esc(p.nombre)+star(p);
+  $("#fBody").innerHTML=`
+    <p style="color:var(--dim);font-size:13px;margin-top:-8px">${esc(g.nombre)}${jugadoresTxt(p)?" · "+esc(jugadoresTxt(p)):""}</p>
+    <div class="pstats" style="grid-template-columns:repeat(4,1fr)">
+      <div><b>${pos+1}º</b><span>${T("posicion")}</span></div>
+      <div><b>${f.pts}</b><span>${T("puntos")}</span></div>
+      <div><b>${f.g}-${f.p}</b><span>${T("vd")}</span></div>
+      <div><b>${f.ds>0?"+":""}${f.ds}</b><span>${T("difSets")}</span></div>
+    </div>
+    ${hist}`;
+  abrirModal("mFicha");
+}
+
+/* ============================================================
+   12 · ESTADÍSTICAS  (gráfico SVG propio)
+   ============================================================ */
+function rankHTML(titulo,icono,items,fmt){
+  const max=Math.max(1,...items.map(x=>Math.abs(x.v)));
+  return `<div class="card rank st"><h3>${icono}${esc(titulo)}</h3>${items.length?items.map((x,i)=>`
+    <div class="rrow"><span class="n">${i+1}</span><span class="nm">${esc(x.nombre)}${x.elite?'<span class="star">★</span>':""} <small style="color:var(--dim)">· ${esc(x.g)}</small></span><span class="v">${fmt?fmt(x.v):x.v}</span>
+    <span class="bar2"><i style="width:${Math.max(4,Math.abs(x.v)*100/max)}%"></i></span></div>`).join(""):`<div class="empty" style="padding:14px">—</div>`}</div>`;
+}
+function graficoSVG(gid){
+  const e=evoC(gid);
+  if(!e||!e.jornadas.length) return `<div class="empty">${T("sinDatos")}</div>`;
+  const n=e.parejas.length, J=e.jornadas, W=Math.round(Math.min(680,Math.max(320,window.innerWidth-60))), H=Math.max(260,n*30+50), L=34, R=16, Tp=16, B=30;
+  const x=i=>J.length===1?(L+(W-L-R)/2):L+i*(W-L-R)/(J.length-1);
+  const y=p=>Tp+(p-1)*(H-Tp-B)/Math.max(1,n-1);
+  const sel=vista.evoSel&&e.serie[vista.evoSel]?vista.evoSel:tablaC(gid)[0].id;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${T("evolucion")}">`;
+  for(let p=1;p<=n;p++) s+=`<line x1="${L}" x2="${W-R}" y1="${y(p)}" y2="${y(p)}" stroke="rgba(255,255,255,.05)"/><text class="axis" x="${L-10}" y="${y(p)+4}" text-anchor="end">${p}</text>`;
+  const paso=Math.max(1,Math.ceil(J.length/8));
+  J.forEach((j,i)=>{ if(i%paso===0||i===J.length-1) s+=`<text class="axis" x="${x(i)}" y="${H-8}" text-anchor="middle">${j}</text>`; });
+  const linea=(id,color,w,op)=>{
+    const pts=e.serie[id].map((p,i)=>`${x(i).toFixed(1)},${y(p).toFixed(1)}`).join(" ");
+    return `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" opacity="${op}"/>`;
+  };
+  e.parejas.forEach(p=>{ if(p.id!==sel) s+=linea(p.id,"#5b5e66",1.6,.55); });
+  s+=`<defs><linearGradient id="gEvo" x1="0" x2="1"><stop offset="0" stop-color="#6E9B4E"/><stop offset="1" stop-color="#F7D35E"/></linearGradient></defs>`;
+  s+=linea(sel,"url(#gEvo)",3.6,1);
+  e.serie[sel].forEach((p,i)=>{ s+=`<circle cx="${x(i)}" cy="${y(p)}" r="4.5" fill="#08090B" stroke="#F7D35E" stroke-width="2.4"/>`; });
+  const last=e.serie[sel].length-1;
+  s+=`<text x="${Math.min(x(last)+8,W-R-4)}" y="${y(e.serie[sel][last])-9}" fill="#F7D35E" font-size="12" font-weight="700" text-anchor="${J.length>1?"end":"start"}" font-family="Inter,sans-serif">${esc(nombreP(sel))}</text>`;
+  s+=`</svg>`;
+  const pick=e.parejas.map(p=>`<button type="button" data-act="evoSel" data-id="${p.id}" aria-pressed="${p.id===sel}">${esc(p.nombre)}</button>`).join("");
+  return s+`<p class="note" style="margin-top:8px">${T("evoAyuda")}</p><div class="pick">${pick}</div>`;
+}
+function renderEstadisticas(){
+  const el=$("#sec-estadisticas");
+  const head=secHead("h-est",CONFIG.liga,T("tabs.estadisticas"),"");
+  if(cargando){ el.innerHTML=head+skeleton(4); return; }
+  const c=contar();
+  const todas=ST.grupos.flatMap(g=>tablaC(g.id).map((f,i)=>({...f,gnom:g.nombre,pos:i+1})));
+  const top=(fn,filtro)=>todas.filter(filtro||(()=>true)).map(f=>({nombre:f.nombre,elite:f.elite,g:f.gnom,v:fn(f)})).sort((a,b)=>b.v-a.v).slice(0,5);
+  const hay=c.jug>0;
+  el.innerHTML=head+`
+    <div class="kpis">
+      <div class="card kpi st" style="--i:0"><span class="lbl">${T("kJugados")}</span><b class="gold num" data-count="${c.jug}">${c.jug}</b><small>/ ${c.total}</small></div>
+      <div class="card kpi st" style="--i:1"><span class="lbl">${T("kPend")}</span><b class="num" data-count="${c.pend}">${c.pend}</b><small>${c.total?Math.round(c.pend*100/c.total):0}%</small></div>
+      <div class="card kpi st" style="--i:2"><span class="lbl">${T("kSets")}</span><b class="num" data-count="${c.sets}">${c.sets}</b><small>${c.jug?(c.sets/c.jug).toFixed(2).replace(".",","):"0"} / ${T("partidos").toLowerCase()}</small></div>
+      <div class="card kpi st" style="--i:3"><span class="lbl">${T("k20")}</span><b class="num" data-count="${c.g20}">${c.g20}</b><small>${c.jug?Math.round(c.g20*100/c.jug):0}%</small></div>
+    </div>
+    <div class="grid2">
+      ${rankHTML(T("mas20"),ICO.bolt,hay?top(f=>f.g20,f=>f.g20>0):[])}
+      ${rankHTML(T("mejorDs"),ICO.up,hay?top(f=>f.ds,f=>f.pj>0):[],v=>(v>0?"+":"")+v)}
+    </div>
+    <div class="card chart st" style="margin-top:12px">
+      <div class="sec-h" style="margin-bottom:8px"><h3 style="font-size:22px">${T("evolucion")}</h3>${segHTML("est",vista.est,gruposOpc())}</div>
+      ${graficoSVG(vista.est)}
+    </div>`;
+  if(vista.tab==="estadisticas" && !animados.has("est")){ animados.add("est"); el.querySelectorAll("[data-count]").forEach(b=>animarNum(b,+b.dataset.count,true)); }
+}
+
+/* ============================================================
+   13 · INFO
+   ============================================================ */
+function renderInfo(){
+  const el=$("#sec-info");
+  const viz=(n,on,cls)=>`<div class="viz" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i class="${i<on?(cls||"on"):""}"></i>`).join("")}</div>`;
+  el.innerHTML=secHead("h-info",CONFIG.liga,T("fmtTit"),"")+`
+    <div class="flow">
+      <div class="card step st" style="--i:0"><span class="n">3</span><h3>${T("fmtPartido")}</h3><p>${T("fmtPartidoTx")}</p>${viz(3,2)}</div>
+      <div class="card step st" style="--i:1"><span class="n">4</span><h3>${T("fmtSet")}</h3><p>${T("fmtSetTx")}</p>${viz(7,4)}</div>
+      <div class="card step st" style="--i:2"><span class="n">5</span><h3>${T("fmtPartida")}</h3><p>${T("fmtPartidaTx")}</p>${viz(5,5,"ball")}</div>
+    </div>
+    <div class="card info-block st">
+      <h3>${T("puntTit")}</h3><p>${T("puntTx")}</p>
+      <div class="pts-grid">
+        <div class="card ptsbox"><div class="r">2-0</div><div class="p">3 · 0</div><small>${T("pGan")} · ${T("pPer")}</small></div>
+        <div class="card ptsbox"><div class="r">2-1</div><div class="p">3 · 1</div><small>${T("pGan")} · ${T("pPer")}</small></div>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:0">
+      <div class="card info-block st"><h3>${T("empTit")}</h3><p>${T("empTx")}</p></div>
+      <div class="card info-block st"><h3>${T("gruposTit")}</h3><p>${T("gruposTx")}</p></div>
+    </div>
+    ${hayPlazo()?`<div class="card info-block st" style="border-color:var(--gold-line)">
+      <h3 style="color:var(--gold2)">${T("plazoTit")}</h3><p>${T("plazoTx",{f:fechaPlazo()})}</p>
+      <p style="margin-top:8px"><span class="phase ida">${diasPlazo()} ${T("dias")}</span></p>
+    </div>`:""}
+    <div class="card info-block st">
+      <h3>${T("envioTit")}</h3>
+      <ol class="ol"><li><span>${T("envio1")}</span></li><li><span>${T("envio2")}</span></li><li><span>${T("envio3")}</span></li></ol>
+    </div>`;
+}
+
+
+/* ============================================================
+   14 · COMPARTIR (imagen generada con canvas para WhatsApp)
+   ============================================================ */
+function abrirCompartir(tipo){
+  vista.shTipo=tipo||(vista.tab==="calendario"?"jor":"clas");
+  vista.shG=vista.tab==="calendario"?vista.cal:vista.clas;
+  vista.shJ=vista.jor[vista.shG]||1;
+  pintarCompartir();
+  abrirModal("mShare");
+}
+function pintarCompartir(){
+  const gid=vista.shG;
+  $("#sBody").innerHTML=`
+    <div class="row">${segHTML("shTipo",vista.shTipo,[["clas",T("shClas")],["jor",T("shJor")],["sem",T("shSem")]])}${segHTML("shG",gid,gruposOpc())}</div>
+    <div class="row" style="margin-top:8px">${segHTML("shFmt",vista.shFmt,[["normal",T("shNormal")],["hist",T("shHist")]])}</div>
+    ${vista.shTipo==="jor"?`<label class="f" for="shJor">${T("jornada")}</label><div class="jnav" style="margin:0">${selJornadas(gid,vista.shJ,"shJor").replace("<select","<select class=\"f\"")}</div>`:""}
+    <div class="share-prev"><img id="shImg" alt=""></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" data-act="shEnviar">${ICO.share}${T("shEnviar")}</button>
+      <button class="btn ghost" data-act="shDescargar">${T("shDescargar")}</button>
+      <button class="btn ghost" data-act="shTexto">${T("shTexto")}</button>
+    </div>`;
+  const s=$("#shJor"); if(s) s.onchange=()=>{ vista.shJ=+s.value; pintarCompartir(); };
+  generarImagen().then(c=>{ const img=$("#shImg"); if(img) img.src=c.toDataURL("image/png"); });
+}
+function rrect(x,cx,cy,w,h,r){ x.beginPath(); x.moveTo(cx+r,cy); x.arcTo(cx+w,cy,cx+w,cy+h,r); x.arcTo(cx+w,cy+h,cx,cy+h,r); x.arcTo(cx,cy+h,cx,cy,r); x.arcTo(cx,cy,cx+w,cy,r); x.closePath(); }
+function recortar(x,txt,max){ if(x.measureText(txt).width<=max) return txt; while(txt.length>1&&x.measureText(txt+"…").width>max) txt=txt.slice(0,-1); return txt+"…"; }
+function resultadosSemana(gid){
+  const desde=Date.now()-7*864e5, out=[];
+  jornadasDe(gid).forEach((js,i)=>js.forEach(m=>{ if(partidoJugado(m)&&m.at&&m.at>=desde) out.push({m,jor:i+1}); }));
+  return out.sort((a,b)=>b.m.at-a.m.at);
+}
+function rangoSemana(){
+  const f=d=>d.toLocaleDateString(LANG==="gl"?"gl-ES":"es-ES",{day:"numeric",month:"short"});
+  return `${f(new Date(Date.now()-6*864e5))} – ${f(new Date())}`;
+}
+async function generarImagen(){ return generarImagenBase(); }
+async function generarImagenBase(){
+  try{ await Promise.all([document.fonts.load('60px "Anton"'),document.fonts.load('600 30px "Inter"'),document.fonts.load('800 30px "Inter"')]); }catch{}
+  const gid=vista.shG, g=grupo(gid), W=1080, sem=vista.shTipo==="sem", clas=vista.shTipo==="clas";
+  const semana=sem?resultadosSemana(gid):[], filasSem=sem?tablaC(gid):[];
+  const filas=clas?tablaC(gid):[], jor=vista.shJ, partidos=(clas||sem)?[]:(jornadasDe(gid)[jor-1]||[]), rest=(clas||sem)?[]:descansa(gid,jor-1);
+  const H=sem ? 330+(semana.length?semana.length*150:90)+70+filasSem.length*58+120
+        : clas? 330+filas.length*92+120 : 330+partidos.length*150+rest.length*70+120;
+  /* Formato historia: lienzo 1080×1920 con el contenido centrado (y encogido si no cabe) */
+  const hist=vista.shFmt==="hist", CH=hist?1920:H;
+  const c=document.createElement("canvas"); c.width=W; c.height=CH;
+  const x=c.getContext("2d");
+  x.fillStyle="#08090B"; x.fillRect(0,0,W,CH);
+  let gr=x.createRadialGradient(120,-40,10,120,-40,hist?1100:760); gr.addColorStop(0,"rgba(158,27,18,.45)"); gr.addColorStop(1,"rgba(158,27,18,0)"); x.fillStyle=gr; x.fillRect(0,0,W,CH);
+  gr=x.createRadialGradient(W,0,10,W,0,600); gr.addColorStop(0,"rgba(224,177,42,.18)"); gr.addColorStop(1,"rgba(224,177,42,0)"); x.fillStyle=gr; x.fillRect(0,0,W,CH);
+  if(hist){ const k=Math.min(1,(CH-160)/H); x.translate((W-W*k)/2,(CH-H*k)/2); x.scale(k,k); }
+  const logo=$("#logoImg"); try{ x.save(); rrect(x,64,60,150,150,30); x.clip(); x.drawImage(logo,64,60,150,150); x.restore(); }catch{}
+  x.strokeStyle="rgba(224,177,42,.6)"; x.lineWidth=3; rrect(x,64,60,150,150,30); x.stroke();
+  x.fillStyle="#F3EFE7"; x.font='76px "Anton", Impact, sans-serif'; x.textBaseline="alphabetic";
+  x.fillText("LIGA O PIORNO 2026-27",244,140);
+  x.fillStyle="#F7D35E"; x.font='800 30px "Inter", sans-serif';
+  const sub=sem?`${T("semTit").toUpperCase()} · ${g.nombre.toUpperCase()}`:clas?`${T("shClas").toUpperCase()} · ${g.nombre.toUpperCase()}`:`${T("jornada").toUpperCase()} ${jor} · ${g.nombre.toUpperCase()} · ${esIda(gid,jor)?T("ida"):T("vuelta")}`;
+  x.fillText(sub,246,192);
+  const lg=x.createLinearGradient(64,0,W-64,0); lg.addColorStop(0,"#6E9B4E"); lg.addColorStop(1,"rgba(224,177,42,.1)");
+  x.fillStyle=lg; x.fillRect(64,250,W-128,4);
+  let y=300;
+  if(clas){
+    x.font='700 22px "Inter", sans-serif'; x.fillStyle="#8A857C";
+    x.fillText("#",80,y); x.fillText(T("pareja").toUpperCase(),150,y);
+    [["PJ",690],["G-P",790],["DS",880],["PTS",990]].forEach(([t,cx])=>{ x.textAlign="center"; x.fillText(t,cx,y); x.textAlign="left"; });
+    y+=24;
+    filas.forEach((f,i)=>{
+      const top=i<2&&f.pj;
+      x.fillStyle=i===0&&top?"rgba(224,177,42,.16)":i===1&&top?"rgba(158,27,18,.22)":(i%2?"rgba(255,255,255,.025)":"rgba(255,255,255,.05)");
+      rrect(x,64,y,W-128,80,16); x.fill();
+      x.fillStyle=i===0&&top?"#E0B12A":i===1&&top?"#5C8A40":"rgba(255,255,255,.08)";
+      rrect(x,78,y+14,52,52,12); x.fill();
+      x.fillStyle=i===0&&top?"#1a0f02":"#F3EFE7"; x.font='34px "Anton", Impact, sans-serif'; x.textAlign="center"; x.fillText(String(i+1),104,y+54); x.textAlign="left";
+      x.font='700 32px "Inter", sans-serif'; x.fillStyle="#F3EFE7";
+      const nm=recortar(x,f.nombre,470); x.fillText(nm,150,y+52);
+      if(f.elite){ const w=x.measureText(nm).width; x.fillStyle="#F7D35E"; x.font='700 26px sans-serif'; x.fillText("★",158+w,y+50); }
+      x.textAlign="center"; x.font='600 30px "Inter", sans-serif'; x.fillStyle="#ABA59B";
+      x.fillText(f.pj,690,y+52); x.fillText(`${f.g}-${f.p}`,790,y+52);
+      x.fillStyle=f.ds>0?"#38C57C":f.ds<0?"#C0574D":"#ABA59B"; x.fillText((f.ds>0?"+":"")+f.ds,880,y+52);
+      x.fillStyle="#F3EFE7"; x.font='44px "Anton", Impact, sans-serif'; x.fillText(f.pts,990,y+56); x.textAlign="left";
+      y+=92;
+    });
+  }else if(sem){
+    x.font='600 26px "Inter", sans-serif'; x.fillStyle="#ABA59B"; x.fillText(rangoSemana(),64,y); y+=30;
+    if(!semana.length){ x.font='600 28px "Inter", sans-serif'; x.fillStyle="#ABA59B"; x.fillText(T("semVacia"),64,y+50); y+=90; }
+    semana.forEach(o=>{ dibPartido(o.m,`J${o.jor}`); });
+    y+=10; x.font='800 24px "Inter", sans-serif'; x.fillStyle="#F7D35E"; x.fillText(T("semTabla").toUpperCase(),64,y+20); y+=50;
+    filasSem.forEach((f,i)=>{
+      x.fillStyle=i%2?"rgba(255,255,255,.025)":"rgba(255,255,255,.05)"; rrect(x,64,y,W-128,50,12); x.fill();
+      x.font='30px "Anton", Impact, sans-serif'; x.fillStyle=i===0&&f.pj?"#F7D35E":"#ABA59B"; x.textAlign="center"; x.fillText(String(i+1),104,y+37);
+      x.textAlign="left"; x.font='700 26px "Inter", sans-serif'; x.fillStyle="#F3EFE7"; x.fillText(recortar(x,f.nombre+(f.elite?" ★":""),620),150,y+35);
+      x.textAlign="center"; x.font='600 24px "Inter", sans-serif'; x.fillStyle="#ABA59B"; x.fillText(`${f.g}-${f.p}`,820,y+35);
+      x.font='34px "Anton", Impact, sans-serif'; x.fillStyle="#F3EFE7"; x.fillText(f.pts,990,y+39); x.textAlign="left";
+      y+=58;
+    });
+  }else{
+    const meta=metaJor(gid,jor-1);
+    if(meta.fecha||meta.lugar){ x.font='600 26px "Inter", sans-serif'; x.fillStyle="#ABA59B";
+      x.fillText([meta.fecha?fechaLarga(meta.fecha):"",meta.lugar||""].filter(Boolean).join(" · "),64,y); }
+    y+=30;
+    partidos.forEach(m=>dibPartido(m));
+  }
+  function dibPartido(m,etq){
+      const r=resultado(m);
+      x.fillStyle="rgba(255,255,255,.05)"; rrect(x,64,y,W-128,128,18); x.fill();
+      if(etq){ x.font='800 20px "Inter", sans-serif'; x.fillStyle="#F7D35E"; x.textAlign="left"; x.fillText(etq,90,y+32); }
+      x.font='700 30px "Inter", sans-serif';
+      x.fillStyle=r&&r.gana!==m.l?"#8A857C":"#F3EFE7"; x.textAlign="left"; x.fillText(recortar(x,nombreP(m.l),330),90,y+74);
+      x.fillStyle=r&&r.gana!==m.v?"#8A857C":"#F3EFE7"; x.textAlign="right"; x.fillText(recortar(x,nombreP(m.v),330),W-90,y+74);
+      x.textAlign="center";
+      if(r){
+        x.font='64px "Anton", Impact, sans-serif'; x.fillStyle="#F3EFE7"; x.fillText(`${r.sl} - ${r.sv}`,W/2,y+78);
+        x.font='600 22px "Inter", sans-serif'; x.fillStyle="#F7D35E"; x.fillText(r.wo?"W.O.":marcadorSets(m),W/2,y+112);
+      }else{
+        x.font='800 22px "Inter", sans-serif'; x.fillStyle="#8A857C"; x.fillText(T("porJugar").toUpperCase(),W/2,y+72);
+      }
+      x.textAlign="left"; y+=150;
+  }
+  if(!clas&&!sem){
+    rest.forEach(p=>{ x.font='600 26px "Inter", sans-serif'; x.fillStyle="#ABA59B"; x.fillText(`${T("descansa")}: ${p.nombre}`,64,y+36); y+=70; });
+  }
+  x.font='600 24px "Inter", sans-serif'; x.fillStyle="#8A857C"; x.textAlign="left";
+  x.fillText(CONFIG.url,64,H-56); x.textAlign="right"; x.fillText(CONFIG.entidad,W-64,H-56); x.textAlign="left";
+  return c;
+}
+function textoCompartir(){
+  const gid=vista.shG, g=grupo(gid);
+  if(vista.shTipo==="clas"){
+    return `🏆 *${CONFIG.liga}* · ${g.nombre}\n\n`+tablaC(gid).map((f,i)=>`${i+1}. ${f.nombre}${f.elite?" ★":""} — ${f.pts} pts (${f.g}-${f.p}, DS ${f.ds>0?"+":""}${f.ds})`).join("\n")+`\n\n${CONFIG.url}`;
+  }
+  if(vista.shTipo==="sem"){
+    const sm=resultadosSemana(gid).map(o=>{ const r=resultado(o.m); return `• J${o.jor} · ${nombreP(o.m.l)} ${r.sl}-${r.sv} ${nombreP(o.m.v)}${!r.wo?` (${marcadorSets(o.m)})`:" W.O."}`; });
+    return `📰 *${CONFIG.liga}* · ${g.nombre} · ${T("semTit")} (${rangoSemana()})\n\n${sm.length?sm.join("\n"):T("semVacia")}\n\n🏆 ${T("semTabla")}:\n`+tablaC(gid).map((f,i)=>`${i+1}. ${f.nombre} — ${f.pts} pts`).join("\n")+`\n\n${CONFIG.url}`;
+  }
+  const jor=vista.shJ;
+  const ps=(jornadasDe(gid)[jor-1]||[]).map(m=>{ const r=resultado(m); return `• ${nombreP(m.l)} ${r?`${r.sl}-${r.sv}`:"vs"} ${nombreP(m.v)}${r&&!r.wo?` (${marcadorSets(m)})`:""}`; });
+  const rs=descansa(gid,jor-1).map(p=>`${T("descansa")}: ${p.nombre}`);
+  return `📅 *${CONFIG.liga}* · ${g.nombre} · ${T("jornada")} ${jor}\n\n${ps.join("\n")}${rs.length?"\n"+rs.join("\n"):""}\n\n${CONFIG.url}`;
+}
+async function compartirImagen(descargar){
+  const c=await generarImagen();
+  const nombre=`liga-melide-${vista.shTipo==="clas"?"clasificacion":vista.shTipo==="sem"?"semana":"jornada-"+vista.shJ}-${vista.shG}${vista.shFmt==="hist"?"-historia":""}.png`;
+  const blob=await new Promise(r=>c.toBlob(r,"image/png"));
+  if(!descargar && blob && navigator.canShare){
+    const file=new File([blob],nombre,{type:"image/png"});
+    if(navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file],title:CONFIG.liga,text:CONFIG.url}); return; }catch(e){ if(e&&e.name==="AbortError") return; } }
+  }
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=nombre; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000); toast(T("shListo"),"ok");
+}
+async function copiarTexto(){
+  const t=textoCompartir();
+  try{ await navigator.clipboard.writeText(t); toast(T("copiado"),"ok"); }
+  catch{ const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy"); toast(T("copiado"),"ok");}catch{} ta.remove(); }
+}
+
+/* ============================================================
+   15 · MODO TV (pantalla completa, rota sola)
+   ============================================================ */
+let tvPaso=0, tvTimer=null, tvReloj=null;
+function tvVistas(){
+  const v=[]; ST.grupos.forEach(g=>v.push({tipo:"clas",g})); ST.grupos.forEach(g=>v.push({tipo:"jor",g,i:jorActual(g.id)-1}));
+  return v;
+}
+function abrirTv(){
+  tvPaso=0; $("#tv").classList.add("on"); document.body.style.overflow="hidden";
+  const el=$("#tv"); if(el.requestFullscreen){ el.requestFullscreen().catch(()=>{}); }
+  tvPintar(true);
+  clearInterval(tvTimer); tvTimer=setInterval(()=>{ tvPaso++; tvPintar(true); },CONFIG.tvSegundos*1000);
+  const reloj=()=>{ $("#tvClock").textContent=new Date().toLocaleTimeString(LANG==="gl"?"gl-ES":"es-ES",{hour:"2-digit",minute:"2-digit"}); };
+  reloj(); clearInterval(tvReloj); tvReloj=setInterval(reloj,10000);
+  $("#tvExit").focus();
+}
+function cerrarTv(){
+  clearInterval(tvTimer); clearInterval(tvReloj);
+  $("#tv").classList.remove("on"); document.body.style.overflow="";
+  if(document.fullscreenElement&&document.exitFullscreen) document.exitFullscreen().catch(()=>{});
+}
+function tvPintar(nuevo){
+  const vs=tvVistas(); if(!vs.length) return;
+  const v=vs[tvPaso%vs.length];
+  $("#tvSub").textContent=`${CONFIG.liga} · ${v.g.nombre}`;
+  $("#tvTitle").textContent=v.tipo==="clas"?T("tabs.clasificacion"):`${T("jornada")} ${v.i+1} · ${esIda(v.g.id,v.i+1)?T("ida"):T("vuelta")}`;
+  const body=$("#tvBody");
+  body.innerHTML = v.tipo==="clas"
+    ? `<div class="card tbl-wrap">${tablaHTML(v.g.id,true)}</div>`
+    : `<div class="matches">${(jornadasDe(v.g.id)[v.i]||[]).map(m=>matchHTML(m,v.g.id,0)).join("")}${restHTML(v.g.id,v.i)}</div>`;
+  if(nuevo){
+    body.classList.remove("tv-fade"); void body.offsetWidth; body.classList.add("tv-fade");
+    const p=$("#tvProg"); p.style.transition="none"; p.style.width="0%";
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ p.style.transition=`width ${CONFIG.tvSegundos}s linear`; p.style.width="100%"; }));
+  }
+}
+document.addEventListener("fullscreenchange",()=>{ if(!document.fullscreenElement && $("#tv").classList.contains("on") && tvPintar._fs) cerrarTv(); tvPintar._fs=!!document.fullscreenElement; });
+
+/* ============================================================
+   16 · IMPRESIÓN (clasificación o calendario en blanco)
+   ============================================================ */
+function imprimir(){
+  const pa=$("#printArea");
+  let h=`<h1>${esc(CONFIG.liga)}</h1><div class="ps">${esc(CONFIG.entidad)} · ${new Date().toLocaleDateString(LANG==="gl"?"gl-ES":"es-ES")}</div>`;
+  if(vista.tab==="calendario"){
+    const gid=vista.cal, g=grupo(gid);
+    h+=`<h2>${esc(T("tabs.calendario"))} · ${esc(g.nombre)}</h2>`;
+    jornadasDe(gid).forEach((js,i)=>{
+      const meta=metaJor(gid,i);
+      h+=`<div class="pj"><h3>${T("jornada")} ${i+1} · ${esIda(gid,i+1)?T("ida"):T("vuelta")}${meta.fecha?" · "+esc(fechaLarga(meta.fecha)):""}${meta.lugar?" · "+esc(meta.lugar):""}</h3><table>`+
+        js.map(m=>{ const r=resultado(m); return `<tr><td class="l" style="width:40%">${esc(nombreP(m.l))}</td><td>${r?`${r.sl}-${r.sv}${r.wo?" W.O.":` (${esc(marcadorSets(m))})`}`:"—"}</td><td class="l" style="width:40%;text-align:right">${esc(nombreP(m.v))}</td></tr>`; }).join("")+
+        descansa(gid,i).map(p=>`<tr><td class="l" colspan="3">${T("descansa")}: ${esc(p.nombre)}</td></tr>`).join("")+`</table></div>`;
+    });
+  }else{
+    ST.grupos.forEach(g=>{
+      h+=`<h2>${esc(T("tabs.clasificacion"))} · ${esc(g.nombre)}</h2><table><thead><tr><th>${T("pos")}</th><th class="l">${T("pareja")}</th><th>${T("pj")}</th><th>${T("g")}</th><th>${T("p")}</th><th>${T("sf")}</th><th>${T("sc")}</th><th>${T("ds")}</th><th>${T("pts")}</th></tr></thead><tbody>`+
+        tablaC(g.id).map((f,i)=>`<tr><td>${i+1}</td><td class="l">${esc(f.nombre)}${f.elite?" ★":""}</td><td>${f.pj}</td><td>${f.g}</td><td>${f.p}</td><td>${f.sf}</td><td>${f.sc}</td><td>${f.ds>0?"+":""}${f.ds}</td><td><b>${f.pts}</b></td></tr>`).join("")+`</tbody></table>`;
+    });
+    h+=`<p class="ps" style="margin-top:4mm">${esc(T("leyenda"))}</p>`;
+  }
+  pa.innerHTML=h;
+  window.print();
+}
+
+/* ============================================================
+   17 · BASE DE DATOS (Supabase)
+   Leer: directamente de la tabla liga_publica.
+   Guardar: a través de amf-web (acción piorno-guardar), que comprueba
+   la contraseña en el servidor (nunca en este código).
+   ============================================================ */
+const sbOn=()=>Boolean(CONFIG.supabaseUrl&&CONFIG.webApi);
+// Todas las llamadas pasan por la función amf-web (sin claves en la página)
+const sbApi=(cuerpo)=>fetch(CONFIG.supabaseUrl+CONFIG.webApi,{method:"POST",headers:{"Content-Type":"application/json"},cache:"no-store",body:JSON.stringify(cuerpo)});
+async function sbCargar(){
+  if(!sbOn()) return {ok:false,datos:null};
+  try{
+    const r=await sbApi({accion:"leer",tabla:"liga_publica",consulta:`codigo=eq.${encodeURIComponent(CONFIG.codigo)}&select=datos,updated_at`});
+    if(!r.ok) return {ok:false,datos:null};
+    const rows=await r.json(); const row=rows[0];
+    if(!row) return {ok:true,datos:null};
+    versionRemota=row.updated_at;
+    return {ok:true,datos:(row.datos&&row.datos.grupos)?row.datos:null};
+  }catch{ return {ok:false,datos:null}; }
+}
+async function sbVersion(){
+  if(!sbOn()) return {ok:false,v:null};
+  try{
+    const r=await sbApi({accion:"leer",tabla:"liga_publica",consulta:`codigo=eq.${encodeURIComponent(CONFIG.codigo)}&select=updated_at`});
+    if(!r.ok) return {ok:false,v:null};
+    const rows=await r.json(); return {ok:true,v:rows[0]?rows[0].updated_at:null};
+  }catch{ return {ok:false,v:null}; }
+}
+async function llamarFuncion(body){
+  try{
+    const cuerpo = body.action==="guardar"
+      ? {accion:"piorno-guardar",pass:body.pass,codigo:body.codigo,datos:body.datos}
+      : {accion:"piorno",pass:body.pass};
+    const r=await sbApi(cuerpo);
+    let j={}; try{ j=await r.json(); }catch{}
+    return {ok:r.ok&&j.ok===true,status:r.status,error:j.error,espera:j.espera||0};
+  }catch{ return {ok:false,status:0}; }
+}
+async function sbGuardar(forzar){
+  const es=LANG==="es";
+  if(!forzar){
+    const {v}=await sbVersion();
+    if(v&&versionRemota&&v!==versionRemota){
+      return {ok:false,conflicto:true,msg:es?"Alguien ha guardado cambios después de que tú cargases la página.":"Alguén gardou cambios despois de que ti cargases a páxina."};
+    }
+  }
+  ST.v=(ST.v||0)+1;
+  const r=await llamarFuncion({action:"guardar",pass:adminPass,codigo:CONFIG.codigo,datos:ST});
+  if(r.ok){
+    versionRemota=(await sbVersion()).v; ultimaSync=Date.now(); conexionOk=true; pendiente=false; renderSync();
+    return {ok:true,msg:es?"Cambios publicados.":"Cambios publicados."};
+  }
+  if(r.status===401) return {ok:false,msg:es?"Contraseña no válida. Sal y vuelve a entrar.":"Contrasinal non válido. Sae e volve entrar."};
+  if(r.status===429) return {ok:false,msg:es?`Demasiados intentos. Espera ${Math.ceil((r.espera||900)/60)} min.`:`Demasiados intentos. Agarda ${Math.ceil((r.espera||900)/60)} min.`};
+  if(r.status===0) return {ok:false,msg:es?"Error de conexión.":"Erro de conexión."};
+  return {ok:false,msg:`Error ${r.status}`};
+}
+async function comprobarPass(v){
+  if(!v) return {ok:false};
+  const r=await llamarFuncion({action:"verificar",pass:v});
+  if(r.ok){ adminPass=v; return {ok:true}; }
+  return r;
+}
+/* Indicador "Al día / hace X min / Sin conexión" */
+function renderSync(){
+  let cls="", txt;
+  if(cargando) { txt=T("conectando"); cls="old"; }
+  else if(!conexionOk||!navigator.onLine){ txt=T("sinConexion"); cls="off"; }
+  else{
+    const s=ultimaSync?Math.round((Date.now()-ultimaSync)/1000):0;
+    if(s<=CONFIG.autoRefrescoSeg*2+5) txt=T("alDia");
+    else { const m=Math.round(s/60); txt=m<1?T("haceS"):T("hace",{n:m}); cls="old"; }
+  }
+  $$(".sync").forEach(el=>{ el.className="sync "+cls; el.querySelector(".sync-l").textContent=txt; });
+}
+async function recargar(manual){
+  if(admin) return;
+  const {ok,v}=await sbVersion();
+  if(!ok){ conexionOk=false; renderSync(); return; }
+  conexionOk=true;
+  if(v && v===versionRemota){ ultimaSync=Date.now(); renderSync(); return; }
+  const d=await sbCargar();
+  if(!d.ok){ conexionOk=false; renderSync(); return; }
+  ultimaSync=Date.now();
+  if(d.datos){ ST=normalizar(d.datos); render(); if(manual) toast(T("actualizado"),"ok"); }
+  else renderSync();
+}
+function arrancarAutoRefresco(){
+  clearInterval(timerSync);
+  if(!sbOn()||!CONFIG.autoRefrescoSeg) return;
+  timerSync=setInterval(()=>{ if(!document.hidden) recargar(false); },CONFIG.autoRefrescoSeg*1000);
+}
+setInterval(()=>{ if(ST) renderSync(); },10000);
+setInterval(()=>{ if(ST&&!document.hidden) tickCuenta(); },60000);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&ST&&!cargando) recargar(false); });
+window.addEventListener("online",()=>{ if(ST&&!cargando) recargar(false); });
+window.addEventListener("offline",()=>{ conexionOk=false; renderSync(); });
+
+/* ============================================================
+   18 · DESHACER (últimos 10 cambios, se guardan en este navegador)
+   ============================================================ */
+function snapshot(){
+  HIST.push(JSON.stringify(ST));
+  if(HIST.length>10) HIST.shift();
+  try{ localStorage.setItem(LS_HIST,JSON.stringify(HIST)); }catch{}
+  pendiente=true;
+}
+function deshacer(){
+  if(!HIST.length){ toast(LANG==="gl"?"Nada que desfacer":"Nada que deshacer"); return; }
+  const prev=HIST.pop();
+  try{ localStorage.setItem(LS_HIST,JSON.stringify(HIST)); }catch{}
+  ST=normalizar(JSON.parse(prev)); pendiente=true;
+  render(); panelAdmin();
+  toast(LANG==="gl"?"Desfeito · falta publicar":"Deshecho · falta publicar","ok");
+}
+
+
+/* ============================================================
+   19 · PANEL DE ADMINISTRACIÓN
+   Acceso: 5 toques seguidos sobre el logo.
+   ============================================================ */
+const gl = () => LANG==="gl";
+function abrirAdmin(){ admin?panelAdmin():loginAdmin(); abrirModal("mAdmin"); }
+function loginAdmin(){
+  $("#aTitle").textContent=gl()?"Acceso organización":"Acceso organización";
+  $("#aBody").innerHTML=`
+    <p style="color:var(--dim);font-size:14px">${gl()?"Só a organización pode modificar resultados.":"Solo la organización puede modificar resultados."}</p>
+    <form id="fLogin" autocomplete="on">
+      <label class="f" for="pw">${gl()?"Contrasinal":"Contraseña"}</label>
+      <input class="f" id="pw" type="password" autocomplete="current-password" required>
+      <div id="pwErr" class="msg err" role="alert"></div>
+      <button class="btn gold" style="width:100%;margin-top:14px" id="btnEntrar" type="submit">${gl()?"Entrar":"Entrar"}</button>
+    </form>`;
+  $("#fLogin").onsubmit=async e=>{
+    e.preventDefault();
+    const b=$("#btnEntrar"); b.disabled=true; b.textContent="…";
+    const r=await comprobarPass($("#pw").value);
+    if(r.ok){ admin=true; clearInterval(timerSync); vista.admG=vista.cal; vista.admJ=vista.jor[vista.cal]||1; panelAdmin(); return; }
+    b.disabled=false; b.textContent="Entrar";
+    const min=Math.ceil((r.espera||900)/60);
+    $("#pwErr").textContent = r.status===429
+      ? (gl()?`Demasiados intentos fallidos. Agarda ${min} min e volve probar.`:`Demasiados intentos fallidos. Espera ${min} min y vuelve a probar.`)
+      : r.status===0 ? (gl()?"Erro de conexión.":"Error de conexión.")
+      : (gl()?"Contrasinal incorrecto.":"Contraseña incorrecta.");
+  };
+  setTimeout(()=>$("#pw")&&$("#pw").focus(),80);
+}
+function panelAdmin(){
+  if(!admin) return;
+  $("#aTitle").textContent=gl()?"Administración":"Administración";
+  const tabs=[["resultados","Resultados"],["fechas",gl()?"Datas e lugar":"Fechas y lugar"],["parejas",T("parejas")],
+              ["calendario",T("tabs.calendario")],["ajustes",gl()?"Axustes":"Ajustes"],["datos","Datos"]];
+  $("#aBody").innerHTML=`
+    <div class="adm-tabs" role="group">${tabs.map(([k,l])=>`<button type="button" data-act="admTab" data-v="${k}" aria-pressed="${vista.adm===k}">${esc(l)}</button>`).join("")}</div>
+    <div id="admBody"></div>
+    <div id="admMsg" class="msg" role="status"></div>
+    <div class="row" style="margin-top:14px;position:sticky;bottom:-20px;background:linear-gradient(180deg,rgba(17,19,23,0),#111317 30%);padding:14px 0 6px">
+      <button class="btn gold" data-act="publicar">${gl()?"Publicar cambios":"Publicar cambios"}</button>
+      ${pendiente?`<span class="dirty">${gl()?"Cambios sen publicar":"Cambios sin publicar"}</span>`:""}
+      <span style="flex:1"></span>
+      <button class="btn ghost sm" data-act="deshacer">${gl()?"Desfacer":"Deshacer"}</button>
+      <button class="btn ghost sm" data-act="salirAdmin">${T("salir")}</button>
+    </div>`;
+  ({resultados:admResultados,fechas:admFechas,parejas:admParejas,calendario:admCalendario,ajustes:admAjustes,datos:admDatos})[vista.adm]();
+}
+function salirAdmin(){
+  if(pendiente && !confirm(gl()?"Hai cambios sen publicar. Saír igualmente?":"Hay cambios sin publicar. ¿Salir igualmente?")) return;
+  admin=false; adminPass=null; cerrarModal("mAdmin"); arrancarAutoRefresco(); recargar(false);
+}
+function selGrupoAdm(id){
+  return `<select class="f" id="${id}" style="flex:1;min-width:140px">${ST.grupos.map(g=>`<option value="${g.id}" ${g.id===vista.admG?"selected":""}>${esc(g.nombre)}</option>`).join("")}</select>`;
+}
+
+/* --- Resultados set a set --- */
+/* Partidos que se están editando en el panel (por jornada o por pareja) */
+let ADM_LISTA=[];
+function selParejaAdm(gid){
+  const ps=(grupo(gid)?grupo(gid).parejas:[]).slice().sort((a,b)=>a.nombre.localeCompare(b.nombre,"es"));
+  return `<select class="f" id="apSel" style="flex:1;min-width:160px" aria-label="${T("pareja")}"><option value="">${T("porJornada")}</option>${ps.map(x=>`<option value="${x.id}" ${x.id===vista.admP?"selected":""}>${esc(x.nombre)}</option>`).join("")}</select>`;
+}
+function admResultados(){
+  const gid=vista.admG, js=jornadasDe(gid);
+  if(vista.admP && !(grupo(gid)&&grupo(gid).parejas.some(x=>x.id===vista.admP))) vista.admP="";
+  if(js.length && vista.admP){
+    /* Por pareja: primero lo pendiente (ida y luego vuelta), después lo jugado */
+    const id=vista.admP, todos=[];
+    js.forEach((p,j)=>p.forEach((m,k)=>{ if(m.l===id||m.v===id) todos.push({gid,j,k,m}); }));
+    const pend=todos.filter(o=>!partidoJugado(o.m)), hechos=todos.filter(o=>partidoJugado(o.m));
+    ADM_LISTA=[...pend,...hechos];
+    $("#admBody").innerHTML=`
+      <div class="row" style="margin-bottom:12px">${selGrupoAdm("agSel")}${selParejaAdm(gid)}</div>
+      ${ADM_LISTA.map((o,i)=>edMatch(o.m,i,`J${o.j+1} · ${esIda(gid,o.j+1)?T("ida"):T("vuelta")}`)).join("")}`;
+    $("#agSel").onchange=e=>{ vista.admG=e.target.value; vista.admP=""; vista.admJ=jorActual(vista.admG); panelAdmin(); };
+    $("#apSel").onchange=e=>{ vista.admP=e.target.value; panelAdmin(); };
+    $$("#admBody .setin input").forEach(inp=>inp.addEventListener("input",()=>validarCelda(inp.closest(".setin"))));
+    return;
+  }
+  if(!js.length){ $("#admBody").innerHTML=`<div class="row">${selGrupoAdm("agSel")}</div><p class="note">${gl()?"Este grupo non ten calendario.":"Este grupo no tiene calendario."}</p>`; $("#agSel").onchange=e=>{vista.admG=e.target.value;panelAdmin();}; return; }
+  const jor=Math.min(Math.max(vista.admJ,1),js.length); vista.admJ=jor;
+  const partidos=js[jor-1]||[];
+  ADM_LISTA=partidos.map((m,k)=>({gid,j:jor-1,k,m}));
+  $("#admBody").innerHTML=`
+    <div class="row" style="margin-bottom:12px">${selGrupoAdm("agSel")}${selParejaAdm(gid)}${selJornadas(gid,jor,"ajSel").replace("<select","<select class=\"f\" style=\"flex:1;min-width:140px\"")}</div>
+    ${partidos.map((m,i)=>edMatch(m,i)).join("")}
+    ${descansa(gid,jor-1).map(p=>`<p class="note" style="margin:0 0 8px">${T("descansa")}: <b>${esc(p.nombre)}</b></p>`).join("")}`;
+  $("#agSel").onchange=e=>{ vista.admG=e.target.value; vista.admJ=jorActual(vista.admG); panelAdmin(); };
+  $("#ajSel").onchange=e=>{ vista.admJ=+e.target.value; panelAdmin(); };
+  $("#apSel").onchange=e=>{ vista.admP=e.target.value; panelAdmin(); };
+  $$("#admBody .setin input").forEach(inp=>inp.addEventListener("input",()=>validarCelda(inp.closest(".setin"))));
+}
+function edMatch(m,i,etiqueta){
+  const s=m.s||[];
+  const cell=k=>`<div class="setin"><label>SET ${k+1}</label><div>
+    <input inputmode="numeric" pattern="[0-4]" maxlength="1" aria-label="Set ${k+1} ${esc(nombreP(m.l))}" id="s${i}_${k}_0" value="${s[k]?s[k][0]:""}">
+    <span style="color:var(--dim2)">–</span>
+    <input inputmode="numeric" pattern="[0-4]" maxlength="1" aria-label="Set ${k+1} ${esc(nombreP(m.v))}" id="s${i}_${k}_1" value="${s[k]?s[k][1]:""}"></div></div>`;
+  const r=resultado(m);
+  return `<div class="ed">
+    <div class="ed-nm"><span>${etiqueta?`<span class="ed-j">${esc(etiqueta)}</span>`:""}${esc(nombreP(m.l))} <span style="color:var(--dim2)">vs</span> ${esc(nombreP(m.v))}</span>${r?`<span class="tag V">${r.sl}-${r.sv}${r.wo?" W.O.":""}</span>`:`<span class="tag P">${T("porJugar")}</span>`}</div>
+    <div class="ed-sets">${cell(0)}${cell(1)}${cell(2)}</div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn sm" data-act="guardarMatch" data-i="${i}">${gl()?"Gardar":"Guardar"}</button>
+      <button class="btn ghost sm" data-act="borrarMatch" data-i="${i}">${gl()?"Borrar":"Borrar"}</button>
+      <span style="flex:1"></span>
+      <span style="font-size:11px;color:var(--dim)">${gl()?"Non se presenta:":"No se presenta:"}</span>
+      <button class="btn ${m.wo==="v"?"":"ghost"} sm" data-act="wo" data-i="${i}" data-v="v">${esc(nombreP(m.l))}</button>
+      <button class="btn ${m.wo==="l"?"":"ghost"} sm" data-act="wo" data-i="${i}" data-v="l">${esc(nombreP(m.v))}</button>
+    </div>
+    <div id="me${i}" class="msg" role="alert"></div></div>`;
+}
+function validarCelda(box){
+  const [a,b]=[...box.querySelectorAll("input")].map(x=>x.value.trim());
+  box.classList.toggle("bad", !(a===""&&b==="") && !setValido([a===""?NaN:Number(a),b===""?NaN:Number(b)]));
+}
+function matchActual(i){ const o=ADM_LISTA[i]; return o ? ST.calendario[o.gid][o.j][o.k] : ST.calendario[vista.admG][vista.admJ-1][i]; }
+function guardarMatch(i){
+  const m=matchActual(i), sets=[];
+  for(let k=0;k<3;k++){
+    const a=$(`#s${i}_${k}_0`).value.trim(), b=$(`#s${i}_${k}_1`).value.trim();
+    if(a===""&&b==="") continue;
+    sets.push([a===""?NaN:Number(a),b===""?NaN:Number(b)]);
+  }
+  const err=t=>{ const e=$(`#me${i}`); e.className="msg err"; e.textContent=t; };
+  const es=!gl();
+  if(sets.length<2) return err(es?"Un partido necesita al menos 2 sets.":"Un partido precisa polo menos 2 sets.");
+  if(!sets.every(setValido)) return err(es?"Cada set va de 4-0 a 4-3: gana quien llega a 4 partidas.":"Cada set vai de 4-0 a 4-3: gaña quen chega a 4 partidas.");
+  let a=0,b=0; sets.forEach(s=>s[0]>s[1]?a++:b++);
+  if(sets.length===2&&a!==2&&b!==2) return err(es?"Con 1-1 en sets falta el tercer set.":"Con 1-1 en sets falta o terceiro set.");
+  if(sets.length===3&&(a===3||b===3||(sets[0][0]>sets[0][1])===(sets[1][0]>sets[1][1]))) return err(es?"El tercer set solo se juega si van 1-1.":"O terceiro set só se xoga se van 1-1.");
+  snapshot(); m.s=sets; m.wo=null; m.at=Date.now();
+  render(); panelAdmin();
+  const e=$(`#me${i}`); if(e){ e.className="msg ok"; e.textContent=`${Math.max(a,b)}-${Math.min(a,b)} ✓ · ${es?"publicando…":"publicando…"}`; }
+  publicar(false);   /* el resultado se publica al guardarlo (antes había que pulsar además "Publicar cambios") */
+}
+function marcarWO(i,lado){ snapshot(); const m=matchActual(i); m.wo=m.wo===lado?null:lado; m.s=null; if(m.wo) m.at=Date.now(); else delete m.at; render(); panelAdmin(); publicar(false); }
+function borrarMatch(i){ snapshot(); const m=matchActual(i); m.s=null; m.wo=null; delete m.at; render(); panelAdmin(); publicar(false); }
+
+/* --- Fechas y lugar por jornada --- */
+function admFechas(){
+  const gid=vista.admG, js=jornadasDe(gid);
+  ST.jornadas[gid]=ST.jornadas[gid]||[];
+  while(ST.jornadas[gid].length<js.length) ST.jornadas[gid].push({fecha:"",lugar:""});
+  const otros=ST.grupos.filter(g=>g.id!==gid);
+  $("#admBody").innerHTML=`<div class="row" style="margin-bottom:10px">${selGrupoAdm("fgSel")}</div>
+    ${otros.length?`<label class="chk"><input type="checkbox" id="fAmbos" checked> ${gl()?"Aplicar tamén aos outros grupos":"Aplicar también a los otros grupos"}</label>`:""}
+    ${js.map((_,i)=>{ const m=ST.jornadas[gid][i]||{};
+      return `<div class="pitem"><span class="phase ${esIda(gid,i+1)?"ida":"vuelta"}" style="min-width:52px;justify-content:center">J${i+1}</span>
+        <input class="f" type="date" style="flex:1;min-width:150px" value="${esc(m.fecha||"")}" data-jf="${i}" aria-label="${T("jornada")} ${i+1}">
+        <input class="f" style="flex:1.4" placeholder="${gl()?"Lugar":"Lugar"}" value="${esc(m.lugar||"")}" data-jl="${i}" aria-label="Lugar ${i+1}"></div>`; }).join("")}`;
+  $("#fgSel").onchange=e=>{ vista.admG=e.target.value; panelAdmin(); };
+  const set=(i,campo,val)=>{
+    snapshot();
+    const ids=[gid,...(($("#fAmbos")||{}).checked?otros.map(g=>g.id):[])];
+    ids.forEach(id=>{ ST.jornadas[id]=ST.jornadas[id]||[]; if(i>=jornadasDe(id).length) return;
+      ST.jornadas[id][i]=ST.jornadas[id][i]||{fecha:"",lugar:""}; ST.jornadas[id][i][campo]=val; });
+    render(); const bar=$("#aBody .dirty"); if(!bar) panelAdmin();
+  };
+  $$("[data-jf]").forEach(inp=>inp.onchange=()=>set(+inp.dataset.jf,"fecha",inp.value));
+  $$("[data-jl]").forEach(inp=>inp.onchange=()=>set(+inp.dataset.jl,"lugar",inp.value.trim()));
+}
+
+/* --- Parejas --- */
+function admParejas(){
+  $("#admBody").innerHTML=ST.grupos.map(g=>`
+    <div class="gtitle" style="margin-top:6px">${esc(g.nombre)} · ${g.parejas.length}</div>
+    ${g.parejas.map(p=>`<div class="pitem">
+      <input class="f" value="${esc(p.nombre)}" data-pn="${p.id}" aria-label="${T("pareja")}">
+      <input class="f" value="${esc((p.j||[]).join(", "))}" data-pj="${p.id}" aria-label="${gl()?"Xogadores":"Jugadores"}" placeholder="${gl()?"Xogadores (separados por coma)":"Jugadores (separados por coma)"}">
+      <label class="chk"><input type="checkbox" data-pe="${p.id}" ${p.elite?"checked":""}> ★ élite</label>
+      <button class="btn sm" data-act="guardarPareja" data-id="${p.id}">${gl()?"Gardar":"Guardar"}</button>
+      <button class="btn danger sm" data-act="quitarPareja" data-g="${g.id}" data-id="${p.id}">${gl()?"Quitar":"Quitar"}</button>
+    </div>`).join("")}
+    <div class="pitem" style="border-style:dashed">
+      <input class="f" id="nuevaN_${g.id}" placeholder="${gl()?"Nova parella":"Nueva pareja"}">
+      <label class="chk"><input type="checkbox" id="nuevaE_${g.id}"> ★ élite</label>
+      <button class="btn ghost sm" data-act="anadirPareja" data-g="${g.id}">+ ${gl()?"Engadir":"Añadir"}</button>
+    </div>`).join("")+`<p class="note">${gl()?"Cambiar o nome non afecta aos resultados. Engadir ou quitar unha parella borra o calendario dese grupo.":"Cambiar el nombre no afecta a los resultados. Añadir o quitar una pareja borra el calendario de ese grupo."}</p>`;
+}
+function guardarPareja(id){
+  const p=pareja(id); if(!p) return;
+  const nombre=$(`[data-pn="${id}"]`).value.trim(); if(!nombre) return;
+  snapshot();
+  p.nombre=nombre; p.j=$(`[data-pj="${id}"]`).value.split(",").map(s=>s.trim()).filter(Boolean); p.elite=$(`[data-pe="${id}"]`).checked;
+  render(); panelAdmin(); msgAdm(gl()?"Parella gardada.":"Pareja guardada.",true);
+}
+function anadirPareja(gid){
+  const nombre=$(`#nuevaN_${gid}`).value.trim(); if(!nombre) return;
+  const g=grupo(gid);
+  if(jornadasDe(gid).length && !confirm(gl()?"Engadir unha parella borra o calendario e os resultados deste grupo. Continuar?":"Añadir una pareja borra el calendario y los resultados de este grupo. ¿Continuar?")) return;
+  snapshot();
+  const maxN=Math.max(0,...ST.grupos.flatMap(x=>x.parejas.map(y=>y.n||0)));
+  g.parejas.push({id:"p"+Date.now().toString(36),n:maxN+1,nombre,elite:$(`#nuevaE_${gid}`).checked,j:aJugadores(nombre)});
+  ST.calendario[gid]=[]; ST.jornadas[gid]=[];
+  render(); panelAdmin();
+}
+function quitarPareja(gid,pid){
+  if(!confirm(gl()?"Quitar esta parella? Borrarase o calendario do grupo.":"¿Quitar esta pareja? Se borrará el calendario del grupo.")) return;
+  snapshot();
+  const g=grupo(gid);
+  g.parejas=g.parejas.filter(p=>p.id!==pid);
+  ST.calendario[gid]=[]; ST.jornadas[gid]=[];
+  ST.ajustes=(ST.ajustes||[]).filter(a=>a.pareja!==pid);
+  render(); panelAdmin();
+}
+
+/* --- Calendario --- */
+function admCalendario(){
+  $("#admBody").innerHTML=ST.grupos.map(g=>{
+    const js=jornadasDe(g.id), jug=js.flat().filter(partidoJugado).length;
+    return `<div class="pitem"><div style="flex:1"><b>${esc(g.nombre)}</b><div class="note" style="margin:2px 0 0">${g.parejas.length} ${T("parejas").toLowerCase()} · ${js.length} ${T("jornadas").toLowerCase()} · ${jug} ${gl()?"resultados":"resultados"}</div></div>
+      <button class="btn ghost sm" data-act="regenerar" data-g="${g.id}">${gl()?"Rexenerar calendario":"Regenerar calendario"}</button></div>`;
+  }).join("")+`<p class="note">${gl()?"Rexenerar crea o calendario de ida e volta e BORRA os resultados dese grupo.":"Regenerar crea el calendario de ida y vuelta y BORRA los resultados de ese grupo."}</p>`;
+}
+function regenerar(gid){
+  const g=grupo(gid);
+  if(g.parejas.length<2) return alert(gl()?"Fan falta polo menos 2 parellas.":"Hacen falta al menos 2 parejas.");
+  if(!confirm(`${gl()?"Xerarase o calendario de":"Se generará el calendario de"} ${g.nombre} ${gl()?"e borraranse os seus resultados. Continuar?":"y se borrarán sus resultados. ¿Continuar?"}`)) return;
+  snapshot();
+  ST.calendario[gid]=generarCalendario(g.parejas.map(p=>p.id));
+  ST.jornadas[gid]=ST.calendario[gid].map(()=>({fecha:"",lugar:""}));
+  vista.jor[gid]=1; render(); panelAdmin();
+}
+
+/* --- Ajustes de puntos (sanciones) --- */
+function admAjustes(){
+  ST.ajustes=ST.ajustes||[];
+  const todas=ST.grupos.flatMap(g=>g.parejas.map(p=>({...p,grupo:g.nombre})));
+  $("#admBody").innerHTML=`
+    <p class="note" style="margin-top:0">${gl()?"Suma ou resta puntos a unha parella (sancións).":"Suma o resta puntos a una pareja (sanciones)."}</p>
+    ${ST.ajustes.map((a,i)=>`<div class="pitem"><span class="tag ${a.pts>0?"V":"D"}">${a.pts>0?"+":""}${a.pts}</span><div style="flex:1"><b>${esc(nombreP(a.pareja))}</b> <span class="note">${esc(a.motivo||"")}</span></div><button class="btn danger sm" data-act="quitarAjuste" data-i="${i}">${gl()?"Quitar":"Quitar"}</button></div>`).join("")}
+    <div class="pitem" style="border-style:dashed">
+      <select class="f" id="ajP" style="flex:2;min-width:160px">${todas.map(p=>`<option value="${p.id}">${esc(p.nombre)} (${esc(p.grupo)})</option>`).join("")}</select>
+      <input class="f" type="number" id="ajN" value="-1" style="flex:.5;min-width:70px" aria-label="Puntos">
+      <input class="f" id="ajM" placeholder="Motivo" style="flex:2">
+      <button class="btn sm" data-act="addAjuste">${gl()?"Engadir":"Añadir"}</button>
+    </div>`;
+}
+function addAjuste(){
+  const p=$("#ajP").value, n=Number($("#ajN").value), m=$("#ajM").value.trim();
+  if(!p||!Number.isInteger(n)||n===0) return;
+  snapshot(); ST.ajustes.push({pareja:p,pts:n,motivo:m}); render(); panelAdmin();
+}
+function quitarAjuste(i){ snapshot(); ST.ajustes.splice(i,1); render(); panelAdmin(); }
+
+/* --- Copia de seguridad --- */
+function admDatos(){
+  $("#admBody").innerHTML=`
+    <p class="note" style="margin-top:0">${gl()?"Copia de seguridade dos datos da liga.":"Copia de seguridad de los datos de la liga."}</p>
+    <div class="row"><button class="btn ghost sm" data-act="exportar">${gl()?"Descargar JSON":"Descargar JSON"}</button>
+    <button class="btn ghost sm" data-act="importarBtn">${gl()?"Importar JSON":"Importar JSON"}</button>
+    <input type="file" id="imp" accept="application/json" class="hide"></div>`;
+  $("#imp").onchange=importar;
+}
+function exportar(){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(ST,null,2)],{type:"application/json"}));
+  a.download=CONFIG.codigo+"-"+new Date().toISOString().slice(0,10)+".json";
+  a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function importar(e){
+  const f=e.target.files[0]; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    try{ const d=JSON.parse(rd.result); if(!d.grupos) throw 0;
+      snapshot(); ST=normalizar(d); render(); panelAdmin(); msgAdm(gl()?"Datos importados · falta publicar.":"Datos importados · falta publicar.",true); }
+    catch{ msgAdm(gl()?"O ficheiro non ten o formato esperado.":"El archivo no tiene el formato esperado.",false); }
+  };
+  rd.readAsText(f);
+}
+function msgAdm(t,ok){ const m=$("#admMsg"); if(m){ m.className="msg "+(ok?"ok":"err"); m.textContent=t; } }
+async function publicar(forzar){
+  msgAdm("…",true);
+  const r=await sbGuardar(forzar);
+  if(r.conflicto){
+    $("#admMsg").className="msg err";
+    $("#admMsg").innerHTML=`${esc(r.msg)}<div class="row" style="margin-top:8px"><button class="btn ghost sm" data-act="verServidor">${gl()?"Cargar o do servidor":"Cargar lo del servidor"}</button><button class="btn sm" data-act="publicarForzar">${gl()?"Publicar igualmente":"Publicar igualmente"}</button></div>`;
+    return;
+  }
+  if(r.ok){ panelAdmin(); toast(r.msg,"ok"); }
+  msgAdm(r.msg,r.ok);
+}
+async function recargarDesdeServidor(){
+  const d=await sbCargar();
+  if(d.ok&&d.datos){ snapshot(); ST=normalizar(d.datos); pendiente=false; ultimaSync=Date.now(); render(); panelAdmin(); toast(T("actualizado"),"ok"); }
+}
+
+/* ============================================================
+   20 · AVISO LEGAL
+   ============================================================ */
+function legalHTML(){
+  const L=CONFIG.legal, p='style="color:var(--dim);font-size:14px;margin-bottom:10px"';
+  return gl()?`
+    <p ${p}>Responsable: <b style="color:var(--txt)">${esc(L.responsable)}</b>. Contacto: <b style="color:var(--txt)">${esc(L.contacto)}</b>. Aloxamento: ${esc(L.hosting)}.</p>
+    <p ${p}>Nesta web publícanse os nomes das persoas inscritas na liga e os seus resultados deportivos, para organizar e difundir a competición, co consentimento que cada participante dá ao inscribirse.</p>
+    <p ${p}>Non se usan cookies nin estatísticas de visitas. As fontes e as imaxes van dentro da propia páxina; só se consulta a base de datos da liga para mostrar os resultados.</p>
+    <p ${p}>Calquera participante pode pedir que se corrixan ou se retiren os seus datos pedíndoo á organización (${esc(L.contacto)}). Tamén pode reclamar ante a Axencia Española de Protección de Datos.</p>
+    <p ${p}><b style="color:var(--txt)">Esta web recolle datos persoais</b> (os da inscrición na liga). <b style="color:var(--txt)">Parte do contido creouse con axuda de intelixencia artificial</b> (deseño, código e textos), revisado pola organización. Os resultados e clasificacións son reais e non os xera ningunha IA.</p>`
+  :`
+    <p ${p}>Responsable: <b style="color:var(--txt)">${esc(L.responsable)}</b>. Contacto: <b style="color:var(--txt)">${esc(L.contacto)}</b>. Alojamiento: ${esc(L.hosting)}.</p>
+    <p ${p}>En esta web se publican los nombres de las personas inscritas en la liga y sus resultados deportivos, para organizar y difundir la competición, con el consentimiento que cada participante da al inscribirse.</p>
+    <p ${p}>No se usan cookies ni estadísticas de visitas. Las fuentes y las imágenes van dentro de la propia página; solo se consulta la base de datos de la liga para mostrar los resultados.</p>
+    <p ${p}>Cualquier participante puede pedir que se corrijan o se retiren sus datos pidiéndolo a la organización (${esc(L.contacto)}). También puede reclamar ante la Agencia Española de Protección de Datos.</p>
+    <p ${p}><b style="color:var(--txt)">Esta web recoge datos personales</b> (los de la inscripción en la liga). <b style="color:var(--txt)">Parte del contenido se ha creado con ayuda de inteligencia artificial</b> (diseño, código y textos), revisado por la organización. Los resultados y clasificaciones son reales y no los genera ninguna IA.</p>`;
+}
+
+/* ============================================================
+   21 · MODALES, PESTAÑAS Y EVENTOS
+   ============================================================ */
+const TABS=["clasificacion","calendario","resultados","parejas","estadisticas","info"];
+let focoPrevio=null;
+function abrirModal(id){
+  const m=$("#"+id); if(!m.classList.contains("on")) focoPrevio=document.activeElement;
+  m.classList.add("on"); document.body.style.overflow="hidden";
+  setTimeout(()=>{ const f=m.querySelector("input,button:not([data-close]),select"); (f||m.querySelector("[data-close]")).focus(); },60);
+}
+function cerrarModal(id){
+  $("#"+id).classList.remove("on");
+  if(!$$(".modal.on").length){ document.body.style.overflow=""; if(focoPrevio&&focoPrevio.focus) focoPrevio.focus(); }
+}
+function irTab(tab,push){
+  if(!TABS.includes(tab)) tab="clasificacion";
+  const cambio=vista.tab!==tab; vista.tab=tab;
+  $$("nav.tabs [role=tab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===tab)));
+  $$(".sec").forEach(s=>{ const on=s.id==="sec-"+tab; s.classList.toggle("on",on); if(on&&cambio){ s.classList.remove("anim"); void s.offsetWidth; s.classList.add("anim"); } });
+  if(push!==false && location.hash.slice(1)!==tab) history.replaceState(null,"","#"+tab);
+  if(tab==="estadisticas" && ST && !cargando) renderEstadisticas();
+  /* En el móvil, al cambiar de pestaña se baja directo al contenido (no a la portada) */
+  if(push!==false && window.innerWidth<860){ const m=$("#main"), hd=$("#hdTop"); if(m){ const y=m.getBoundingClientRect().top+window.scrollY-(hd?hd.offsetHeight:62)-12; window.scrollTo({top:Math.max(0,y),behavior:reduceMotion()?"auto":"smooth"}); } }
+}
+/* Todos los clics con data-act pasan por aquí */
+const ACCIONES={
+  seg:(b)=>{ const k=b.dataset.k, v=b.dataset.v; vista[k]=v;
+    if(k==="clas") renderClasificacion(); else if(k==="cal"||k==="calModo") renderCalendario(); else if(k==="res"){ vista.resN=12; renderResultados(); }
+    else if(k==="par") renderParejas(); else if(k==="est"){ vista.evoSel=null; renderEstadisticas(); }
+    else if(k==="shTipo"||k==="shG"){ vista.shJ=vista.jor[vista.shG]||1; pintarCompartir(); }
+    else if(k==="shFmt") pintarCompartir(); },
+  jor:(b)=>{ vista.jor[vista.cal]=+b.dataset.v; renderCalendario(); },
+  jorMov:(b)=>{ vista.jor[vista.cal]=(vista.jor[vista.cal]||1)+ +b.dataset.v; renderCalendario(); },
+  ficha:(b)=>abrirFicha(b.dataset.id),
+  masRes:()=>{ vista.resN+=12; renderResultados(); },
+  evoSel:(b)=>{ vista.evoSel=b.dataset.id; renderEstadisticas(); },
+  print:()=>imprimir(),
+  share:(b)=>abrirCompartir(b.dataset.tipo),
+  shEnviar:()=>compartirImagen(false), shDescargar:()=>compartirImagen(true), shTexto:()=>copiarTexto(),
+  admTab:(b)=>{ vista.adm=b.dataset.v; panelAdmin(); },
+  publicar:()=>publicar(false), publicarForzar:()=>publicar(true), verServidor:()=>recargarDesdeServidor(),
+  deshacer:()=>deshacer(), salirAdmin:()=>salirAdmin(),
+  guardarMatch:(b)=>guardarMatch(+b.dataset.i), borrarMatch:(b)=>borrarMatch(+b.dataset.i), wo:(b)=>marcarWO(+b.dataset.i,b.dataset.v),
+  guardarPareja:(b)=>guardarPareja(b.dataset.id), anadirPareja:(b)=>anadirPareja(b.dataset.g), quitarPareja:(b)=>quitarPareja(b.dataset.g,b.dataset.id),
+  regenerar:(b)=>regenerar(b.dataset.g), addAjuste:()=>addAjuste(), quitarAjuste:(b)=>quitarAjuste(+b.dataset.i),
+  exportar:()=>exportar(), importarBtn:()=>$("#imp").click()
+};
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");
+  if(b && ACCIONES[b.dataset.act] && !b.disabled){ ACCIONES[b.dataset.act](b); return; }
+  const c=e.target.closest("[data-close]"); if(c){ cerrarModal(c.closest(".modal").id); return; }
+  if(e.target.classList.contains("modal")) cerrarModal(e.target.id);
+});
+$$("nav.tabs [role=tab]").forEach(b=>b.addEventListener("click",()=>irTab(b.dataset.tab)));
+$("nav.tabs [role=tablist]").addEventListener("keydown",e=>{
+  if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft") return;
+  const i=TABS.indexOf(vista.tab)+(e.key==="ArrowRight"?1:-1), t=TABS[(i+TABS.length)%TABS.length];
+  irTab(t); $(`nav.tabs [data-tab="${t}"]`).focus();
+});
+$$(".lang button").forEach(b=>b.addEventListener("click",()=>{
+  LANG=b.dataset.lang; try{ localStorage.setItem("liga-lang",LANG); }catch{}
+  if(ST) render(); if(admin&&$("#mAdmin").classList.contains("on")) panelAdmin();
+  if($("#mShare").classList.contains("on")) pintarCompartir();
+}));
+$("#btnShare").addEventListener("click",()=>abrirCompartir());
+$("#btnTv").addEventListener("click",abrirTv);
+$("#tvExit").addEventListener("click",cerrarTv);
+$("#btnLegal").addEventListener("click",()=>{ $("#lTitle").textContent=T("legal"); $("#lBody").innerHTML=legalHTML(); abrirModal("mLegal"); });
+window.addEventListener("hashchange",()=>{ const h=location.hash.slice(1); if(TABS.includes(h)) irTab(h,false); });
+document.addEventListener("keydown",e=>{
+  if(e.key!=="Escape") return;
+  if($("#tv").classList.contains("on")) return cerrarTv();
+  const abiertos=$$(".modal.on"); if(abiertos.length) cerrarModal(abiertos[abiertos.length-1].id);
+});
+/* Acceso oculto: 5 toques seguidos sobre el logo */
+(function(){
+  let toques=0, t=null;
+  $("#brandBtn").addEventListener("click",()=>{
+    toques++; clearTimeout(t); t=setTimeout(()=>toques=0,2000);
+    if(toques>=5){ toques=0; abrirAdmin(); }
+  });
+})();
+
+/* ============================================================
+   22 · ARRANQUE
+   ============================================================ */
+function normalizar(d){
+  const s=d||{};
+  s.grupos=s.grupos||[];
+  s.calendario=s.calendario||{};
+  s.jornadas=s.jornadas||{};
+  s.ajustes=s.ajustes||[];
+  s.grupos.forEach(g=>{
+    if(!s.calendario[g.id]) s.calendario[g.id]=[];
+    if(!s.jornadas[g.id]) s.jornadas[g.id]=s.calendario[g.id].map(()=>({fecha:"",lugar:""}));
+  });
+  return s;
+}
+function estadoInicial(){
+  const s=normalizar(clone(SEED));
+  s.grupos.forEach(g=>{
+    s.calendario[g.id]=generarCalendario(g.parejas.map(p=>p.id));
+    s.jornadas[g.id]=s.calendario[g.id].map(()=>({fecha:"",lugar:""}));
+  });
+  return s;
+}
+(async function init(){
+  try{ const l=localStorage.getItem("liga-lang"); if(l==="es"||l==="gl") LANG=l; }catch{}
+  try{ JSON.parse(localStorage.getItem(LS_HIST)||"[]").forEach(x=>HIST.push(x)); }catch{}
+  $("#footYear").textContent=new Date().getFullYear();
+  const hash=location.hash.slice(1);
+  vista.tab=TABS.includes(hash)?hash:"clasificacion";
+
+  ST=estadoInicial(); cargando=sbOn();
+  render(); irTab(vista.tab,false);
+  if(sbOn()){
+    const d=await sbCargar();
+    conexionOk=d.ok;
+    if(d.datos) ST=normalizar(d.datos);
+    ST.grupos.forEach(g=>vista.jor[g.id]=jorActual(g.id));
+    cargando=false; ultimaSync=d.ok?Date.now():null;
+    render(); const s=$("#sec-"+vista.tab); s.classList.remove("anim"); void s.offsetWidth; s.classList.add("anim");
+    if(vista.tab==="estadisticas") renderEstadisticas();
+    arrancarAutoRefresco();
+  }
+  /* Enlace directo al acceso de la organización: ?admin=1
+     (se quita de la dirección al abrir, para que no quede al compartir). La contraseña la comprueba el servidor. */
+  if(new URLSearchParams(location.search).get("admin")==="1"){
+    history.replaceState(null,"",location.pathname+location.hash);
+    abrirAdmin();
+  }
+})();
+</script>
+<script>
+/* ============================================================
+   REDISEÑO · interacciones visuales (no toca datos ni lógica)
+   ============================================================ */
+(function(){
+  const q=s=>document.querySelector(s), qa=s=>Array.from(document.querySelectorAll(s));
+  const rm=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hd=q("#hdTop"), hero=q(".hero"), fab=q("#fab");
+  /* cabecera y botón flotante según scroll */
+  let tk=false;
+  function onScroll(){
+    tk=false;
+    const y=window.scrollY;
+    hd.classList.toggle("scrolled",y>8);
+    const hb=hero.offsetTop+hero.offsetHeight;
+    fab.classList.toggle("show",y>hb-80);
+    const bl=q(".bleed-bg");
+    if(bl&&!rm()){ const r=bl.parentElement.getBoundingClientRect(); if(r.bottom>0&&r.top<innerHeight){ bl.style.transform="translate3d(0,"+((r.top+r.height/2-innerHeight/2)*-.12).toFixed(1)+"px,0)"; } }
+  }
+  addEventListener("scroll",()=>{ if(!tk){ tk=true; requestAnimationFrame(onScroll); } },{passive:true});
+  addEventListener("resize",onScroll,{passive:true}); onScroll();
+  /* botones que llevan a una sección */
+  document.addEventListener("click",e=>{
+    const b=e.target.closest("[data-go]"); if(!b) return;
+    if(typeof irTab==="function") irTab(b.dataset.go);
+    const tabs=q("nav.tabs"), m=q("#main");
+    const off=hd.offsetHeight+(innerWidth>=860?tabs.offsetHeight:0)+18;
+    window.scrollTo({top:m.getBoundingClientRect().top+scrollY-off,behavior:rm()?"auto":"smooth"});
+  });
+  /* visor de fotos */
+  const imgs=qa(".vimg"), th=qa(".thumbs button");
+  th.forEach(b=>b.addEventListener("click",()=>{ const v=+b.dataset.v; imgs.forEach((im,i)=>im.classList.toggle("on",i===v)); th.forEach(x=>x.setAttribute("aria-pressed",String(x===b))); }));
+  /* pegatina: días hasta el cierre de la ida */
+  /* titulares de sección: última palabra en serif cursiva */
+  function serif(root){
+    (root||document).querySelectorAll(".sec-h h2:not([data-ser])").forEach(h=>{
+      h.setAttribute("data-ser","");
+      const nodes=Array.from(h.childNodes).filter(n=>n.nodeType===3&&n.textContent.trim());
+      const n=nodes[nodes.length-1]; if(!n) return;
+      const t=n.textContent.replace(/\s+$/,""), i=t.lastIndexOf(" ");
+      if(i<0) return; const w=t.slice(i+1); if(!w) return;
+      const sp=document.createElement("span"); sp.className="ser"; sp.textContent=w;
+      n.textContent=t.slice(0,i+1); h.insertBefore(sp,n.nextSibling);
+    });
+  }
+  new MutationObserver(()=>serif()).observe(q("#main"),{childList:true,subtree:true}); serif();
+  /* aparición al hacer scroll, solo una vez */
+  if("IntersectionObserver" in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }),{rootMargin:"0px 0px -10% 0px"});
+    qa(".rv").forEach(el=>io.observe(el));
+  } else qa(".rv").forEach(el=>el.classList.add("in"));
+})();
+</script>
+<script>/* Se puede ver sin cobertura (ver sw.js) */
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(function(){});
+document.getElementById("tvUrl").textContent=CONFIG.url;</script>
+</body>
+</html>
