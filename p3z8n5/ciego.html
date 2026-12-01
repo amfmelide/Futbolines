@@ -46,7 +46,7 @@ h2{font-family:var(--f-d);font-weight:400;text-transform:uppercase;font-size:24p
 .btn[disabled]{opacity:.45;pointer-events:none}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 label.f{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:12px 0 6px}
-textarea,input[type=text],select{width:100%;background:var(--card2);border:1px solid var(--line2);border-radius:12px;padding:12px 14px}
+textarea,input[type=text],input[type=password],select{width:100%;background:var(--card2);border:1px solid var(--line2);border-radius:12px;padding:12px 14px}
 textarea{min-height:220px;resize:vertical;line-height:1.6}
 .hint{font-size:13px;color:var(--dim);margin-top:6px}
 .count{font-weight:700;color:var(--acc2)}
@@ -106,6 +106,18 @@ textarea{min-height:220px;resize:vertical;line-height:1.6}
     <div class="tx"><b>Ciego O Piorno</b><small>Sorteo de parejas · eliminatoria</small></div>
     <a class="btn ghost sm no-print" href="./">Liga</a>
   </header>
+
+  <!-- ACCESO: misma contraseña que el admin de la liga (la comprueba el servidor) -->
+  <section id="pasoLogin" class="oculto">
+    <h1>Ciego <span>2 vs 2</span></h1>
+    <p class="lead">Solo la organización. Mete la contraseña de la liga.</p>
+    <form class="card" id="fLogin" autocomplete="on">
+      <label class="f" for="pw">Contraseña</label>
+      <input type="password" id="pw" autocomplete="current-password" required>
+      <p class="msg err" id="pwErr" role="alert"></p>
+      <div class="row" style="margin-top:14px"><button class="btn" type="submit" id="btnEntrar">Entrar</button></div>
+    </form>
+  </section>
 
   <!-- PASO 1: JUGADORES -->
   <section id="pasoJug">
@@ -262,7 +274,30 @@ function nombreRonda(r,total){
 }
 
 /* ---------- pintar ---------- */
+/* ---------- acceso ---------- */
+const API="https://axjanluawnatwqmwwbgd.supabase.co/functions/v1/amf-web";
+const LS_OK="piorno-ciego-acceso";            // este móvil ya entró (no se guarda la contraseña)
+let dentro=false;
+try{ dentro=localStorage.getItem(LS_OK)==="1"; }catch{}
+async function entrar(e){
+  e.preventDefault();
+  const v=$("#pw").value, err=$("#pwErr"), b=$("#btnEntrar");
+  if(!v) return;
+  b.disabled=true; err.textContent="Comprobando…";
+  try{
+    const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},cache:"no-store",body:JSON.stringify({accion:"piorno",pass:v})});
+    let j={}; try{ j=await r.json(); }catch{}
+    if(r.ok&&j.ok===true){ dentro=true; try{ localStorage.setItem(LS_OK,"1"); }catch{} err.textContent=""; $("#pw").value=""; pintar(); }
+    else if(r.status===429) err.textContent=`Demasiados intentos. Espera ${Math.ceil((j.espera||900)/60)} min.`;
+    else err.textContent="Contraseña incorrecta.";
+  }catch{ err.textContent="Sin conexión. Inténtalo otra vez."; }
+  b.disabled=false;
+}
+$("#fLogin").addEventListener("submit",entrar);
+
 function pintar(){
+  $("#pasoLogin").classList.toggle("oculto",dentro);
+  if(!dentro){ ["#pasoJug","#pasoPar","#pasoCua"].forEach(x=>$(x).classList.add("oculto")); return; }
   const f=ST?ST.fase:"jugadores";
   $("#pasoJug").classList.toggle("oculto",f!=="jugadores");
   $("#pasoPar").classList.toggle("oculto",f!=="parejas");
