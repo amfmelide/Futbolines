@@ -12,3 +12,4 @@
 - El repositorio del ranking (`ranking-evo-amf`) no se toca: lo lleva un compañero.
 - Liga Melide: las jornadas no tienen fecha exacta de juego (se juega fuera de orden), así que no se ofrece "Añadir al calendario" por jornada. El calendario abre en la primera jornada con partidos pendientes.
 - Ideas de repositorios de referencia: ver `.claude/skills/ref-*`.
+- Seguridad (1 dic 2026): las funciones SQL `calendario_check/guardar/borrar` solo las puede ejecutar `service_role`; `amf-web` las llama con la clave de servicio y con freno (`accion:"rpc"`). Al redesplegar `amf-web`, partir de la versión desplegada o de este repo, nunca de una copia antigua que las llame con la clave pública (dejaría el calendario sin poder editarse). `pedidos_camisetas`, `parejas` y `push_subscriptions` ya no se pueden leer ni escribir con la clave pública (migración `20261201000000_seguridad_cerrar_accesos_publicos.sql`).

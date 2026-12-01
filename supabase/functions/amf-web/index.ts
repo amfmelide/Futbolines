@@ -161,9 +161,24 @@ async function atender(req: Request, b: any): Promise<Response> {
     }
     // ---------- funciones que ya piden su contraseña ----------
     case "rpc": {
+      // Las funciones del calendario solo las puede ejecutar el servidor (la clave pública ya no
+      // puede llamarlas directamente) y cada contraseña mala cuenta en el freno, como el resto.
       const fn = String(b.fn ?? "");
       if (!RPCS.has(fn)) return json({ error: "Función no permitida" }, 400);
-      return reenviar(`${URL_SB}/rest/v1/rpc/${fn}`, { method: "POST", headers: { ...cabecerasSB, "Content-Type": "application/json" }, body: JSON.stringify(b.datos ?? {}) });
+      const ip = ipDe(req);
+      const espera = await esperaFreno("calendario", ip);
+      if (espera > 0) return json({ message: `Demasiados intentos fallidos. Espera ${Math.ceil(espera / 60)} min.`, espera }, 429);
+      const r = await fetch(`${URL_SB}/rest/v1/rpc/${fn}`, {
+        method: "POST",
+        headers: { apikey: SB_SRV, Authorization: "Bearer " + SB_SRV, "Content-Type": "application/json" },
+        body: JSON.stringify(b.datos ?? {}),
+      });
+      const cuerpo = await r.text();
+      const claveMala = (fn === "calendario_check" && r.ok && cuerpo.trim() === "false") || (!r.ok && cuerpo.includes("Contraseña incorrecta"));
+      const claveBuena = fn === "calendario_check" && r.ok && cuerpo.trim() === "true";
+      if (claveMala) await apuntarFallo("calendario", ip);
+      else if (claveBuena) await rpcFreno("acceso_ok", { p_clave: `calendario|${ip}` });
+      return new Response(cuerpo, { status: r.status, headers: { ...CORS, "Content-Type": r.headers.get("content-type") ?? "application/json" } });
     }
     case "funcion": {
       const fn = String(b.fn ?? "");
