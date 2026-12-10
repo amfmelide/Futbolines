@@ -152,7 +152,7 @@ header.top{
    F · NAVEGACIÓN (abajo en móvil, arriba en escritorio)
    ============================================================ */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(10,11,14,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding-bottom:var(--safe-b)}
-nav.tabs .in{display:grid;grid-template-columns:repeat(6,1fr);max-width:1120px;margin:0 auto}
+nav.tabs .in{display:grid;grid-template-columns:repeat(7,1fr);max-width:1120px;margin:0 auto}
 nav.tabs button{height:var(--nav-h);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10.5px;font-weight:600;color:var(--dim2);position:relative;transition:color .2s}
 nav.tabs button svg{width:22px;height:22px}
 nav.tabs .shl{display:none}
@@ -736,6 +736,55 @@ footer{padding:34px 0 16px}
 .res-line .chip b{color:var(--gold2)}
 @media (min-width:900px){.resumen{max-width:560px}}
 .res-when{color:var(--dim);font-weight:500;text-transform:none;letter-spacing:0}
+/* Playoff estilo Champions */
+.po-estado{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:7px 14px;border-radius:999px;border:1px solid var(--line2);margin-bottom:16px;color:var(--dim)}
+.po-estado i{width:8px;height:8px;border-radius:50%;background:var(--win);box-shadow:0 0 0 0 rgba(56,197,124,.6);animation:pulse 2.4s infinite}
+.po-estado.def{color:var(--gold2);border-color:var(--gold-line)}
+.po-estado.def i{background:var(--gold);animation:none}
+.po-cuadro{position:relative;display:grid;grid-template-columns:1fr;gap:14px;padding:18px;border-radius:var(--r);border:1px solid var(--line);
+  background:radial-gradient(700px 320px at 50% 0%,rgba(242,194,48,.10),transparent 70%),radial-gradient(500px 300px at 50% 100%,rgba(110,155,78,.10),transparent 70%),linear-gradient(180deg,#0E1210,#0A0C09);overflow:hidden}
+.po-cuadro::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(255,250,225,.18) 1px,transparent 1.4px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse at center,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at center,#000 10%,transparent 70%)}
+.po-col{position:relative;display:flex;flex-direction:column;gap:12px}
+.po-col h3{font-family:var(--f-body);font-size:10.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);margin:4px 0 0}
+.po-m{background:rgba(19,21,17,.92);border:1px solid var(--line2);border-radius:14px;overflow:hidden;box-shadow:0 12px 26px -18px rgba(0,0,0,.9)}
+.po-m.fin{border-color:var(--gold-line);box-shadow:0 0 0 1px rgba(242,194,48,.15),0 18px 40px -20px rgba(242,194,48,.45)}
+.po-etq{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim2);padding:7px 12px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.25)}
+.po-etq span{letter-spacing:0;text-transform:none;color:var(--dim)}
+.po-eq{display:flex;align-items:center;gap:10px;padding:9px 12px;min-height:44px}
+.po-eq+.po-eq{border-top:1px solid var(--line)}
+.po-seed{flex-shrink:0;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:11px;font-weight:800;background:rgba(255,250,225,.06);color:var(--dim)}
+.po-nm{flex:1;min-width:0;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.po-sc{font-family:var(--f-display);font-size:20px;min-width:16px;text-align:right;color:var(--dim)}
+.po-eq.gana{background:linear-gradient(90deg,rgba(242,194,48,.16),transparent)}
+.po-eq.gana .po-seed{background:var(--acc);color:var(--acc-ink)}
+.po-eq.gana .po-sc{color:var(--acc2)}
+.po-eq.pierde{opacity:.5}
+.po-eq.vacio .po-nm{color:var(--dim2);font-weight:500;font-style:italic}
+.po-copa{text-align:center;padding:6px 0 2px}
+.po-trofeo{font-size:44px;filter:drop-shadow(0 6px 18px rgba(242,194,48,.5))}
+.po-copa-t{display:block;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+.po-copa b{display:block;font-family:var(--f-display);font-weight:400;font-size:26px;text-transform:uppercase;margin-top:4px}
+/* móvil: cuartos, semis y final, uno debajo de otro */
+@media (max-width:859px){
+  .po-c1{order:1}.po-c5{order:2}.po-c2{order:3}.po-c4{order:4}.po-c3{order:5}
+  .po-c5 h3,.po-c4 h3{display:none}
+  .po-c5,.po-c4{margin-top:-6px}
+}
+/* escritorio: cuadro a dos lados con la final en el centro */
+@media (min-width:860px){
+  .po-cuadro{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr) minmax(0,1.1fr);gap:16px;padding:26px 18px;align-items:stretch}
+  .po-col{min-width:0}
+  .po-nm{white-space:normal;line-height:1.2;font-size:13.5px}
+  .po-etq{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .po-c1 .po-m::after,.po-c2 .po-m::after{right:-16px;width:16px}.po-c5 .po-m::before,.po-c4 .po-m::before{left:-16px;width:16px}
+  .po-col{justify-content:space-around;min-height:380px}
+  .po-col h3{position:absolute;top:-4px;left:0;right:0;text-align:center}
+  .po-c3{justify-content:center}
+  .po-c2 .po-m,.po-c4 .po-m{position:relative}
+  .po-c1 .po-m::after,.po-c2 .po-m::after{content:"";position:absolute;right:-18px;top:50%;width:18px;height:1px;background:var(--line2)}
+  .po-c5 .po-m::before,.po-c4 .po-m::before{content:"";position:absolute;left:-18px;top:50%;width:18px;height:1px;background:var(--line2)}
+  .po-c1 .po-m,.po-c5 .po-m{position:relative}
+}
 .menu-org{display:grid;gap:12px;margin-top:6px}
 .menu-org>*{display:flex;align-items:center;gap:14px;text-align:left;padding:16px;border-radius:16px;border:1px solid var(--line2);background:rgba(255,250,225,.04);color:var(--txt);text-decoration:none;min-height:72px;width:100%}
 .menu-org>*:active{transform:scale(.98)}
@@ -813,6 +862,7 @@ try{ if(localStorage.getItem("liga-visto")) document.body.classList.add("vuelta"
 <nav class="tabs" aria-label="Secciones">
   <div class="in" role="tablist">
     <button role="tab" data-tab="clasificacion" aria-selected="true"><svg class="i" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4zM7 6H4v1a3 3 0 003 3M17 6h3v1a3 3 0 01-3 3"/></svg><span class="shl" data-t="tabsC.clasificacion"></span><span class="lgl" data-t="tabs.clasificacion">Clasificación</span></button>
+    <button role="tab" data-tab="playoff" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><path d="M3 5h4v4H3zM3 15h4v4H3zM7 7h3v10H7M10 12h4M17 9h4v6h-4zM14 12h3"/></svg><span class="shl" data-t="tabsC.playoff"></span><span class="lgl" data-t="tabs.playoff">Playoff</span></button>
     <button role="tab" data-tab="calendario" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="shl" data-t="tabsC.calendario"></span><span class="lgl" data-t="tabs.calendario">Calendario</span></button>
     <button role="tab" data-tab="resultados" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M12 6v12M7 10.5v3M16 10.5h2v3h-2z"/></svg><span class="shl" data-t="tabsC.resultados"></span><span class="lgl" data-t="tabs.resultados">Resultados</span></button>
     <button role="tab" data-tab="parejas" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.6"/><path d="M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2M15.5 14.6c2.6-.3 4.8 1.2 5.5 4.4"/></svg><span class="shl" data-t="tabsC.parejas"></span><span class="lgl" data-t="tabs.parejas">Parejas</span></button>
@@ -826,6 +876,7 @@ try{ if(localStorage.getItem("liga-visto")) document.body.classList.add("vuelta"
      ============================================================ -->
 <main id="main" class="wrap">
   <section class="sec" id="sec-clasificacion" aria-labelledby="h-clas"></section>
+  <section class="sec" id="sec-playoff" aria-labelledby="h-po"></section>
   <section class="sec" id="sec-calendario" aria-labelledby="h-cal"></section>
   <section class="sec" id="sec-resultados" aria-labelledby="h-res"></section>
   <section class="sec" id="sec-parejas" aria-labelledby="h-par"></section>
@@ -909,6 +960,8 @@ const CONFIG = {
   // La contraseña la comprueba el servidor (amf-web, acciones "piorno" y "piorno-guardar", secreto PIORNO_PASS)
 
   autoRefrescoSeg: 30,                      // refresco automático de datos
+  soloIda: true,                            // liga a una sola vuelta (sin vuelta)
+  playoff: true,                            // playoff tras la liga: los 8 primeros, cuartos → semis → final
   plazoIda: "",                             // fecha límite de la ida (vacío = sin plazo), p. ej. "2027-01-31T23:59:59+01:00"
   tvSegundos: 12,                           // tiempo por pantalla en el modo TV
   url: location.host+location.pathname.replace(/index\.html$/,""),
@@ -927,11 +980,12 @@ const TX = {
  es:{
   org:"O Piorno · Restaurante",kicker:"Futbolín · O Piorno · Melide",
   lead:"Clasificación, calendario y resultados de la liga de futbolín de O Piorno en directo. Los resultados se envían por WhatsApp y la organización los publica aquí.",
-  tabs:{clasificacion:"Clasificación",calendario:"Calendario",resultados:"Resultados",parejas:"Parejas",estadisticas:"Estadísticas",info:"Info"},
-  tabsC:{clasificacion:"Tabla",calendario:"Calendario",resultados:"Resultados",parejas:"Parejas",estadisticas:"Estad.",info:"Info"},
+  tabs:{clasificacion:"Clasificación",playoff:"Playoff",calendario:"Calendario",resultados:"Resultados",parejas:"Parejas",estadisticas:"Estadísticas",info:"Info"},
+  poTit:"Playoff",poCuartos:"Cuartos de final",poSemis:"Semifinales",poFinal:"Final",poCampeon:"Campeones",poProv:"En directo · si la liga acabase hoy",poDef:"Cruces definitivos",poPend:"Por jugar",poGanador:"Ganador",poCuartosDe:"Cuartos {a}",poSemiDe:"Semifinal {a}",poInfoTit:"Playoff",poInfoTx:"Al terminar la liga pasan las 8 parejas al playoff. Cuartos: 1.º contra 8.º, 4.º contra 5.º, 2.º contra 7.º y 3.º contra 6.º. Los ganadores juegan las semifinales y la final, a partido único y con el mismo formato que la liga. Mientras dure la liga, el cuadro se va moviendo según la clasificación.",poAyuda:"El cuadro se mueve en directo con la clasificación. Cuando se juegue la última jornada, los cruces quedan fijos.",
+  tabsC:{clasificacion:"Tabla",playoff:"Playoff",calendario:"Calend.",resultados:"Result.",parejas:"Parejas",estadisticas:"Estad.",info:"Info"},
   progreso:"Progreso de la liga",idaVuelta:"IDA · VUELTA",jugadosDe:"{a} de {b} partidos jugados",
   cierreIda:"Cierre de la ida · 31/12/2026",dias:"días",horas:"horas",min:"min",seg:"seg",
-  cdIda:"Jornadas 1-9. Ida jugada al {p}%.",cdCerrado:"El plazo de la ida ha terminado.",idaCompleta:"¡Ida completada!",
+  cdIda:"Jornadas 1-9. Ida jugada al {p}%.",cdCerrado:"El plazo de la ida ha terminado.",idaCompleta:"¡Liga terminada! Playoff definido",
   parejas:"Parejas",grupos:"Grupos",jornadas:"Jornadas",partidos:"Partidos",
   grupo:"Grupo",todos:"Todos",pareja:"Pareja",pos:"Pos",pj:"PJ",g:"G",p:"P",sf:"SF",sc:"SC",ds:"DS",pts:"PTS",forma:"Últ. 5",
   leyenda:"PJ jugados · G ganados · P perdidos · SF sets a favor · SC sets en contra · DS diferencia de sets · PTS puntos",
@@ -949,8 +1003,8 @@ const TX = {
   kJugados:"Partidos jugados",kPend:"Pendientes",kSets:"Sets disputados",k20:"Victorias 2-0",
   lideres:"Líderes",mas20:"Más victorias 2-0",mejorDs:"Mejor diferencia de sets",evolucion:"Evolución de posiciones",
   evoAyuda:"Cada punto es un resultado publicado del grupo (1, 2, 3…), en el orden en que se publicaron. Toca una pareja para resaltar su línea.",
-  jugados:"Jugados",pendIda:"Pendientes de ida",progIda:"Progreso de la ida",progVta:"Progreso de la vuelta",
-  calJor:"Jornadas",calCru:"Cruces",cruAyuda:"Cada casilla es el resultado de la pareja de la fila contra la de la columna: arriba la ida, abajo la vuelta. · = por jugar.",
+  jugados:"Jugados",pendIda:"Pendientes de ida",progIda:"Progreso de la liga",progVta:"Progreso de la vuelta",
+  calJor:"Jornadas",calCru:"Cruces",cruAyuda:"Cada casilla es el resultado de la pareja de la fila contra la de la columna. · = por jugar.",
   todasPar:"Todas las parejas",porJornada:"— Por jornada —",shSem:"Semana",shFmt:"Formato",shNormal:"Normal",shHist:"Historia",
   semTit:"Resultados de la semana",semVacia:"No se ha publicado ningún resultado en los últimos 7 días.",semTabla:"Así va la clasificación",pendVta:"Pendientes de vuelta",faltanIda:"Le faltan {n} de ida",faltanVta:"Le faltan {n} de vuelta",sinDatos:"Las estadísticas aparecerán con el primer resultado.",
   fmtTit:"Cómo se juega",fmtPartido:"Partido",fmtPartidoTx:"Al mejor de 3 sets. Gana quien se lleva 2.",
@@ -959,7 +1013,7 @@ const TX = {
   puntTit:"Puntuación",puntTx:"1 punto por cada set ganado + 1 punto por ganar el partido.",
   pGan:"ganador",pPer:"perdedor",
   empTit:"Desempate",empTx:"Si hay empate a puntos: 1) enfrentamiento directo entre las parejas empatadas; 2) diferencia de sets.",
-  gruposTit:"Grupos y calendario",gruposTx:"Dos grupos de 5 parejas. Todos contra todos a ida y vuelta: 10 jornadas por grupo (en cada jornada descansa una pareja).",
+  gruposTit:"Liga y calendario",gruposTx:"Un grupo de 8 parejas. Todos contra todos a una sola vuelta: 7 jornadas.",
   plazoTit:"Plazo de la ida",plazoTx:"La IDA tiene que estar jugada antes del {f}.",
   envioTit:"Cómo enviar un resultado",
   envio1:"<b>Al terminar</b>, una de las dos parejas envía el resultado por WhatsApp a la organización.",
@@ -974,8 +1028,9 @@ const TX = {
  gl:{
   org:"O Piorno · Restaurante",kicker:"Futbolín · O Piorno · Melide",
   lead:"Clasificación, calendario e resultados da liga en directo. Os resultados envíanse polo grupo de WhatsApp e a organización publícaos aquí.",
-  tabs:{clasificacion:"Clasificación",calendario:"Calendario",resultados:"Resultados",parejas:"Parellas",estadisticas:"Estatísticas",info:"Info"},
-  tabsC:{clasificacion:"Táboa",calendario:"Calendario",resultados:"Resultados",parejas:"Parellas",estadisticas:"Estad.",info:"Info"},
+  tabs:{clasificacion:"Clasificación",playoff:"Playoff",calendario:"Calendario",resultados:"Resultados",parejas:"Parellas",estadisticas:"Estatísticas",info:"Info"},
+  poTit:"Playoff",poCuartos:"Cuartos de final",poSemis:"Semifinais",poFinal:"Final",poCampeon:"Campións",poProv:"En directo · se a liga acabase hoxe",poDef:"Cruces definitivos",poPend:"Por xogar",poGanador:"Gañador",poCuartosDe:"Cuartos {a}",poSemiDe:"Semifinal {a}",poInfoTit:"Playoff",poInfoTx:"Ao rematar a liga pasan as 8 parellas ao playoff. Cuartos: 1.º contra 8.º, 4.º contra 5.º, 2.º contra 7.º e 3.º contra 6.º. Os gañadores xogan as semifinais e a final, a partido único e co mesmo formato ca liga. Mentres dure a liga, o cadro vaise movendo segundo a clasificación.",poAyuda:"O cadro móvese en directo coa clasificación. Cando se xogue a última xornada, os cruces quedan fixos.",
+  tabsC:{clasificacion:"Táboa",playoff:"Playoff",calendario:"Calend.",resultados:"Result.",parejas:"Parellas",estadisticas:"Estad.",info:"Info"},
   progreso:"Progreso da liga",idaVuelta:"IDA · VOLTA",jugadosDe:"{a} de {b} partidos xogados",
   cierreIda:"Peche da ida · 31/12/2026",dias:"días",horas:"horas",min:"min",seg:"seg",
   cdIda:"Xornadas 1-9. Ida xogada ao {p}%.",cdCerrado:"O prazo da ida rematou.",idaCompleta:"Ida completada!",
@@ -996,8 +1051,8 @@ const TX = {
   kJugados:"Partidos xogados",kPend:"Pendentes",kSets:"Sets disputados",k20:"Vitorias 2-0",
   lideres:"Líderes",mas20:"Máis vitorias 2-0",mejorDs:"Mellor diferenza de sets",evolucion:"Evolución de posicións",
   evoAyuda:"Cada punto é un resultado publicado do grupo (1, 2, 3…), na orde en que se publicaron. Toca unha parella para resaltar a súa liña.",
-  jugados:"Xogados",pendIda:"Pendentes de ida",progIda:"Progreso da ida",progVta:"Progreso da volta",
-  calJor:"Xornadas",calCru:"Cruces",cruAyuda:"Cada casa é o resultado da parella da fila contra a da columna: arriba a ida, abaixo a volta. · = por xogar.",
+  jugados:"Xogados",pendIda:"Pendentes de ida",progIda:"Progreso da liga",progVta:"Progreso da volta",
+  calJor:"Xornadas",calCru:"Cruces",cruAyuda:"Cada casa é o resultado da parella da fila contra a da columna. · = por xogar.",
   todasPar:"Todas as parellas",porJornada:"— Por xornada —",shSem:"Semana",shFmt:"Formato",shNormal:"Normal",shHist:"Historia",
   semTit:"Resultados da semana",semVacia:"Non se publicou ningún resultado nos últimos 7 días.",semTabla:"Así vai a clasificación",pendVta:"Pendentes de volta",faltanIda:"Fáltanlle {n} da ida",faltanVta:"Fáltanlle {n} da volta",sinDatos:"As estatísticas aparecerán co primeiro resultado.",
   fmtTit:"Como se xoga",fmtPartido:"Partido",fmtPartidoTx:"Ao mellor de 3 sets. Gaña quen leva 2.",
@@ -1006,7 +1061,7 @@ const TX = {
   puntTit:"Puntuación",puntTx:"1 punto por cada set gañado + 1 punto por gañar o partido.",
   pGan:"gañador",pPer:"perdedor",
   empTit:"Desempate",empTx:"Se hai empate a puntos: 1) enfrontamento directo entre as parellas empatadas; 2) diferenza de sets.",
-  gruposTit:"Grupos e calendario",gruposTx:"Dous grupos de 5 parellas. Todos contra todos a ida e volta: 10 xornadas por grupo (en cada xornada descansa unha parella).",
+  gruposTit:"Liga e calendario",gruposTx:"Un grupo de 8 parellas. Todos contra todos a unha soa volta: 7 xornadas.",
   plazoTit:"Prazo da ida",plazoTx:"A IDA ten que estar xogada antes do {f}.",
   envioTit:"Como enviar un resultado",
   envio1:"<b>Ao rematar</b>, unha das dúas parellas envía o resultado por WhatsApp á organización.",
@@ -1033,9 +1088,8 @@ function T(k, vars){
    ============================================================ */
 const EQUIPOS = [
   [1,'Team Carbonara',false],[2,'Team Margarita',false],[3,'Team Barbacoa',false],
-  [4,'Team Cuatro Quesos',false],[5,'Team Hawaiana',false],
-  [6,'Team Diavola',false],[7,'Team Prosciutto',false],[8,'Team Napolitana',false],
-  [9,'Team Calzone',false],[10,'Team Vegetal',false]
+  [4,'Team Cuatro Quesos',false],[5,'Team Hawaiana',false],[6,'Team Diavola',false],
+  [7,'Team Prosciutto',false],[8,'Team Napolitana',false]
 ];
 const aJugadores = nombre => nombre.includes("-") ? nombre.split("-").map(s=>s.trim()).filter(Boolean) : [];
 /* Texto de jugadores: no se enseña si salió de partir el nombre por espacios (p. ej. «Ivan Mateo Seo Migui»)
@@ -1049,8 +1103,7 @@ function jugadoresTxt(p){
 const EQ = Object.fromEntries(EQUIPOS.map(([n,nombre,elite])=>[n,{id:"p"+n,n,nombre,elite,j:aJugadores(nombre)}]));
 const SEED = {
   grupos:[
-    {id:"A",nombre:"Grupo A",parejas:[1,2,3,4,5].map(n=>EQ[n])},
-    {id:"B",nombre:"Grupo B",parejas:[6,7,8,9,10].map(n=>EQ[n])}
+    {id:"A",nombre:"Liga",parejas:[1,2,3,4,5,6,7,8].map(n=>EQ[n])}
   ]
 };
 
@@ -1081,7 +1134,7 @@ function nombreP(id){ const p=pareja(id); return p?p.nombre:"—"; }
 function grupoDe(id){ return ST.grupos.find(g=>g.parejas.some(p=>p.id===id)); }
 function jornadasDe(gid){ return (ST.calendario&&ST.calendario[gid])||[]; }
 function metaJor(gid,i){ return ((ST.jornadas||{})[gid]||[])[i] || {}; }
-function nIda(gid){ return Math.floor(jornadasDe(gid).length/2); }
+function nIda(gid){ return CONFIG.soloIda ? jornadasDe(gid).length : Math.floor(jornadasDe(gid).length/2); }
 function esIda(gid,jor){ return jor<=nIda(gid); }
 function star(p){ return p&&p.elite?`<span class="star" aria-label="élite">★</span>`:""; }
 function nombreHTML(id){ const p=pareja(id); return p?esc(p.nombre)+star(p):"—"; }
@@ -1132,6 +1185,7 @@ function generarCalendario(ids){
     }
     ida.push(partidos); rot.unshift(rot.pop());
   }
+  if(CONFIG.soloIda) return ida;
   return [...ida, ...ida.map(j=>j.map(m=>({l:m.v,v:m.l,s:null})))];
 }
 function setValido(s){
@@ -1269,7 +1323,7 @@ function render(){
   ST.grupos.forEach(g=>{ if(!vista.jor[g.id]) vista.jor[g.id]=jorActual(g.id); });
   aplicarTextos();
   renderPortada();
-  renderClasificacion(); renderCalendario(); renderResultados();
+  renderClasificacion(); renderPlayoff(); renderCalendario(); renderResultados();
   renderParejas(); renderEstadisticas(); renderInfo();
   renderSync();
   if($("#tv").classList.contains("on")) tvPintar(false);
@@ -1282,7 +1336,7 @@ function aplicarTextos(){
 }
 function renderPortada(){
   /* Una sola barra: la ida mientras no esté cerrada; después, la vuelta */
-  const c=contar(), enIda=c.idaJ<c.idaT;
+  const c=contar(), enIda=CONFIG.soloIda||c.idaJ<c.idaT;
   const tot=enIda?c.idaT:c.total-c.idaT, jug=enIda?c.idaJ:c.jug-c.idaJ;
   const pct=tot?Math.round(jug*100/tot):0, d=diasPlazo();
   $("#pgLbl").textContent=T(enIda?"progIda":"progVta");
@@ -1310,7 +1364,10 @@ function renderResumen(){
     return `<div><span class="lbl">${ICO.trophy.replace('class="i"','class="i" style="width:13px;height:13px"')}${esc(g.nombre)}</span>${f&&f.pj?`<b>${esc(f.nombre)}</b><span class="s">${f.pts} ${T("pts").toLowerCase()} · ${f.g}-${f.p}</span>`:`<b>—</b><span class="s">${T("porJugar")}</span>`}</div>`; }).join("");
   const ida = c.idaT&&c.idaJ===c.idaT ? `<span class="chip">${T("idaCompleta")}</span>` : "";
   const enj=ST.grupos.map(g=>`<span class="chip">${esc(g.nombre)} · <b>${esc(jorEnJuego(g.id))}</b></span>`).join("");
-  el.innerHTML=`<div class="res-lid">${lid}</div><div class="res-line">${enj}${ida}</div>`;
+  let po="";
+  if(CONFIG.playoff){ const {po:P,campeon}=poCuadro(), q=P.qf[0];
+    po=`<div><span class="lbl">${ICO.trophy.replace('class="i"','class="i" style="width:13px;height:13px"')}${T("poTit")}</span>${campeon?`<b>${esc(nombreP(campeon))}</b><span class="s">${T("poCampeon")}</span>`:q.l&&q.v&&ST.grupos[0]&&tablaC(ST.grupos[0].id).some(f=>f.pj)?`<b>${esc(nombreP(q.l))} vs ${esc(nombreP(q.v))}</b><span class="s">1.º vs 8.º · ${ligaTerminada()?T("poDef"):T("poProv").split(" · ")[0]}</span>`:`<b>${T("poCuartos")}</b><span class="s">${T("porJugar")}</span>`}</div>`; }
+  el.innerHTML=`<div class="res-lid">${lid}${po}</div><div class="res-line">${enj}${ida}</div>`;
 }
 const hayPlazo=()=>Boolean(CONFIG.plazoIda);
 function diasPlazo(){ if(!hayPlazo()) return 0; return Math.max(0,Math.floor((new Date(CONFIG.plazoIda).getTime()-Date.now())/864e5)); }
@@ -1325,6 +1382,7 @@ function animarNum(el,to,animar){
   requestAnimationFrame(step);
 }
 function segHTML(clave,valor,opciones){
+  if(opciones.length<2) return "";
   return `<div class="seg" role="group">${opciones.map(([v,l])=>
     `<button type="button" data-act="seg" data-k="${clave}" data-v="${v}" aria-pressed="${v===valor}">${esc(l)}</button>`).join("")}</div>`;
 }
@@ -1379,6 +1437,71 @@ function renderClasificacion(){
 }
 
 /* ============================================================
+   8b · PLAYOFF (cuadro estilo Champions)
+   Cuartos 1-8 y 4-5 (lado izquierdo) · 2-7 y 3-6 (lado derecho).
+   Mientras dura la liga los cruces se calculan en directo con la
+   clasificación; acabada la liga quedan fijos. Los resultados se
+   guardan en ST.playoff {qf:[4], sf:[2], f:[1]}, con las parejas
+   de cada partido apuntadas (l, v) para que no cambien al jugarse.
+   ============================================================ */
+const PO_CRUCES=[[1,8],[4,5],[2,7],[3,6]];
+function ligaTerminada(){ const c=contar(); return c.total>0 && c.jug===c.total; }
+function poGanador(m){ const r=m&&m.l&&m.v?resultado(m):null; return r?r.gana:null; }
+function poNormalizar(){
+  const po=ST.playoff=ST.playoff||{};
+  ["qf","sf","f"].forEach((k,i)=>{ const n=[4,2,1][i]; po[k]=po[k]||[]; for(let x=0;x<n;x++) po[k][x]=po[k][x]||{s:null,wo:null}; });
+  return po;
+}
+/* Pone en cada partido del cuadro sus dos parejas (si aún no se ha jugado) */
+function poCuadro(){
+  const po=poNormalizar(), gid=ST.grupos[0]&&ST.grupos[0].id;
+  const tabla=gid?tablaC(gid):[];
+  const seed=n=>tabla[n-1]?tabla[n-1].id:null;
+  const fija=(m,l,v)=>{ if(!partidoJugado(m)){ m.l=l; m.v=v; } return m; };
+  const semb={};
+  tabla.forEach((f,i)=>semb[f.id]=i+1);
+  PO_CRUCES.forEach(([a,b],i)=>fija(po.qf[i],seed(a),seed(b)));
+  fija(po.sf[0],poGanador(po.qf[0]),poGanador(po.qf[1]));
+  fija(po.sf[1],poGanador(po.qf[2]),poGanador(po.qf[3]));
+  fija(po.f[0],poGanador(po.sf[0]),poGanador(po.sf[1]));
+  return {po,semb,campeon:poGanador(po.f[0])};
+}
+function poEquipo(id,m,lado,semb,hueco){
+  const r=m.l&&m.v?resultado(m):null, gana=r&&r.gana===id, pierde=r&&id&&r.gana!==id;
+  const sets=r?(lado==="l"?r.sl:r.sv):"";
+  return `<div class="po-eq ${gana?"gana":""} ${pierde?"pierde":""} ${id?"":"vacio"}">
+    ${id&&semb[id]?`<span class="po-seed">${semb[id]}</span>`:`<span class="po-seed">·</span>`}
+    <span class="po-nm">${id?esc(nombreP(id)):esc(hueco||T("poGanador"))}</span><span class="po-sc">${sets}</span></div>`;
+}
+function poPartido(m,etq,semb,cls,huecos){
+  const r=m.l&&m.v?resultado(m):null;
+  return `<div class="po-m ${cls||""} ${r?"jugado":""}">
+    <div class="po-etq">${esc(etq)}${r&&!r.wo&&m.s?` · <span>${esc(marcadorSets(m))}</span>`:r&&r.wo?" · W.O.":""}</div>
+    ${poEquipo(m.l,m,"l",semb,huecos&&huecos[0])}${poEquipo(m.v,m,"v",semb,huecos&&huecos[1])}</div>`;
+}
+function renderPlayoff(){
+  const el=$("#sec-playoff"); if(!el) return;
+  const head=secHead("h-po",CONFIG.liga,T("poTit"),"");
+  if(cargando){ el.innerHTML=head+skeleton(4); return; }
+  const {po,semb,campeon}=poCuadro(), fin=ligaTerminada();
+  const q=i=>poPartido(po.qf[i],T("poCuartosDe",{a:i+1}),semb,"q");
+  const g=k=>T("poGanador")+" · "+k;
+  const sm=i=>poPartido(po.sf[i],T("poSemiDe",{a:i+1}),semb,"s",[g(T("poCuartosDe",{a:2*i+1})),g(T("poCuartosDe",{a:2*i+2}))]);
+  const fi=poPartido(po.f[0],T("poFinal"),semb,"fin",[g(T("poSemiDe",{a:1})),g(T("poSemiDe",{a:2}))]);
+  const copa=`<div class="po-copa">${campeon?`<span class="po-copa-t">🏆 ${T("poCampeon")}</span><b>${esc(nombreP(campeon))}</b>`:`<span class="po-trofeo" aria-hidden="true">🏆</span>`}</div>`;
+  el.innerHTML=head+`
+    <div class="po-estado ${fin?"def":"prov"}"><i></i>${fin?T("poDef"):T("poProv")}</div>
+    <div class="po-cuadro">
+      <div class="po-col po-c1"><h3>${T("poCuartos")}</h3>${q(0)}${q(1)}</div>
+      <div class="po-col po-c2"><h3>${T("poSemis")}</h3>${sm(0)}</div>
+      <div class="po-col po-c3"><h3>${T("poFinal")}</h3>${copa}${fi}</div>
+      <div class="po-col po-c4"><h3>${T("poSemis")}</h3>${sm(1)}</div>
+      <div class="po-col po-c5"><h3>${T("poCuartos")}</h3>${q(2)}${q(3)}</div>
+    </div>
+    <p class="note" style="margin-top:12px">${T("poAyuda")}</p>`;
+}
+
+/* ============================================================
    9 · CALENDARIO Y PARTIDOS
    ============================================================ */
 function matchHTML(m,gid,i,sinSets){
@@ -1420,7 +1543,7 @@ function crucesHTML(gid){
   };
   return `<div class="card cruces-wrap"><table class="cruces"><thead><tr><th class="rn" scope="col">${T("pareja")}</th>${filas.map((f,i)=>`<th scope="col" title="${esc(f.nombre)}">${i+1}</th>`).join("")}</tr></thead><tbody>
     ${filas.map((a,i)=>`<tr><th class="rn" scope="row" title="${esc(a.nombre)}"><b>${i+1}</b>${esc(a.nombre)}</th>${filas.map((b,k)=>i===k?`<td class="self" aria-hidden="true"></td>`
-      :`<td aria-label="${esc(a.nombre)} ${T("vs")} ${esc(b.nombre)}">${celda(a.id,b.id,true)}${celda(a.id,b.id,false)}</td>`).join("")}</tr>`).join("")}
+      :`<td aria-label="${esc(a.nombre)} ${T("vs")} ${esc(b.nombre)}">${celda(a.id,b.id,true)}${CONFIG.soloIda?"":celda(a.id,b.id,false)}</td>`).join("")}</tr>`).join("")}
   </tbody></table></div>
   <p class="note" style="margin-top:10px">${T("cruAyuda")} * = W.O.</p>`;
 }
@@ -1432,7 +1555,7 @@ function selJornadas(gid,sel,id){
   const op=i=>`<option value="${i+1}" ${i+1===sel?"selected":""}>${T("jornada")} ${i+1}${metaJor(gid,i).fecha?" · "+fechaCorta(metaJor(gid,i).fecha):""}</option>`;
   return `<select ${id?`id="${id}"`:""} aria-label="${T("jornada")}">
     <optgroup label="${T("ida")}">${js.slice(0,ni).map((_,i)=>op(i)).join("")}</optgroup>
-    <optgroup label="${T("vuelta")}">${js.slice(ni).map((_,k)=>op(k+ni)).join("")}</optgroup>
+    ${ni<js.length?`<optgroup label="${T("vuelta")}">${js.slice(ni).map((_,k)=>op(k+ni)).join("")}</optgroup>`:""}
   </select>`;
 }
 function renderCalendario(){
@@ -1460,7 +1583,7 @@ function renderCalendario(){
   el.innerHTML=head+modo+`
     <div class="jstrip" role="group" aria-label="${T("jornadas")}">
       <span class="jsep">${T("ida")}</span>${js.slice(0,ni).map((_,i)=>chip(i)).join("")}
-      <span class="jsep">${T("vuelta")}</span>${js.slice(ni).map((_,k)=>chip(k+ni)).join("")}
+      ${ni<js.length?`<span class="jsep">${T("vuelta")}</span>${js.slice(ni).map((_,k)=>chip(k+ni)).join("")}`:""}
     </div>
     <div class="jnav">
       <button class="ibtn" data-act="jorMov" data-v="-1" aria-label="${T("anterior")}" ${jor<=1?"disabled":""}>${ICO.prev}</button>
@@ -1680,6 +1803,7 @@ function renderInfo(){
       <div class="card info-block st"><h3>${T("empTit")}</h3><p>${T("empTx")}</p></div>
       <div class="card info-block st"><h3>${T("gruposTit")}</h3><p>${T("gruposTx")}</p></div>
     </div>
+    ${CONFIG.playoff?`<div class="card info-block st" style="border-color:var(--gold-line)"><h3 style="color:var(--gold2)">${T("poInfoTit")}</h3><p>${T("poInfoTx")}</p></div>`:""}
     ${hayPlazo()?`<div class="card info-block st" style="border-color:var(--gold-line)">
       <h3 style="color:var(--gold2)">${T("plazoTit")}</h3><p>${T("plazoTx",{f:fechaPlazo()})}</p>
       <p style="margin-top:8px"><span class="phase ida">${diasPlazo()} ${T("dias")}</span></p>
@@ -2066,6 +2190,7 @@ function panelAdmin(){
   $("#aTitle").textContent=gl()?"Administración":"Administración";
   const tabs=[["resultados","Resultados"],["fechas",gl()?"Datas e lugar":"Fechas y lugar"],["parejas",T("parejas")],
               ["calendario",T("tabs.calendario")],["ajustes",gl()?"Axustes":"Ajustes"],["datos","Datos"]];
+  if(CONFIG.playoff) tabs.splice(1,0,["playoff","Playoff"]);
   $("#aBody").innerHTML=`
     <div class="adm-tabs" role="group">${tabs.map(([k,l])=>`<button type="button" data-act="admTab" data-v="${k}" aria-pressed="${vista.adm===k}">${esc(l)}</button>`).join("")}</div>
     <div id="admBody"></div>
@@ -2077,7 +2202,7 @@ function panelAdmin(){
       <button class="btn ghost sm" data-act="deshacer">${gl()?"Desfacer":"Deshacer"}</button>
       <button class="btn ghost sm" data-act="salirAdmin">${T("salir")}</button>
     </div>`;
-  ({resultados:admResultados,fechas:admFechas,parejas:admParejas,calendario:admCalendario,ajustes:admAjustes,datos:admDatos})[vista.adm]();
+  ({resultados:admResultados,playoff:admPlayoff,fechas:admFechas,parejas:admParejas,calendario:admCalendario,ajustes:admAjustes,datos:admDatos})[vista.adm]();
 }
 function salirAdmin(){
   if(pendiente && !confirm(gl()?"Hai cambios sen publicar. Saír igualmente?":"Hay cambios sin publicar. ¿Salir igualmente?")) return;
@@ -2148,7 +2273,27 @@ function validarCelda(box){
   const [a,b]=[...box.querySelectorAll("input")].map(x=>x.value.trim());
   box.classList.toggle("bad", !(a===""&&b==="") && !setValido([a===""?NaN:Number(a),b===""?NaN:Number(b)]));
 }
-function matchActual(i){ const o=ADM_LISTA[i]; return o ? ST.calendario[o.gid][o.j][o.k] : ST.calendario[vista.admG][vista.admJ-1][i]; }
+function matchActual(i){ const o=ADM_LISTA[i]; if(o&&o.po) return o.m; return o ? ST.calendario[o.gid][o.j][o.k] : ST.calendario[vista.admG][vista.admJ-1][i]; }
+/* --- Playoff: resultados de cuartos, semis y final --- */
+function admPlayoff(){
+  const {po}=poCuadro(), es=!gl();
+  if(!ligaTerminada()){
+    ADM_LISTA=[];
+    $("#admBody").innerHTML=`<p class="note">${es?"Los resultados del playoff se meten cuando esté jugada toda la liga: hasta entonces los cruces cambian con la clasificación.":"Os resultados do playoff métense cando estea xogada toda a liga: ata entón os cruces cambian coa clasificación."}</p>`;
+    return;
+  }
+  const lista=[...po.qf.map((m,i)=>({m,etq:T("poCuartosDe",{a:i+1})})),...po.sf.map((m,i)=>({m,etq:T("poSemiDe",{a:i+1})})),{m:po.f[0],etq:T("poFinal")}];
+  ADM_LISTA=lista.map(x=>({po:true,m:x.m}));
+  $("#admBody").innerHTML=lista.map((x,i)=>x.m.l&&x.m.v?edMatch(x.m,i,x.etq)
+    :`<div class="ed"><div class="ed-nm"><span><span class="ed-j">${esc(x.etq)}</span>${es?"Espera a que se jueguen los partidos anteriores.":"Agarda a que se xoguen os partidos anteriores."}</span></div></div>`).join("");
+  $$("#admBody .setin input").forEach(inp=>inp.addEventListener("input",()=>validarCelda(inp.closest(".setin"))));
+}
+/* Si cambia un ganador del playoff, los partidos siguientes que ya no cuadran se vacían */
+function poLimpiarDespues(){
+  const po=poNormalizar();
+  const revisa=(m,a,b)=>{ const l=poGanador(a), v=poGanador(b); if(partidoJugado(m)&&(m.l!==l||m.v!==v)){ m.s=null; m.wo=null; delete m.at; } };
+  revisa(po.sf[0],po.qf[0],po.qf[1]); revisa(po.sf[1],po.qf[2],po.qf[3]); revisa(po.f[0],po.sf[0],po.sf[1]);
+}
 function guardarMatch(i){
   const m=matchActual(i), sets=[];
   for(let k=0;k<3;k++){
@@ -2163,13 +2308,13 @@ function guardarMatch(i){
   let a=0,b=0; sets.forEach(s=>s[0]>s[1]?a++:b++);
   if(sets.length===2&&a!==2&&b!==2) return err(es?"Con 1-1 en sets falta el tercer set.":"Con 1-1 en sets falta o terceiro set.");
   if(sets.length===3&&(a===3||b===3||(sets[0][0]>sets[0][1])===(sets[1][0]>sets[1][1]))) return err(es?"El tercer set solo se juega si van 1-1.":"O terceiro set só se xoga se van 1-1.");
-  snapshot(); m.s=sets; m.wo=null; m.at=Date.now();
+  snapshot(); m.s=sets; m.wo=null; m.at=Date.now(); if(ADM_LISTA[i]&&ADM_LISTA[i].po) poLimpiarDespues();
   render(); panelAdmin();
   const e=$(`#me${i}`); if(e){ e.className="msg ok"; e.textContent=`${Math.max(a,b)}-${Math.min(a,b)} ✓ · ${es?"publicando…":"publicando…"}`; }
   publicar(false);   /* el resultado se publica al guardarlo (antes había que pulsar además "Publicar cambios") */
 }
-function marcarWO(i,lado){ snapshot(); const m=matchActual(i); m.wo=m.wo===lado?null:lado; m.s=null; if(m.wo) m.at=Date.now(); else delete m.at; render(); panelAdmin(); publicar(false); }
-function borrarMatch(i){ snapshot(); const m=matchActual(i); m.s=null; m.wo=null; delete m.at; render(); panelAdmin(); publicar(false); }
+function marcarWO(i,lado){ snapshot(); const m=matchActual(i); m.wo=m.wo===lado?null:lado; m.s=null; if(m.wo) m.at=Date.now(); else delete m.at; if(ADM_LISTA[i]&&ADM_LISTA[i].po) poLimpiarDespues(); render(); panelAdmin(); publicar(false); }
+function borrarMatch(i){ snapshot(); const m=matchActual(i); m.s=null; m.wo=null; delete m.at; if(ADM_LISTA[i]&&ADM_LISTA[i].po) poLimpiarDespues(); render(); panelAdmin(); publicar(false); }
 
 /* --- Fechas y lugar por jornada --- */
 function admFechas(){
@@ -2342,7 +2487,7 @@ function legalHTML(){
 /* ============================================================
    21 · MODALES, PESTAÑAS Y EVENTOS
    ============================================================ */
-const TABS=["clasificacion","calendario","resultados","parejas","estadisticas","info"];
+const TABS=["clasificacion","playoff","calendario","resultados","parejas","estadisticas","info"];
 let focoPrevio=null;
 function abrirModal(id){
   const m=$("#"+id); if(!m.classList.contains("on")) focoPrevio=document.activeElement;
