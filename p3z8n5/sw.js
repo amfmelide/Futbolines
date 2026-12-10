@@ -1,7 +1,7 @@
 /* Service worker de la Liga O Piorno: permite verla sin cobertura.
    · La página y los datos de la liga → primero la red; sin conexión, la última copia guardada.
    · Solo guarda datos públicos de la liga en este navegador. Los guardados del panel nunca se tocan. */
-const CACHE = "liga-piorno-v2";
+const CACHE = "liga-piorno-v3";
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.add("./")).then(() => self.skipWaiting()).catch(() => self.skipWaiting()));
