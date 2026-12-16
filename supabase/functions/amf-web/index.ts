@@ -11,7 +11,9 @@
 // Secretos (Supabase → Edge Functions → Secrets):
 //   AMF_ADMIN_PASS    contraseña del Admin de la portada (⚙)
 //   MESAS_PIN         PIN del control de mesas (index_futbolines.html)
-//   MONTERROSO_PASS   contraseña de la Liga Monterroso (k7m2x9): entrar y guardar ("union-guardar")
+//   MONTERROSO_PASS   contraseña de la Liga Monterroso / La Unión (k7m2x9): entrar y guardar ("union-guardar").
+//                     Si la tabla web_claves tiene la fila "launion", manda esa huella
+//                     SHA-256("launion:" + contraseña) y el secreto ya no se usa.
 //   SORTEO_PASS       contraseña del sorteo en directo (sorteo.html)
 //   PIORNO_PASS       (opcional) contraseña de la Liga O Piorno (p3z8n5). Si no existe, se usa la huella
 //                     SHA-256("piorno:" + contraseña) guardada en la tabla web_claves (fila "piorno").
@@ -115,6 +117,14 @@ async function comprobarPiorno(req: Request, valor: unknown) {
   return comprobar(req, "piorno", calc, huella);
 }
 
+// Liga La Unión: huella de web_claves (fila "launion") si existe; si no, el secreto MONTERROSO_PASS
+async function comprobarUnion(req: Request, valor: unknown) {
+  const huella = await huellaDe("launion");
+  if (!huella) return comprobar(req, "monterroso", valor, Deno.env.get("MONTERROSO_PASS"));
+  const calc = typeof valor === "string" && valor ? await sha256hex("launion:" + valor) : "";
+  return comprobar(req, "monterroso", calc, huella);
+}
+
 // Tablas que ya eran de lectura pública (se leen con la clave pública, así que se respetan las mismas reglas RLS)
 const TABLAS = new Set(["liga_publica", "calendario_torneos", "recuerdos_ediciones", "recuerdos_medios"]);
 const RPCS = new Set(["calendario_check", "calendario_guardar", "calendario_borrar"]);
@@ -212,7 +222,7 @@ async function atender(req: Request, b: any): Promise<Response> {
       return json({ ok: r.ok, espera: r.espera }, r.ok ? 200 : r.status);
     }
     case "monterroso": {      // Liga Monterroso (k7m2x9)
-      const r = await comprobar(req, "monterroso", b.pass, Deno.env.get("MONTERROSO_PASS"));
+      const r = await comprobarUnion(req, b.pass);
       return json({ ok: r.ok, espera: r.espera }, r.ok ? 200 : r.status);
     }
     case "union-guardar": {   // Liga La Unión (k7m2x9): guarda toda la liga en su fila de liga_publica
@@ -221,7 +231,7 @@ async function atender(req: Request, b: any): Promise<Response> {
       const datos = b.datos;
       if (!datos || typeof datos !== "object" || !Array.isArray(datos.grupos)) return json({ ok: false, error: "Datos no válidos" }, 400);
       if (JSON.stringify(datos).length > 500_000) return json({ ok: false, error: "Datos demasiado grandes" }, 413);
-      const r = await comprobar(req, "monterroso", b.pass, Deno.env.get("MONTERROSO_PASS"));
+      const r = await comprobarUnion(req, b.pass);
       if (!r.ok) return json({ ok: false, espera: r.espera }, r.status);
       delete datos.passHash;
       const ahora = new Date().toISOString();
