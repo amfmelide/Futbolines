@@ -1,0 +1,7 @@
+# Netlify (copia amfproject.netlify.app): no servir archivos internos del repositorio.
+# GitHub Pages (amfmelide.es) ignora este archivo; allí los excluye _config.yml.
+/CLAUDE.md      /404.html  404!
+/README.md      /404.html  404!
+/_config.yml    /404.html  404!
+/_redirects     /404.html  404!
+/supabase/*     /404.html  404!
