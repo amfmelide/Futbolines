@@ -1,7 +1,7 @@
 /* Service worker de la Liga La Unión: permite verla sin cobertura.
    · La página y los datos de la liga → primero la red; sin conexión, la última copia guardada.
    · Solo guarda datos públicos de la liga en este navegador. Los guardados del panel nunca se tocan. */
-const CACHE = "liga-launion-v2";
+const CACHE = "liga-launion-v3";
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.add("./")).then(() => self.skipWaiting()).catch(() => self.skipWaiting()));
