@@ -131,6 +131,19 @@ nav.tabs button.on{color:var(--acc);border-bottom-color:var(--acc)}
 section{display:none;padding:26px 0 60px;animation:fade .25s ease}
 section.on{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* Movimiento: entradas escalonadas, indicador de pestaña, aviso de resultados nuevos */
+@keyframes sube{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+section.entra .card tbody tr,section.entra .match,section.entra .kpi,section.entra .rec,section.entra .bar-row,section.entra .pcard{
+  animation:sube .38s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 28ms)}
+@keyframes destello{0%{background:rgba(216,180,92,.22);box-shadow:inset 3px 0 0 var(--acc)}100%{background:transparent;box-shadow:inset 3px 0 0 transparent}}
+.match.nuevo,tr.nuevo{animation:destello 2.2s ease-out}
+nav.tabs{position:relative}
+nav.tabs .ind{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--acc);border-radius:2px;pointer-events:none;
+  transition:transform .34s cubic-bezier(.2,.7,.2,1),width .34s cubic-bezier(.2,.7,.2,1)}
+nav.tabs.con-ind button.on{border-bottom-color:transparent}
+.btn{transition:transform .12s ease,filter .15s ease,background .15s ease}
+.btn:active,nav.tabs button:active{transform:scale(.96)}
+.fact b{display:inline-block;min-width:1ch}
 .shead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .shead h2{font-size:24px}
 .sub{font-size:12.5px;color:var(--dim2);letter-spacing:1.4px;text-transform:uppercase;margin-bottom:14px}
@@ -1632,7 +1645,64 @@ function renderTabs(){
   const lista=TABS.filter(t=>t!=="final"||CONFIG.faseFinal);
   el.innerHTML=lista.map(t=>`<button role="tab" aria-selected="${vista.tab===t}" aria-controls="s-${t}" class="${vista.tab===t?"on":""}" data-t="${t}">${esc(T("tabs."+t))}</button>`).join("");
   el.querySelectorAll("button").forEach(b=>b.onclick=()=>irTab(b.dataset.t));
+  requestAnimationFrame(()=>moverIndicador(false));
 }
+/* ---------- movimiento ---------- */
+const sinMovimiento=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function animarEntrada(sec){
+  if(!sec||sinMovimiento()) return;
+  let i=0;
+  sec.querySelectorAll(".card tbody tr,.match,.kpi,.rec,.bar-row,.pcard").forEach(el=>el.style.setProperty("--i",Math.min(i++,22)));
+  sec.classList.remove("entra"); void sec.offsetWidth; sec.classList.add("entra");
+  clearTimeout(sec._t); sec._t=setTimeout(()=>sec.classList.remove("entra"),1300);
+}
+function moverIndicador(centrar){
+  const nav=$("#tabs"); if(!nav) return;
+  let ind=nav.querySelector(".ind");
+  if(!ind){ ind=document.createElement("span"); ind.className="ind"; ind.setAttribute("aria-hidden","true"); nav.appendChild(ind); nav.classList.add("con-ind"); }
+  const on=nav.querySelector("button.on");
+  if(!on){ ind.style.width="0"; return; }
+  ind.style.width=on.offsetWidth+"px";
+  ind.style.transform=`translateX(${on.offsetLeft}px)`;
+  if(centrar && nav.scrollWidth>nav.clientWidth){
+    nav.scrollTo({left:on.offsetLeft-(nav.clientWidth-on.offsetWidth)/2,behavior:sinMovimiento()?"auto":"smooth"});
+  }
+}
+window.addEventListener("resize",()=>moverIndicador(false));
+/* Cifras de la portada: cuentan desde 0 la primera vez */
+let cifrasContadas=false;
+function contarCifras(){
+  if(cifrasContadas||cargando) return;
+  cifrasContadas=true;
+  if(sinMovimiento()) return;
+  $$("#facts .fact b").forEach(b=>{
+    const txt=b.textContent, m=/^(\d+)(.*)$/.exec(txt); if(!m) return;
+    const fin=+m[1], resto=m[2]; if(!fin) return;
+    const t0=performance.now(), dur=900;
+    const paso=t=>{ const k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3);
+      b.textContent=Math.round(fin*e)+resto; if(k<1) requestAnimationFrame(paso); else b.textContent=txt; };
+    requestAnimationFrame(paso);
+  });
+}
+/* Resultados que cambian al recargar: destello en el partido y en las parejas */
+function firmaResultados(){
+  const f={}; if(!ST) return f;
+  Object.values(ST.calendario||{}).forEach(js=>(js||[]).forEach(j=>(j||[]).forEach(m=>{ if(m) f[m.l+"|"+m.v]=JSON.stringify([m.s||null,m.wo||null]); })));
+  return f;
+}
+function destacarCambios(antes){
+  const ahora=firmaResultados(), claves=Object.keys(ahora).filter(k=>antes[k]!==undefined&&antes[k]!==ahora[k]);
+  if(!claves.length) return;
+  const ids=new Set();
+  const brillar=el=>{ el.classList.remove("nuevo"); void el.offsetWidth; el.classList.add("nuevo"); };
+  claves.forEach(k=>{
+    k.split("|").forEach(id=>ids.add(id));
+    $$(`.match[data-k="${CSS.escape(k)}"]`).forEach(brillar);
+  });
+  ids.forEach(id=>$$(`tr[data-id="${CSS.escape(id)}"]`).forEach(brillar));
+  toast(claves.length===1?(LANG==="gl"?"Resultado novo":"Resultado nuevo"):(LANG==="gl"?`${claves.length} resultados novos`:`${claves.length} resultados nuevos`),"ok");
+}
+
 function irTab(t,push){
   vista.tab=t;
   const an=$("#anuncio"); if(an) an.textContent=T("tabs."+t);
@@ -1641,7 +1711,8 @@ function irTab(t,push){
     x.classList.toggle("on",on); x.setAttribute("aria-selected",on?"true":"false");
   });
   $$("section").forEach(s=>s.classList.remove("on"));
-  const sec=$("#s-"+t); if(sec) sec.classList.add("on");
+  const sec=$("#s-"+t); if(sec){ sec.classList.add("on"); animarEntrada(sec); }
+  moverIndicador(true);
   if(push!==false && location.hash.slice(1)!==t) history.pushState({tab:t},"","#"+t);
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -1712,7 +1783,7 @@ function tablaHTML(f,interactiva,desde){
     <thead><tr><th scope="col"><span class="sr">#</span></th><th scope="col" class="l">${esc(T("pareja"))}</th><th scope="col">${esc(T("pj"))}</th><th scope="col">${esc(T("g"))}</th><th scope="col">${esc(T("p"))}</th>
     <th scope="col">${esc(T("sf"))}</th><th scope="col">${esc(T("sc"))}</th><th scope="col">${esc(T("ds"))}</th><th scope="col">${esc(T("forma"))}</th><th scope="col">${esc(T("pts"))}</th></tr></thead>
     <tbody>${f.map((r,i)=>`
-      <tr ${interactiva?`tabindex="0" role="button" onclick="verFicha('${r.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();verFicha('${r.id}')}"`:""}>
+      <tr data-id="${esc(r.id)}" ${interactiva?`tabindex="0" role="button" onclick="verFicha('${r.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();verFicha('${r.id}')}"`:""}>
         <td class="pos ${base+i<clasif?"clas":base+i<3?"top":""}">${String(base+i+1).padStart(2,"0")}</td>
         <th scope="row" class="l" style="font-weight:400;padding:11px 6px 11px 14px"><div class="pname">${esc(r.nombre)}${r.empateCiego?`<span class="aviso-emp" title="${esc(T("empateSinResolver"))}">=</span>`:""}</div><div class="pplayers">${esc((r.j||[]).join(" · "))}</div></th>
         <td class="num">${r.pj}</td><td class="num">${r.g}</td><td class="num">${r.p}</td>
@@ -1755,7 +1826,7 @@ function renderCal(){
 }
 function matchHTML(m,jor,extra){
   const r=resultado(m), pl=pareja(m.l), pv=pareja(m.v);
-  return `<div class="match">
+  return `<div class="match" data-k="${esc(m.l)}|${esc(m.v)}">
     <div class="m-side a">
       <div class="m-name ${r&&r.gana===m.l?"win":""}">${esc(pl?pl.nombre:"—")}</div>
       <div class="m-sub">${esc(pl?(pl.j||[]).join(" · "):"")}</div>
@@ -2842,8 +2913,9 @@ async function recargar(manual){
     ultimaSync=Date.now(); renderSync(); if(manual) toast(T("actualizado"),"ok"); return;
   }
   const [d,filas]=await Promise.all([sbCargar(),sbCargarPartidos()]);
-  if(d){ ST=normalizar(d); fusionarPartidos(filas); selloPartidos=sello; ultimaSync=Date.now();
-         render(); if(manual) toast(T("actualizado"),"ok"); }
+  if(d){ const antes=firmaResultados();
+         ST=normalizar(d); fusionarPartidos(filas); selloPartidos=sello; ultimaSync=Date.now();
+         render(); destacarCambios(antes); if(manual) toast(T("actualizado"),"ok"); }
 }
 function arrancarAutoRefresco(){
   clearInterval(timerSync);
@@ -3622,7 +3694,7 @@ function estadoInicial(){
     fusionarPartidos(filas);
     selloPartidos=await sbSelloPartidos();
     cargando=false; ultimaSync=Date.now();
-    render(); irTab(vista.tab,false);
+    render(); irTab(vista.tab,false); contarCifras();
     arrancarAutoRefresco();
     vaciarCola();
   }else{
@@ -3630,7 +3702,7 @@ function estadoInicial(){
       ? normalizar(clone(SEED))     // datos reales metidos por la exportación
       : estadoInicial();            // primera vez: ejemplo con calendario
     cargando=false;
-    render(); irTab(vista.tab,false);
+    render(); irTab(vista.tab,false); contarCifras();
   }
 
   // Única entrada al panel: cinco toques seguidos sobre el escudo.
