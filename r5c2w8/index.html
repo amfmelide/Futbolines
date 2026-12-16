@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../zt4k9m/app.css?v=20261105a">
+<link rel="stylesheet" href="../zt4k9m/app.css?v=20261216a">
 <style>
   /* Fondo de la web de la AMF: foto del futbolín oscurecida */
   .fondo-foto { position: fixed; inset: 0; z-index: 0; pointer-events: none;
@@ -26,6 +26,11 @@
     background: linear-gradient(180deg, rgba(10,14,26,.45) 0%, rgba(10,14,26,.65) 60%, rgba(10,14,26,.85) 100%); }
   :root[data-theme="light"] .fondo-foto { filter: brightness(1.1) blur(3px) grayscale(.3); }
   :root[data-theme="light"] .fondo-velo { background: linear-gradient(180deg, rgba(244,246,250,.82) 0%, rgba(244,246,250,.9) 60%, rgba(244,246,250,.96) 100%); }
+  /* Marca de agua AMF detrás del panel (logo negro sobre blanco: se invierte en oscuro) */
+  .fondo-marca { position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background: url('logo-amf.png') center 58% / min(92vw, 640px) no-repeat;
+    filter: invert(1); mix-blend-mode: screen; opacity: .16; }
+  :root[data-theme="light"] .fondo-marca { filter: none; mix-blend-mode: multiply; opacity: .1; }
   header.top, main.wrap { position: relative; z-index: 2; }
   header.top { position: sticky; z-index: 20; background: rgba(10,14,26,.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
   :root[data-theme="light"] header.top { background: rgba(255,255,255,.8); }
@@ -149,12 +154,13 @@
     input, select, textarea { font-size: 16px !important; }       /* iPhone no hace zoom al escribir */
   }
 </style>
-<link rel="stylesheet" href="../fx.css?v=20261105a">
-<script src="../fx.js?v=20261105a" defer></script>
+<link rel="stylesheet" href="../fx.css?v=20261216a">
+<script src="../fx.js?v=20261216a" defer></script>
 </head>
 <body>
 <div class="fondo-foto" aria-hidden="true"></div>
 <div class="fondo-velo" aria-hidden="true"></div>
+<div class="fondo-marca" aria-hidden="true"></div>
 <header class="top">
   <div class="wrap">
     <div class="top-row">
@@ -174,13 +180,13 @@
 <main class="wrap" id="main"><div class="vacio">Cargando…</div></main>
 <div class="barra-movil oculto" id="barra"></div>
 
-<script src="../zt4k9m/config.js?v=20261105a"></script>
-<script src="../zt4k9m/engine.js?v=20261105a"></script>
-<script src="../zt4k9m/store.js?v=20261105a"></script>
-<script src="../zt4k9m/comun.js?v=20261105a"></script>
-<script src="../zt4k9m/imagen.js?v=20261105a"></script>
-<script src="../zt4k9m/ciegos.js?v=20261105a"></script>
-<script src="../zt4k9m/ciegos-vista.js?v=20261105a"></script>
+<script src="../zt4k9m/config.js?v=20261216a"></script>
+<script src="../zt4k9m/engine.js?v=20261216a"></script>
+<script src="../zt4k9m/store.js?v=20261216a"></script>
+<script src="../zt4k9m/comun.js?v=20261216a"></script>
+<script src="../zt4k9m/imagen.js?v=20261216a"></script>
+<script src="../zt4k9m/ciegos.js?v=20261216a"></script>
+<script src="../zt4k9m/ciegos-vista.js?v=20261216a"></script>
 <script>
 "use strict";
 const C = window.TORNEO_CONFIG, E = window.CiegosEngine, S = window.TorneoStore;
