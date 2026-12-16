@@ -119,8 +119,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .acts .two{display:none;gap:8px}
 .admin .acts .two{display:flex}
 form label{display:block;font-size:.85rem;color:var(--ink-2);margin:12px 0 6px;font-weight:600}
-form input,form select{width:100%;font:500 16px Barlow,sans-serif;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);-webkit-appearance:none;appearance:none}
+form input,form select,form textarea{width:100%;font:500 16px Barlow,sans-serif;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);-webkit-appearance:none;appearance:none}
 form .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+form textarea{resize:vertical;min-height:150px;line-height:1.4;font-size:15px}
+.ayuda{font-size:.85rem;color:var(--ink-2);margin:8px 0 0;line-height:1.45}
+.ayuda code{white-space:nowrap;background:var(--surface-2);padding:1px 5px;border-radius:5px;color:var(--ink)}
+.imp{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.imp li{background:var(--surface-2);border-radius:12px;padding:9px 12px;font-size:.9rem;line-height:1.35;border-left:4px solid #3ecf8e}
+.imp li.mal{border-left-color:#ff8a87}
+.imp li.ya{border-left-color:var(--ink-2);opacity:.7}
+.imp li b{font-weight:700}
+.imp li small{display:block;color:var(--ink-2)}
 .err{color:#ff8a87;font-size:.9rem;min-height:1.2em;margin-top:10px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#fff;color:#141820;font-weight:600;padding:12px 18px;border-radius:999px;opacity:0;transition:.25s;z-index:20;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -149,6 +158,7 @@ form .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
   <div class="adminbar">
     <button class="btn acc" id="addBtn">+ Añadir torneo</button>
+    <button class="btn alt" id="impBtn">Importar varios</button>
     <button class="btn alt" id="logoutBtn">Salir</button>
   </div>
 
@@ -218,6 +228,22 @@ form .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
     <div class="err" id="fErr"></div>
     <div class="acts">
       <button class="btn acc" type="submit" id="fSave">Guardar</button>
+      <button class="btn alt" type="button" data-close>Cancelar</button>
+    </div>
+  </form>
+</div>
+
+<div class="sheet" id="impSheet" role="dialog" aria-modal="true" aria-labelledby="iTitle">
+  <div class="grab"></div>
+  <h4 id="iTitle">Importar torneos</h4>
+  <form id="impForm" autocomplete="off">
+    <label for="iTexto">Un torneo por línea</label>
+    <textarea id="iTexto" spellcheck="false" placeholder="Open de Lugo · Open · 14/02/2027 · Lugo&#10;V Máster de Melide · Máster · 17-19/09/2027 · Melide"></textarea>
+    <p class="ayuda">Separa con <code>·</code>, <code>|</code> o <code>;</code>: nombre, tipo (Máster, Open o Torneo), fechas y lugar. Vale <code>14/02/2027</code>, <code>14-16/02/2027</code> o <code>14 al 16 de febrero</code>. Si falta el tipo se deduce del nombre.</p>
+    <ul class="imp" id="iPrev"></ul>
+    <div class="err" id="iErr"></div>
+    <div class="acts">
+      <button class="btn acc" type="submit" id="iSave" disabled>Guardar</button>
       <button class="btn alt" type="button" data-close>Cancelar</button>
     </div>
   </form>
@@ -442,6 +468,98 @@ $("loginForm").addEventListener("submit",async e=>{
   catch(err){$("lErr").textContent="No se pudo comprobar. Inténtalo de nuevo.";}
 });
 $("addBtn").onclick=()=>openForm(null);
+
+/* ---------- importar varios ---------- */
+const sinTilde = x => String(x).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const MES_N = {ene:1,feb:2,mar:3,abr:4,may:5,jun:6,jul:7,ago:8,sep:9,set:9,oct:10,nov:11,dic:12};
+const UNION = new Set(["de","del","al","a","y","el","hasta","desde"]);
+const pad2 = n => String(n).padStart(2,"0");
+// Lee las fechas de un texto. Devuelve [inicio, fin] (AAAA-MM-DD) o null si no es un texto de fechas.
+function leerFechas(txt){
+  let t=sinTilde(txt).replace(/\b\d{1,2}:\d{2}\b/g," ");
+  t=t.replace(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/g," $3 M$2 Y$1 ");
+  t=t.replace(/\b(\d{1,2})[\/.](\d{1,2})[\/.](\d{2,4})\b/g," $1 M$2 Y$3 ");
+  t=t.replace(/\b(\d{1,2})[\/.](\d{1,2})\b/g," $1 M$2 ");
+  const toks=t.match(/[my]?\d+|[a-zñ]+/gi)||[], fs=[];
+  for(const k of toks){
+    const w=k.toLowerCase();
+    if(/^m\d+$/.test(w)){const m=+w.slice(1); fs.forEach(f=>{if(!f.m)f.m=m;});}
+    else if(/^y\d+$/.test(w)||/^\d{4}$/.test(w)){let y=+w.replace("y",""); if(y<100)y+=2000; fs.forEach(f=>{if(!f.y)f.y=y;});}
+    else if(/^\d{1,2}$/.test(w)) fs.push({d:+w});
+    else if(/^[a-zñ]+$/.test(w)){
+      const m=MES_N[w.slice(0,3)];
+      if(m&&(w.length===3||w.length===4||"enero febrero marzo abril mayo junio julio agosto septiembre setiembre octubre noviembre diciembre".split(" ").includes(w))){fs.forEach(f=>{if(!f.m)f.m=m;});}
+      else if(!UNION.has(w)) return null;   // tiene otras palabras: no es una fecha
+    } else return null;
+  }
+  if(!fs.length||fs.some(f=>!f.m||f.m>12||f.d<1)) return null;
+  const h=hoy0();
+  const out=fs.map(f=>{
+    let y=f.y;
+    if(!y){ y=h.getFullYear(); if(new Date(y,f.m-1,f.d)<new Date(h.getFullYear(),h.getMonth(),h.getDate()-7)) y++; }
+    const d=new Date(y,f.m-1,f.d);
+    return d.getMonth()===f.m-1&&d.getDate()===f.d ? d : null;
+  });
+  if(out.some(d=>!d)) return null;
+  const s=d=>d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());
+  let a=out[0], b=out[out.length-1];
+  if(b<a && !fs[fs.length-1].y){ b=new Date(b.getFullYear()+1,b.getMonth(),b.getDate()); }  // 28 dic - 2 ene
+  return [s(a), s(b)];
+}
+function leerTipo(x){const w=sinTilde(x).trim(); return w==="master"?"Máster":w==="open"?"Open":w==="torneo"?"Torneo":null;}
+function leerLinea(linea){
+  const partes=linea.split(/\s*(?:·|\||;|\t)\s*/).map(x=>x.trim()).filter(Boolean);
+  let tipo=null, fechas=null; const resto=[];
+  for(const p of partes){
+    if(!tipo&&leerTipo(p)){tipo=leerTipo(p);continue;}
+    if(!fechas&&/\d/.test(p)){const f=leerFechas(p); if(f){fechas=f;continue;}}
+    resto.push(p);
+  }
+  const nombre=(resto.shift()||"").slice(0,80), lugar=resto.join(", ").slice(0,80);
+  if(!nombre) return {error:"Falta el nombre"};
+  if(!fechas) return {error:"No encuentro las fechas", nombre};
+  if(fechas[1]<fechas[0]) return {error:"La fecha de fin va antes del inicio", nombre};
+  if(!tipo){const n=sinTilde(nombre); tipo=/master/.test(n)?"Máster":/\bopen\b/.test(n)?"Open":"Torneo";}
+  return {nombre, tipo, inicio:fechas[0], fin:fechas[1], lugar};
+}
+const fCorta = s => {const d=new Date(s+"T00:00"); return d.getDate()+" "+MESES[d.getMonth()].slice(0,3)+" "+d.getFullYear();};
+let importables=[];
+function revisarImport(){
+  const lineas=$("iTexto").value.split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith("#"));
+  const vistos=new Set(ev.map(e=>sinTilde(e.nombre)+"|"+e.inicio));
+  importables=[];
+  $("iPrev").innerHTML=lineas.map(l=>{
+    const r=leerLinea(l);
+    if(r.error) return `<li class="mal"><b>${esc(r.nombre||l)}</b><small>✗ ${esc(r.error)}: «${esc(l)}»</small></li>`;
+    const clave=sinTilde(r.nombre)+"|"+r.inicio;
+    const fechas=r.inicio===r.fin?fCorta(r.inicio):fCorta(r.inicio)+" – "+fCorta(r.fin);
+    if(vistos.has(clave)) return `<li class="ya"><b>${esc(r.nombre)}</b><small>Ya está en el calendario · ${fechas}</small></li>`;
+    vistos.add(clave); importables.push(r);
+    return `<li><b>${esc(r.nombre)}</b><small>${r.tipo} · ${fechas}${r.lugar?" · "+esc(r.lugar):""}</small></li>`;
+  }).join("");
+  const n=importables.length;
+  $("iSave").disabled=!n;
+  $("iSave").textContent=n?`Guardar ${n} torneo${n>1?"s":""}`:"Guardar";
+}
+let tImp=null;
+$("iTexto").addEventListener("input",()=>{clearTimeout(tImp);tImp=setTimeout(revisarImport,250);});
+$("impBtn").onclick=()=>{$("iErr").textContent="";revisarImport();openSheet("impSheet");setTimeout(()=>$("iTexto").focus(),300);};
+$("impForm").addEventListener("submit",async e=>{
+  e.preventDefault(); revisarImport();
+  const lista=importables.slice(); if(!lista.length)return;
+  $("iSave").disabled=true; $("iErr").textContent="";
+  let hechos=0; const fallos=[];
+  for(const r of lista){
+    $("iSave").textContent=`Guardando ${hechos+fallos.length+1} de ${lista.length}…`;
+    try{ await rpc("calendario_guardar",{p_pass:pass,p_id:null,p_nombre:r.nombre,p_marca:"Presas",p_tipo:r.tipo,p_inicio:r.inicio,p_fin:r.fin,p_lugar:r.lugar}); hechos++; }
+    catch(err){ fallos.push(r.nombre+": "+err.message); if(/contrase/i.test(err.message))break; }
+  }
+  await load();
+  if(fallos.length){ revisarImport(); $("iErr").textContent=`Guardados ${hechos}. No se pudieron guardar: `+fallos.join(" · "); return; }
+  $("iTexto").value=""; closeSheets();
+  const d=new Date(lista[0].inicio+"T00:00"); state.view=new Date(d.getFullYear(),d.getMonth(),1); state.sel=null; render();
+  toast(hechos===1?"1 torneo añadido":hechos+" torneos añadidos");
+});
 $("logoutBtn").onclick=()=>{pass=null;try{sessionStorage.removeItem("amf_cal_pass");}catch(e){} setAdmin(false);history.replaceState(null,"",location.pathname);toast("Has salido del modo edición");};
 $("editBtn").onclick=()=>openForm(state.cur);
 $("delBtn").onclick=async()=>{
